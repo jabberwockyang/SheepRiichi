@@ -1,0 +1,27 @@
+{
+  "hand": "24689m1348p256s3z5m",
+  "river": "7z1p9s9m3p7p4z",
+  "indicators": "4m",
+  "opponents": [
+    {
+      "river": "98m91p6z3s2m"
+    },
+    {
+      "river": "5z1s4m2z3p8s1m"
+    },
+    {
+      "river": "3z7z9s7p2p1s0s",
+      "riichi": true
+    }
+  ],
+  "seat": 2,
+  "round": 2,
+  "remain": 38,
+  "lastHand": true,
+  "scores": [
+    37200,
+    16400,
+    24000,
+    22400
+  ]
+}

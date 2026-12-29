@@ -1,0 +1,1037 @@
+{
+  "format": "sheep-tune/1",
+  "seed": 20261227,
+  "sets": 1024,
+  "holdout": 10000,
+  "reds": true,
+  "rivals": [
+    "balance",
+    "attack",
+    "defend"
+  ],
+  "totalHands": 252032,
+  "metric": "mean net points plus one quarter of carried deposits per hand",
+  "comparison": "candidate minus default, paired by wall over four cyclic seats, 95% normal interval",
+  "candidate": {
+    "defense": 1.15,
+    "dora": 12,
+    "ukeire": 1.5,
+    "shape": 3,
+    "riichiMin": 1,
+    "callMax": 4
+  },
+  "supported": true,
+  "screen": {
+    "seed": 20261227,
+    "sets": 1024,
+    "hands": 98304,
+    "entries": [
+      {
+        "name": "balance",
+        "params": {
+          "defense": 1,
+          "dora": 7,
+          "ukeire": 1,
+          "shape": 1,
+          "riichiMin": 1,
+          "callMax": 2
+        },
+        "slot": 1,
+        "net": 106400,
+        "avgPoints": 25.9766,
+        "adjusted": 66.3818,
+        "wins": 913,
+        "dealIns": 527,
+        "winRate": 0.2229,
+        "tsumoRate": 0.0837,
+        "dealInRate": 0.1287,
+        "riichiRate": 0.2678,
+        "openRate": 0.2236,
+        "kans": 124,
+        "vsDefault": {
+          "n": 1024,
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 0,
+          "dora": 7,
+          "ukeire": 1,
+          "shape": 1,
+          "riichiMin": 1,
+          "callMax": 2
+        },
+        "slot": 1,
+        "net": -506400,
+        "avgPoints": -123.6328,
+        "adjusted": -91.2842,
+        "wins": 1006,
+        "dealIns": 783,
+        "winRate": 0.2456,
+        "tsumoRate": 0.0972,
+        "dealInRate": 0.1912,
+        "riichiRate": 0.302,
+        "openRate": 0.2302,
+        "kans": 141,
+        "vsDefault": {
+          "n": 1024,
+          "mean": -157.666,
+          "ci95": [
+            -305.4803,
+            -9.8517
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 0.2,
+          "dora": 7,
+          "ukeire": 1,
+          "shape": 1,
+          "riichiMin": 1,
+          "callMax": 2
+        },
+        "slot": 1,
+        "net": 308900,
+        "avgPoints": 75.415,
+        "adjusted": 111.4868,
+        "wins": 1000,
+        "dealIns": 639,
+        "winRate": 0.2441,
+        "tsumoRate": 0.0979,
+        "dealInRate": 0.156,
+        "riichiRate": 0.304,
+        "openRate": 0.2415,
+        "kans": 146,
+        "vsDefault": {
+          "n": 1024,
+          "mean": 45.105,
+          "ci95": [
+            -79.0873,
+            169.2973
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 0.5,
+          "dora": 7,
+          "ukeire": 1,
+          "shape": 1,
+          "riichiMin": 1,
+          "callMax": 2
+        },
+        "slot": 1,
+        "net": -361400,
+        "avgPoints": -88.2324,
+        "adjusted": -52.5269,
+        "wins": 928,
+        "dealIns": 651,
+        "winRate": 0.2266,
+        "tsumoRate": 0.0867,
+        "dealInRate": 0.1589,
+        "riichiRate": 0.2847,
+        "openRate": 0.2522,
+        "kans": 130,
+        "vsDefault": {
+          "n": 1024,
+          "mean": -118.9087,
+          "ci95": [
+            -216.2518,
+            -21.5656
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 1.75,
+          "dora": 7,
+          "ukeire": 1,
+          "shape": 1,
+          "riichiMin": 1,
+          "callMax": 2
+        },
+        "slot": 1,
+        "net": -130600,
+        "avgPoints": -31.8848,
+        "adjusted": 13.4033,
+        "wins": 815,
+        "dealIns": 433,
+        "winRate": 0.199,
+        "tsumoRate": 0.0759,
+        "dealInRate": 0.1057,
+        "riichiRate": 0.2341,
+        "openRate": 0.2222,
+        "kans": 115,
+        "vsDefault": {
+          "n": 1024,
+          "mean": -52.9785,
+          "ci95": [
+            -137.1428,
+            31.1858
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 1,
+          "dora": 14,
+          "ukeire": 1,
+          "shape": 1,
+          "riichiMin": 1,
+          "callMax": 2
+        },
+        "slot": 1,
+        "net": 198800,
+        "avgPoints": 48.5352,
+        "adjusted": 89.0625,
+        "wins": 909,
+        "dealIns": 525,
+        "winRate": 0.2219,
+        "tsumoRate": 0.0835,
+        "dealInRate": 0.1282,
+        "riichiRate": 0.2656,
+        "openRate": 0.2227,
+        "kans": 126,
+        "vsDefault": {
+          "n": 1024,
+          "mean": 22.6807,
+          "ci95": [
+            -7.8341,
+            53.1954
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 1,
+          "dora": 7,
+          "ukeire": 1.7,
+          "shape": 1,
+          "riichiMin": 1,
+          "callMax": 2
+        },
+        "slot": 1,
+        "net": -46100,
+        "avgPoints": -11.2549,
+        "adjusted": 26.8311,
+        "wins": 930,
+        "dealIns": 574,
+        "winRate": 0.2271,
+        "tsumoRate": 0.0835,
+        "dealInRate": 0.1401,
+        "riichiRate": 0.2834,
+        "openRate": 0.2202,
+        "kans": 127,
+        "vsDefault": {
+          "n": 1024,
+          "mean": -39.5508,
+          "ci95": [
+            -110.077,
+            30.9754
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 1,
+          "dora": 7,
+          "ukeire": 1,
+          "shape": 3,
+          "riichiMin": 1,
+          "callMax": 2
+        },
+        "slot": 1,
+        "net": 243200,
+        "avgPoints": 59.375,
+        "adjusted": 100.2686,
+        "wins": 926,
+        "dealIns": 531,
+        "winRate": 0.2261,
+        "tsumoRate": 0.0835,
+        "dealInRate": 0.1296,
+        "riichiRate": 0.2717,
+        "openRate": 0.2319,
+        "kans": 148,
+        "vsDefault": {
+          "n": 1024,
+          "mean": 33.8867,
+          "ci95": [
+            -72.5328,
+            140.3062
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 1,
+          "dora": 7,
+          "ukeire": 1,
+          "shape": 1,
+          "riichiMin": 3,
+          "callMax": 2
+        },
+        "slot": 1,
+        "net": 101700,
+        "avgPoints": 24.8291,
+        "adjusted": 65.0513,
+        "wins": 910,
+        "dealIns": 523,
+        "winRate": 0.2222,
+        "tsumoRate": 0.0833,
+        "dealInRate": 0.1277,
+        "riichiRate": 0.2556,
+        "openRate": 0.2239,
+        "kans": 124,
+        "vsDefault": {
+          "n": 1024,
+          "mean": -1.3306,
+          "ci95": [
+            -18.4685,
+            15.8073
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 1,
+          "dora": 7,
+          "ukeire": 1,
+          "shape": 1,
+          "riichiMin": 1,
+          "callMax": -1
+        },
+        "slot": 1,
+        "net": -43100,
+        "avgPoints": -10.5225,
+        "adjusted": 37.8784,
+        "wins": 708,
+        "dealIns": 478,
+        "winRate": 0.1729,
+        "tsumoRate": 0.0657,
+        "dealInRate": 0.1167,
+        "riichiRate": 0.3394,
+        "openRate": 0,
+        "kans": 67,
+        "vsDefault": {
+          "n": 1024,
+          "mean": -28.5034,
+          "ci95": [
+            -121.368,
+            64.3612
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 1,
+          "dora": 7,
+          "ukeire": 1,
+          "shape": 1,
+          "riichiMin": 1,
+          "callMax": 0
+        },
+        "slot": 1,
+        "net": -2900,
+        "avgPoints": -0.708,
+        "adjusted": 44.6411,
+        "wins": 783,
+        "dealIns": 493,
+        "winRate": 0.1912,
+        "tsumoRate": 0.072,
+        "dealInRate": 0.1204,
+        "riichiRate": 0.3052,
+        "openRate": 0.0867,
+        "kans": 68,
+        "vsDefault": {
+          "n": 1024,
+          "mean": -21.7407,
+          "ci95": [
+            -97.256,
+            53.7746
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 1,
+          "dora": 7,
+          "ukeire": 1,
+          "shape": 1,
+          "riichiMin": 1,
+          "callMax": 4
+        },
+        "slot": 1,
+        "net": 93900,
+        "avgPoints": 22.9248,
+        "adjusted": 63.4521,
+        "wins": 922,
+        "dealIns": 532,
+        "winRate": 0.2251,
+        "tsumoRate": 0.0847,
+        "dealInRate": 0.1299,
+        "riichiRate": 0.2644,
+        "openRate": 0.2373,
+        "kans": 136,
+        "vsDefault": {
+          "n": 1024,
+          "mean": -2.9297,
+          "ci95": [
+            -24.5399,
+            18.6805
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 0.25,
+          "dora": 11,
+          "ukeire": 1.3,
+          "shape": 2,
+          "riichiMin": 1,
+          "callMax": 4
+        },
+        "slot": 1,
+        "net": 141500,
+        "avgPoints": 34.5459,
+        "adjusted": 70.6177,
+        "wins": 993,
+        "dealIns": 653,
+        "winRate": 0.2424,
+        "tsumoRate": 0.0964,
+        "dealInRate": 0.1594,
+        "riichiRate": 0.2981,
+        "openRate": 0.2534,
+        "kans": 158,
+        "vsDefault": {
+          "n": 1024,
+          "mean": 4.2358,
+          "ci95": [
+            -127.8848,
+            136.3565
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 0.55,
+          "dora": 12,
+          "ukeire": 1.2,
+          "shape": 2.5,
+          "riichiMin": 1,
+          "callMax": 3
+        },
+        "slot": 1,
+        "net": 168700,
+        "avgPoints": 41.1865,
+        "adjusted": 78.7842,
+        "wins": 990,
+        "dealIns": 620,
+        "winRate": 0.2417,
+        "tsumoRate": 0.0903,
+        "dealInRate": 0.1514,
+        "riichiRate": 0.2917,
+        "openRate": 0.26,
+        "kans": 153,
+        "vsDefault": {
+          "n": 1024,
+          "mean": 12.4023,
+          "ci95": [
+            -104.4411,
+            129.2458
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 0.8,
+          "dora": 10,
+          "ukeire": 1.5,
+          "shape": 2,
+          "riichiMin": 1,
+          "callMax": 1
+        },
+        "slot": 1,
+        "net": -196400,
+        "avgPoints": -47.9492,
+        "adjusted": -10.2905,
+        "wins": 908,
+        "dealIns": 601,
+        "winRate": 0.2217,
+        "tsumoRate": 0.0857,
+        "dealInRate": 0.1467,
+        "riichiRate": 0.2915,
+        "openRate": 0.2046,
+        "kans": 101,
+        "vsDefault": {
+          "n": 1024,
+          "mean": -76.6724,
+          "ci95": [
+            -184.3895,
+            31.0447
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 0.35,
+          "dora": 6,
+          "ukeire": 1.8,
+          "shape": 1.5,
+          "riichiMin": 1,
+          "callMax": 2
+        },
+        "slot": 1,
+        "net": 11000,
+        "avgPoints": 2.6855,
+        "adjusted": 40.5273,
+        "wins": 991,
+        "dealIns": 640,
+        "winRate": 0.2419,
+        "tsumoRate": 0.0947,
+        "dealInRate": 0.1563,
+        "riichiRate": 0.3064,
+        "openRate": 0.2417,
+        "kans": 142,
+        "vsDefault": {
+          "n": 1024,
+          "mean": -25.8545,
+          "ci95": [
+            -150.4932,
+            98.7842
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 0.1,
+          "dora": 10,
+          "ukeire": 1.6,
+          "shape": 3,
+          "riichiMin": 1,
+          "callMax": 3
+        },
+        "slot": 1,
+        "net": 17700,
+        "avgPoints": 4.3213,
+        "adjusted": 37.4634,
+        "wins": 1024,
+        "dealIns": 709,
+        "winRate": 0.25,
+        "tsumoRate": 0.0959,
+        "dealInRate": 0.1731,
+        "riichiRate": 0.2988,
+        "openRate": 0.2502,
+        "kans": 161,
+        "vsDefault": {
+          "n": 1024,
+          "mean": -28.9185,
+          "ci95": [
+            -169.9368,
+            112.0999
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 0.45,
+          "dora": 14,
+          "ukeire": 0.85,
+          "shape": 3,
+          "riichiMin": 2,
+          "callMax": 1
+        },
+        "slot": 1,
+        "net": -122600,
+        "avgPoints": -29.9316,
+        "adjusted": 7.605,
+        "wins": 903,
+        "dealIns": 640,
+        "winRate": 0.2205,
+        "tsumoRate": 0.0854,
+        "dealInRate": 0.1563,
+        "riichiRate": 0.291,
+        "openRate": 0.1985,
+        "kans": 110,
+        "vsDefault": {
+          "n": 1024,
+          "mean": -58.7769,
+          "ci95": [
+            -192.6462,
+            75.0924
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 0.6,
+          "dora": 8,
+          "ukeire": 1,
+          "shape": 3,
+          "riichiMin": 1,
+          "callMax": 4
+        },
+        "slot": 1,
+        "net": 115900,
+        "avgPoints": 28.2959,
+        "adjusted": 66.748,
+        "wins": 980,
+        "dealIns": 627,
+        "winRate": 0.2393,
+        "tsumoRate": 0.0928,
+        "dealInRate": 0.1531,
+        "riichiRate": 0.2871,
+        "openRate": 0.2644,
+        "kans": 152,
+        "vsDefault": {
+          "n": 1024,
+          "mean": 0.3662,
+          "ci95": [
+            -122.9931,
+            123.7255
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 0.35,
+          "dora": 9,
+          "ukeire": 1,
+          "shape": 4,
+          "riichiMin": 1,
+          "callMax": 0
+        },
+        "slot": 1,
+        "net": -270300,
+        "avgPoints": -65.9912,
+        "adjusted": -23.5718,
+        "wins": 839,
+        "dealIns": 621,
+        "winRate": 0.2048,
+        "tsumoRate": 0.0808,
+        "dealInRate": 0.1516,
+        "riichiRate": 0.3301,
+        "openRate": 0.0938,
+        "kans": 65,
+        "vsDefault": {
+          "n": 1024,
+          "mean": -89.9536,
+          "ci95": [
+            -235.6158,
+            55.7086
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 0.75,
+          "dora": 9,
+          "ukeire": 0.7,
+          "shape": 2.5,
+          "riichiMin": 2,
+          "callMax": 4
+        },
+        "slot": 1,
+        "net": 58700,
+        "avgPoints": 14.3311,
+        "adjusted": 51.2573,
+        "wins": 951,
+        "dealIns": 606,
+        "winRate": 0.2322,
+        "tsumoRate": 0.0867,
+        "dealInRate": 0.1479,
+        "riichiRate": 0.2661,
+        "openRate": 0.2773,
+        "kans": 157,
+        "vsDefault": {
+          "n": 1024,
+          "mean": -15.1245,
+          "ci95": [
+            -130.8979,
+            100.6489
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 0.7,
+          "dora": 8,
+          "ukeire": 1.6,
+          "shape": 4,
+          "riichiMin": 1,
+          "callMax": 3
+        },
+        "slot": 1,
+        "net": 16900,
+        "avgPoints": 4.126,
+        "adjusted": 40.5029,
+        "wins": 981,
+        "dealIns": 625,
+        "winRate": 0.2395,
+        "tsumoRate": 0.0928,
+        "dealInRate": 0.1526,
+        "riichiRate": 0.2891,
+        "openRate": 0.2607,
+        "kans": 151,
+        "vsDefault": {
+          "n": 1024,
+          "mean": -25.8789,
+          "ci95": [
+            -154.9864,
+            103.2286
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 1.15,
+          "dora": 12,
+          "ukeire": 1.5,
+          "shape": 3,
+          "riichiMin": 1,
+          "callMax": 4
+        },
+        "slot": 1,
+        "net": 264400,
+        "avgPoints": 64.5508,
+        "adjusted": 104.895,
+        "wins": 946,
+        "dealIns": 546,
+        "winRate": 0.231,
+        "tsumoRate": 0.085,
+        "dealInRate": 0.1333,
+        "riichiRate": 0.2678,
+        "openRate": 0.2422,
+        "kans": 159,
+        "vsDefault": {
+          "n": 1024,
+          "mean": 38.5132,
+          "ci95": [
+            -58.6034,
+            135.6297
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 1.4,
+          "dora": 12,
+          "ukeire": 1.8,
+          "shape": 4,
+          "riichiMin": 2,
+          "callMax": 1
+        },
+        "slot": 1,
+        "net": 29700,
+        "avgPoints": 7.251,
+        "adjusted": 48.3887,
+        "wins": 882,
+        "dealIns": 508,
+        "winRate": 0.2153,
+        "tsumoRate": 0.0845,
+        "dealInRate": 0.124,
+        "riichiRate": 0.2744,
+        "openRate": 0.1846,
+        "kans": 102,
+        "vsDefault": {
+          "n": 1024,
+          "mean": -17.9932,
+          "ci95": [
+            -127.1337,
+            91.1473
+          ]
+        }
+      }
+    ]
+  },
+  "finals": {
+    "seed": 20262251,
+    "sets": 3072,
+    "hands": 73728,
+    "entries": [
+      {
+        "name": "balance",
+        "params": {
+          "defense": 1,
+          "dora": 7,
+          "ukeire": 1,
+          "shape": 1,
+          "riichiMin": 1,
+          "callMax": 2
+        },
+        "slot": 1,
+        "net": -347500,
+        "avgPoints": -28.2796,
+        "adjusted": 14.9129,
+        "wins": 2659,
+        "dealIns": 1610,
+        "winRate": 0.2164,
+        "tsumoRate": 0.0802,
+        "dealInRate": 0.131,
+        "riichiRate": 0.2646,
+        "openRate": 0.2142,
+        "kans": 357,
+        "vsDefault": {
+          "n": 3072,
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 0.2,
+          "dora": 7,
+          "ukeire": 1,
+          "shape": 1,
+          "riichiMin": 1,
+          "callMax": 2
+        },
+        "slot": 1,
+        "net": 4300,
+        "avgPoints": 0.3499,
+        "adjusted": 37.9679,
+        "wins": 2941,
+        "dealIns": 2045,
+        "winRate": 0.2393,
+        "tsumoRate": 0.0891,
+        "dealInRate": 0.1664,
+        "riichiRate": 0.2906,
+        "openRate": 0.2382,
+        "kans": 380,
+        "vsDefault": {
+          "n": 3072,
+          "mean": 23.055,
+          "ci95": [
+            -52.9118,
+            99.0218
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 1.15,
+          "dora": 12,
+          "ukeire": 1.5,
+          "shape": 3,
+          "riichiMin": 1,
+          "callMax": 4
+        },
+        "slot": 1,
+        "net": 30900,
+        "avgPoints": 2.5146,
+        "adjusted": 44.5272,
+        "wins": 2738,
+        "dealIns": 1630,
+        "winRate": 0.2228,
+        "tsumoRate": 0.0818,
+        "dealInRate": 0.1326,
+        "riichiRate": 0.2666,
+        "openRate": 0.2303,
+        "kans": 400,
+        "vsDefault": {
+          "n": 3072,
+          "mean": 29.6143,
+          "ci95": [
+            -27.7512,
+            86.9798
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 1,
+          "dora": 7,
+          "ukeire": 1,
+          "shape": 3,
+          "riichiMin": 1,
+          "callMax": 2
+        },
+        "slot": 1,
+        "net": 20200,
+        "avgPoints": 1.6439,
+        "adjusted": 43.9616,
+        "wins": 2715,
+        "dealIns": 1640,
+        "winRate": 0.2209,
+        "tsumoRate": 0.0813,
+        "dealInRate": 0.1335,
+        "riichiRate": 0.266,
+        "openRate": 0.225,
+        "kans": 362,
+        "vsDefault": {
+          "n": 3072,
+          "mean": 29.0487,
+          "ci95": [
+            -31.9048,
+            90.0021
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 1,
+          "dora": 14,
+          "ukeire": 1,
+          "shape": 1,
+          "riichiMin": 1,
+          "callMax": 2
+        },
+        "slot": 1,
+        "net": -166300,
+        "avgPoints": -13.5335,
+        "adjusted": 29.8218,
+        "wins": 2638,
+        "dealIns": 1604,
+        "winRate": 0.2147,
+        "tsumoRate": 0.0795,
+        "dealInRate": 0.1305,
+        "riichiRate": 0.2627,
+        "openRate": 0.2126,
+        "kans": 353,
+        "vsDefault": {
+          "n": 3072,
+          "mean": 14.9089,
+          "ci95": [
+            -5.7278,
+            35.5455
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 0.55,
+          "dora": 12,
+          "ukeire": 1.2,
+          "shape": 2.5,
+          "riichiMin": 1,
+          "callMax": 3
+        },
+        "slot": 1,
+        "net": -110700,
+        "avgPoints": -9.0088,
+        "adjusted": 29.6061,
+        "wins": 2886,
+        "dealIns": 1978,
+        "winRate": 0.2349,
+        "tsumoRate": 0.0866,
+        "dealInRate": 0.161,
+        "riichiRate": 0.2805,
+        "openRate": 0.2497,
+        "kans": 394,
+        "vsDefault": {
+          "n": 3072,
+          "mean": 14.6932,
+          "ci95": [
+            -58.6962,
+            88.0826
+          ]
+        }
+      }
+    ]
+  },
+  "validation": {
+    "seed": 20265323,
+    "sets": 10000,
+    "hands": 80000,
+    "entries": [
+      {
+        "name": "balance",
+        "params": {
+          "defense": 1,
+          "dora": 7,
+          "ukeire": 1,
+          "shape": 1,
+          "riichiMin": 1,
+          "callMax": 2
+        },
+        "slot": 1,
+        "net": -401300,
+        "avgPoints": -10.0325,
+        "adjusted": 33.2488,
+        "wins": 8564,
+        "dealIns": 5092,
+        "winRate": 0.2141,
+        "tsumoRate": 0.0827,
+        "dealInRate": 0.1273,
+        "riichiRate": 0.2658,
+        "openRate": 0.2209,
+        "kans": 1194,
+        "vsDefault": {
+          "n": 10000,
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "balance",
+        "params": {
+          "defense": 1.15,
+          "dora": 12,
+          "ukeire": 1.5,
+          "shape": 3,
+          "riichiMin": 1,
+          "callMax": 4
+        },
+        "slot": 1,
+        "net": 1645300,
+        "avgPoints": 41.1325,
+        "adjusted": 83.77,
+        "wins": 8902,
+        "dealIns": 5175,
+        "winRate": 0.2226,
+        "tsumoRate": 0.0842,
+        "dealInRate": 0.1294,
+        "riichiRate": 0.2668,
+        "openRate": 0.2349,
+        "kans": 1373,
+        "vsDefault": {
+          "n": 10000,
+          "mean": 50.5213,
+          "ci95": [
+            18.7901,
+            82.2524
+          ]
+        }
+      }
+    ]
+  }
+}

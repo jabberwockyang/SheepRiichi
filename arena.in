@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>小羊雀室 · 自对战竞技场</title>
+<style>
+:root{--paper:#f7f6ef;--card:#fffefa;--line:#dfe4da;--ink:#1d3934;--dim:#5b746b;--green:#156555;--gold:#ffdb85;--red:#ac412b;--pale:#e7efe6;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit;accent-color:var(--green)}
+input,select,button{border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:39px;background:var(--card)}
+select{max-width:100%;min-width:0}
+button,select,input[type=range],summary{cursor:pointer;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--green)}
+button:hover:not(:disabled){filter:brightness(.96)}
+button:active:not(:disabled){transform:translateY(1px)}
+:disabled{cursor:default;opacity:.48}
+:focus-visible{outline:3px solid #ed934d;outline-offset:2px}
+a{color:var(--green);text-underline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1{font:900 24px/1.2 var(--serif);letter-spacing:.06em}
+h2{font-size:18px;letter-spacing:.02em}
+small,.sub{font-size:13px;color:var(--dim)}
+svg.icon{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.shell{width:min(1160px,calc(100% - 64px));margin:auto}
+.row,.spread,.cluster{display:flex;align-items:center;gap:10px}
+.spread{justify-content:space-between}.cluster{gap:6px}.wrap{flex-wrap:wrap}
+header{border-bottom:1px solid var(--line)}
+header .shell{height:76px}
+.logo>svg{width:45px;height:45px}
+.brandtext{border-left:1px solid #cad3c8;margin-left:4px;padding-left:16px;color:var(--dim);font-size:14px;letter-spacing:.06em}
+.local:before{content:'';display:inline-block;background:#409570;width:7px;height:7px;border-radius:100%;margin:0 7px 2px 0}
+.main{margin:24px 0 16px}
+.primary{background:var(--green);color:white;border-color:transparent}
+.switch{background:#e5ebe1;padding:4px;border-radius:12px;display:inline-flex;gap:1px}
+.switch button{border:none;background:none;min-height:32px;color:var(--dim);padding:5px 16px;border-radius:9px}
+.switch [aria-pressed=true]{background:var(--card);color:var(--green);box-shadow:0 1px 4px #253b3420}
+.seed,.seat,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 6px #2f453a06;min-width:0}
+.seed{border-radius:11px;padding:0 5px 0 12px;gap:3px;color:var(--dim);font-size:13px}
+.seed input,.seed button,.seat select{border:none;min-height:0;background:none}
+.seed input{width:114px;padding:9px 4px;font:500 14px/1.5 ui-monospace,monospace;color:var(--ink)}
+.seed button{padding:6px}
+.seats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(142px,.8fr);gap:10px;margin-bottom:18px}
+.seat{border-radius:13px;padding:9px 10px 9px 13px;display:flex;align-items:center;gap:7px;cursor:pointer}
+.badge{display:inline-grid;place-items:center;border-radius:50%;width:29px;height:29px;font:800 16px/1 var(--serif);flex:none;background:var(--pale);color:var(--green)}
+.seat:first-child .badge,.dealer{background:#f9eac1;color:#715220}
+.seat select{font-weight:600;flex:1;padding:5px 2px}
+#start{border-radius:13px;font-size:16px}
+#message{color:var(--red);margin:8px 0 16px}
+.layout{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(300px,1fr);gap:18px;align-items:start}
+.felt{color:#fcfffa;border-radius:22px;background:repeating-linear-gradient(40deg,#e0f4df06 0 1px,transparent 1px 4px),radial-gradient(ellipse at 42% 12%,#267765,transparent 72%),linear-gradient(145deg,#145848,#0f493e 80%);box-shadow:0 3px 0 #0f3e36,0 10px 24px #17362c12;overflow:hidden;min-width:0;container-type:inline-size}
+.felt small{color:#c3e2d6}
+.felthead{padding:17px 22px;gap:8px 16px}
+.felt button,.felt select{background:#ffffff10;color:#f3faf3;border-color:#ffffff38;min-height:34px;font-size:13px;padding:5px 9px;border-radius:8px}
+.felt button:hover:not(:disabled){background:#ffffff24}
+.felt select{font-size:15px;font-weight:650}
+.felt option{background:white;color:var(--ink)}
+.felt select:disabled{opacity:1;appearance:none;padding-left:0;border:none;background:transparent;font-size:17px}
+#board{padding:0 18px}
+.player{display:grid;grid-template-columns:112px 1fr 76px;gap:10px;align-items:center;min-height:88px;border-top:1px solid #ffffff29;padding:15px 6px}
+.player.hot{border-radius:10px;background:#ffdb8512;box-shadow:inset 3px 0 var(--gold)}
+.player .badge{color:#d1e7db;background:#0a392e72}
+.player .dealer,.player.won .badge{background:var(--gold);color:#493917}
+.won b,.won .score,.gold{color:var(--gold)}
+.identity b{font-size:14px}.identity small{display:block;font-size:12px}
+.score{text-align:right;font-size:17px;font-weight:650}
+.score small{display:block;font-weight:500}
+.score .minus{color:#ffc7ad}.score .plus{color:#baf7ce}
+.tiles{display:flex;align-items:center;flex-wrap:wrap;gap:6px 2px;min-width:0}
+.tile{display:inline-flex;position:relative;flex-shrink:0;width:24px;aspect-ratio:.735;align-items:center;justify-content:center;vertical-align:middle;background:linear-gradient(110deg,#fffefd,#fbf6e7 94%);border:1px solid #d7d4c5;border-radius:13%;box-shadow:0 2px 0 #d9d4c4,0 3px 2px #071a1620;isolation:isolate;color:#152f35}
+.tile svg{display:block;width:100%;height:100%;overflow:visible}
+.tile.red{background:#fff6e7}
+.tiles .tile{width:clamp(18px,calc((100cqw - 298px) / 14),40px);box-shadow:0 2px 0 #d9d4c4,0 4px 0 #c69239,0 6px 4px #021a1744}
+.drawn,.set{display:inline-flex;gap:1px;margin-left:6px;position:relative}
+.drawn .tile{outline:2px solid var(--gold);outline-offset:1px}
+.set .tile{width:clamp(14px,calc((100cqw - 298px) / 19),30px);background:#e1ece4}
+.set.closed:after{content:'暗杠';font-size:11px;line-height:1.3;position:absolute;bottom:-11px;right:0;background:#0a3e33;padding:0 4px;border-radius:5px;color:#f0f7ee}
+.river .tile{width:22px;box-shadow:0 1px 0 #d9d4c4}
+.controls{background:#062e2866;margin-top:6px;padding:14px 22px 18px}
+#caption{font-size:14px}
+#seek{width:100%;padding:0;min-height:22px;display:block;accent-color:var(--gold);margin:5px 0 7px}
+.controls button{min-width:36px}
+.controls #play{background:var(--gold);color:#213d32;min-width:80px}
+.controls .cluster{gap:4px}
+aside{display:flex;flex-direction:column;gap:14px;min-width:0}
+.pad{padding:17px 19px}
+#summary{border-top:1px solid var(--line);margin-top:12px;padding-top:11px;font-size:14px}
+#summary p+p{margin-top:6px}
+.result{font-size:19px;font-weight:700;color:var(--green)}
+.pill{border-radius:7px;background:var(--pale);color:var(--green);display:inline-block;vertical-align:middle;padding:3px 7px;font-size:12px;font-weight:650}
+#export{padding:5px 8px;min-height:31px;font-size:12px}
+#log{overflow-y:auto;max-height:310px;overscroll-behavior:contain;position:relative;border-top:1px solid var(--line);padding:4px 0 9px}
+#log button{width:100%;border:none;display:grid;grid-template-columns:32px 85px 1fr;gap:6px;justify-items:start;text-align:left;min-height:35px;border-radius:0;font-weight:500;font-size:13px;color:var(--ink);padding:5px 15px}
+#log button[aria-current=true]{background:var(--pale);color:var(--green);font-weight:700;box-shadow:inset 3px 0 var(--green)}
+#log small{font:12px ui-monospace,monospace}
+#log .tile{width:18px;box-shadow:0 1px 0 #d9d4c4}
+#log .key{color:#90551e}
+.tablecard{margin-top:18px;overflow:hidden}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}
+th,td{text-align:right;border-top:1px solid #e9ece5;padding:11px 18px}
+th{font-weight:500;color:var(--dim);font-size:13px;background:#f8faf5}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:650}
+.plus{color:var(--green)}.minus{color:var(--red)}
+#batch{margin-bottom:20px;overflow:hidden}
+#groups{width:86px}
+#benchmark .metric{color:var(--green);font-size:20px}
+#benchmark p{margin-top:6px}
+#batch p{margin-top:9px}
+progress{display:block;width:100%;height:10px;accent-color:var(--green);margin-top:12px}
+footer{margin:19px 0 40px}
+footer p,footer summary{margin-top:8px}
+code{display:inline-block;font:13px ui-monospace,monospace;background:#e8eee5;border-radius:5px;padding:4px 7px;overflow-wrap:anywhere}
+@container (max-width:680px){
+  .player{grid-template-columns:1fr auto;gap:10px;min-height:0;padding:11px 7px 14px}
+  .tiles{grid-column:1/-1;grid-row:2}
+  .tiles .tile{width:min(35px,calc((100cqw - 96px) / 14))}
+  .tiles .set .tile{width:min(27px,calc((100cqw - 96px) / 19))}
+  .river .tile{width:19px}
+  .score,.identity div{display:flex;align-items:center;gap:7px;font-size:15px}
+  .player .badge{width:22px;height:22px;font-size:13px}
+}
+@media(max-width:1000px){
+  .shell{width:calc(100% - 36px)}
+  .layout{grid-template-columns:1fr}
+  aside{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  .seat{padding:8px;gap:4px}
+  .seats{grid-template-columns:repeat(4,minmax(0,1fr)) 122px;gap:7px}
+}
+@media(max-width:760px){
+  .shell{width:calc(100% - 24px)}
+  header .shell{height:61px}
+  h1{font-size:20px}
+  .logo>svg{width:36px;height:36px}
+  .brandtext{padding-left:10px;font-size:12px;margin-left:0}
+  .local{display:none}
+  .main{margin:16px 0 10px}
+  .seats{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}
+  #start{grid-column:1/-1;min-height:42px}
+  .seat select{font-size:14px}
+  .pad{padding:14px}
+  .felthead,.controls{padding:12px 14px}
+  #board{padding:0 9px}
+  .layout{gap:14px}
+  aside{display:flex}
+  #log{max-height:260px}
+  aside .card{width:100%}
+  th,td{font-size:13px;padding:10px 12px}
+  .controls .spread{gap:6px}
+  .controls button{min-width:31px;padding:6px}
+  .switch button{padding:5px 11px}
+  .seed input{width:102px;font-size:13px}
+}
+@media(max-width:490px){
+  .brandtext{font-size:0}.brandtext:after{content:'竞技场';font-size:13px}
+  .main{display:grid;grid-template-columns:1fr auto}
+  .main .switch{grid-row:2;grid-column:1/-1}
+  .switch button{flex:1}
+  .main>.row{display:contents}
+  .main h2{display:none}
+  .seed{justify-content:space-between}
+  #seek{margin:8px 0}
+  .controls .spread{flex-wrap:wrap}
+  #caption{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><div class="shell spread">
+<div class="logo row"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="3" y="2" width="46" height="47" rx="15" fill="#166453"/><path d="M14 20Q10 12 18 12Q27 4 34 12Q42 11 38 21L38 27Q37 41 26 41Q15 41 14 27Z" fill="#fff9de"/><g fill="none" stroke="#ebbd61" stroke-width="3.5" stroke-linecap="round"><path d="M15 18C4 15 5 32 14 30Q19 28 15 24"/><path d="M37 18C48 15 47 32 38 30Q33 28 37 24"/></g><g fill="#16493e"><circle cx="21" cy="25" r="2"/><circle cx="31" cy="25" r="2"/><path d="M23 30Q26 28 29 30L26 33Z"/></g><path d="M23 34Q25 36 26 33Q27 36 29 34" fill="none" stroke="#16493e" stroke-width="1.4" stroke-linecap="round"/></svg><h1>小羊雀室</h1><span class="brandtext">四人日麻 · 自对战竞技场</span></div>
+<div class="row sub"><span class="local">本地运算</span><a href="小羊雀室.html">何切练习</a></div>
+</div></header>
+<main class="shell">
+<section aria-label="对局设置">
+  <div class="spread wrap main">
+    <div class="row"><h2>对局设置</h2><div class="switch" id="modes" role="group" aria-label="赛制">
+      <button data-mode="hand" aria-pressed="true">单局</button><button data-mode="east" aria-pressed="false">东风</button><button data-mode="hanchan" aria-pressed="false">半庄</button>
+    </div></div>
+    <div class="row">
+      <div class="seed cluster"><label for="seed">种子</label><input id="seed" inputmode="numeric" maxlength="10" value="20261227"><button id="shuffle" aria-label="随机种子" title="随机种子"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg></button></div>
+      <button id="batchToggle" aria-controls="batch" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4m0 16h16M9 16v-5m5 5V5m5 11V8"/></svg>批量对战</button>
+    </div>
+  </div>
+  <div class="seats" id="seats"><button class="primary" id="start"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" fill="currentColor"/></svg>开始对局</button></div>
+  <p id="message" hidden role="alert"></p>
+</section>
+<section class="card" id="batch" hidden>
+  <div class="pad">
+    <div class="spread wrap"><h2>同山轮座</h2><div class="row wrap">
+      <label class="sub" for="groups">种子组数</label><input type="number" id="groups" min="1" max="200" value="10">
+      <button id="batchRun" class="primary">开始轮座</button><button id="cancel" hidden>停止</button>
+    </div></div>
+    <p class="sub">沿用上方四个席位和赛制。每组用相同种子打四次，每个 Bot 轮流坐遍四个起始位置。停止时只统计完整组。</p>
+    <progress id="progress" hidden></progress>
+    <p id="status" role="status" class="sub"></p>
+  </div>
+  <div id="totals" class="scroll"></div>
+</section>
+<div class="layout">
+  <section class="felt" aria-label="全桌回放">
+    <div class="spread wrap felthead">
+      <div class="row wrap"><select id="hands" aria-label="选择回看局"></select><small id="context"></small></div>
+      <div class="row"><div class="cluster" id="dora"></div><button id="river" aria-pressed="false">看牌河</button></div>
+    </div>
+    <div id="board"></div>
+    <div class="controls">
+      <div class="spread"><b id="caption"></b><small id="position"></small></div>
+      <input type="range" min="0" max="1" id="seek" aria-label="选择牌谱步骤">
+      <div class="spread">
+        <div class="cluster"><button id="first">配牌</button><button id="back" aria-label="上一步" title="上一步">‹</button><button id="play">播放</button><button id="next" aria-label="下一步" title="下一步">›</button><button id="last">结算</button></div>
+        <small id="source"></small>
+      </div>
+    </div>
+  </section>
+  <aside>
+    <section class="card pad"><div class="spread"><h2>本局结算</h2><button id="export" title="下载本局完整 JSON 牌谱"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>存牌谱</button></div><div id="summary"></div></section>
+    <section class="card"><div class="spread pad"><h2>行动记录</h2><small>点选任一步回看</small></div><div id="log"></div></section>
+  </aside>
+</div>
+<section class="card tablecard">
+  <div class="spread pad wrap"><h2 id="title">本场成绩</h2><small id="matchInfo"></small></div>
+  <div id="standings" class="scroll"></div>
+</section>
+<section class="card tablecard pad" id="benchmark" hidden>
+  <div class="spread wrap"><h2>调优策略 · 留出验证</h2><small>随页面附带的离线实验</small></div>
+  <p class="metric" id="effect"></p>
+  <p class="sub" id="comparison"></p>
+  <p class="sub" id="sample"></p>
+</section>
+<footer class="sub">
+  <p>三赤四麻，起点 25,000 点。回放公开四家手牌，实战时各 Bot 只见自己的手牌和公共信息。改变设置后重新开局生效。</p>
+  <details><summary>查看策略参数与大样本调参方法</summary>
+    <p id="params"></p>
+    <p id="tune"></p>
+  </details>
+</footer>
+</main>
+<script>/*BUNDLE*/</script>
+<script>/*UI*/</script>
+</body>
+</html>

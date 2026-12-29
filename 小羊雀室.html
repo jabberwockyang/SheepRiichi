@@ -1,0 +1,1285 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>小羊雀室 · 何切练习</title>
+<style>
+:root{--paper:#f7f6ef;--ink:#1d3934;--dim:#63766f;--stroke:#dfe4da;--card:#fffefa;--green:#156555;--light:#e8f2e9;--felt:#114f43;--gold:#ffd678;--red:#b3432a;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;--shadow:0 3px 8px #2f453a05}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+input,select,button,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:none;border:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;white-space:nowrap;touch-action:manipulation;transition:color .14s,background .14s,box-shadow .14s,transform .14s}
+button:hover:not(:disabled){filter:brightness(.96)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.46;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #e88847;outline-offset:3px}
+a{color:var(--green)}h1,h2,h3,p{margin:0}h2{font-size:18px;letter-spacing:.02em}h3{font-size:15px}
+small,.muted{color:var(--dim);font-size:13px}strong,b{font-weight:700}
+svg.ico{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.shell{width:min(1104px,calc(100% - 64px));margin:auto}
+.flex,.between,.mid,.group{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}.mid{justify-content:center}.group{gap:8px}.wrap{flex-wrap:wrap}
+header{border-bottom:1px solid #dde1d7}
+header .shell{height:76px}
+header a{color:var(--ink);font-size:14px;text-underline-offset:4px}
+@media(max-width:440px){header .group .status{display:none}}
+.logo{display:flex;align-items:center;gap:11px}
+.logo>svg{width:45px;height:45px}
+h1{font:900 24px/1.1 var(--serif);letter-spacing:.06em}
+.brandtext{font-size:13px;padding-left:16px;border-left:1px solid #cad3c8;color:#68786f;letter-spacing:.06em}
+.status{font-size:13px;display:flex;gap:7px;align-items:center;color:var(--dim)}
+.status:before{content:"";display:block;width:7px;height:7px;background:#409570;border-radius:50%}
+.outline,.solid,.soft,.gold,.ghost{padding:10px 16px;border-radius:11px;line-height:20px;font-size:14px}
+.outline{background:var(--card);box-shadow:var(--shadow);border:1px solid #d4dbd1}
+.ghost{padding:10px 9px;color:#47655d}.ghost:hover,.soft{color:var(--green);background:#e3ede5}
+.solid{color:white;background:var(--green)}
+.gold{color:#283c2c;background:var(--gold);box-shadow:0 2px 0 #e0ac44;font-size:15px;padding:12px 21px}
+.toolbar{margin:26px 0 17px;gap:10px}
+.casePick{position:relative;display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0}
+.casePick select{position:absolute;width:100%;height:100%;inset:0;opacity:0}
+.casePick:focus-within{outline:2px solid #dc9142;outline-offset:4px;border-radius:5px}
+.casePick b{font-size:20px;font-weight:700;white-space:nowrap}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--dim);font-weight:600}
+#caseNum{color:var(--green);font:700 14px/1.3 ui-monospace,monospace;border-right:1px solid #ccd8ce;padding-right:10px}
+.felt{color:#fcfffa;position:relative;border-radius:24px;background:radial-gradient(ellipse at 42% 17%,#267765,transparent 70%),linear-gradient(145deg,#145848,#0f493e 80%);box-shadow:0 3px 0 #0f3e36,0 10px 24px #17362c12;overflow:hidden}
+.felt:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;background:repeating-linear-gradient(40deg,#e0f4df 0 1px,transparent 1px 4px);mask-image:linear-gradient(35deg,black,transparent 48%,black)}
+.felt>*{position:relative}
+.context{padding:20px 29px 0;color:#e2efe7;font-size:14px;font-weight:500;min-height:62px}
+.context .dot{width:3px;height:3px;border-radius:50%;background:#99c8b7}
+.context .tag{border-radius:6px;padding:3px 8px;color:#fcce7c;background:#184238}
+.context button{color:#e7f5ec;font-size:13px;padding:6px 10px;border-radius:8px;background:#ffffff15;font-weight:500}
+.context .micro{color:#c5e2d8}
+.dora{gap:8px;font-size:13px}
+.tile{display:inline-flex;position:relative;flex-shrink:0;width:32px;aspect-ratio: .735;align-items:center;justify-content:center;vertical-align:middle;background:linear-gradient(110deg,#fffefd,#fbf6e7 94%);border:1px solid #d7d4c5;border-radius:5px;box-shadow:0 2px 0 #d9d4c4,0 3px 2px #071a1620;isolation:isolate;color:#152f35}
+.tile svg{display:block;width:100%;height:100%;overflow:visible}
+.dora .tile,.context .tile{width:25px;border-radius:4px}
+.tile.red{background:#fff6e7}
+.hand{display:flex;align-items:end;justify-content:center;gap:clamp(4px,.58vw,7px);margin:0 auto;padding:30px 32px 21px}
+.piece{flex-direction:column;min-width:0;width:6.4%;max-width:67px;position:relative;gap:14px;padding-top:8px}
+.piece.drawn{margin-left:1.5%}
+.piece .tile{width:100%;border-radius:12%;box-shadow:0 2px 0 #fcf8eb,0 5px 0 #c9c9b4,0 8px 0 #c69239,0 10px 5px #021a1788;transition:transform .18s,box-shadow .18s;transform-origin:50% 100%}
+.piece .index{color:#bbd7cc;font:500 13px/1.4 ui-monospace,monospace}
+.piece.drawn .index{font-size:12px;white-space:nowrap}
+.piece:hover .tile{transform:translateY(-4px)}
+.piece.picked .tile{transform:translateY(-9px);box-shadow:0 0 0 3px var(--gold),0 6px 0 #d4932b,0 10px 8px #18362980;background:#fff9de}
+.piece.picked .index,.piece.suggested .index{color:var(--gold);font-weight:800}
+.piece.suggested:before{position:absolute;content:"";width:0;height:0;top:-14px;border:6px solid transparent;border-top:8px solid var(--gold)}
+.piece.suggested:not(.picked):before{top:-4px}
+.piece:disabled{opacity:.86}.piece.picked:disabled{opacity:1}
+.piece:disabled:hover .tile{transform:none}
+#rivers{padding:16px 30px 0}
+.riverline{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:13px;color:#d3ecde;margin:6px 0}
+.riverline>span:first-child{min-width:68px}.riverline .tile{width:24px}
+.bottom{border-top:1px solid #ffffff20;background:#062e2860;padding:19px 28px;min-height:96px;gap:14px}
+.bottom small{color:#bcdbd0}
+.pickline{display:flex;align-items:center;gap:12px}
+.pickline .tile{width:39px}.pickline h2{font-size:23px;line-height:1.4;letter-spacing:0}
+.pickline .over{color:#f5d18b;font-size:13px;font-weight:600;margin-right:5px}
+.miniCheck{display:inline-flex;flex-direction:row;align-items:center;gap:7px;cursor:pointer;font-weight:500;font-size:14px;white-space:nowrap}
+input[type=checkbox]{appearance:auto;min-height:0;width:16px;height:16px;padding:0;accent-color:var(--green);margin:0}
+.felt input[type=checkbox]{accent-color:var(--gold)}
+.whiteBtn{color:white;padding:9px 11px;border-radius:9px;border:1px solid #ffffff55;font-size:13px}
+.switch{background:#e6eae1;padding:4px;display:inline-flex;gap:1px;border-radius:11px}
+.switch button{color:#556b63;padding:7px 12px;border-radius:8px;font-size:13px;line-height:19px}
+.switch button.active{background:var(--card);box-shadow:0 1px 4px #253b3420;color:var(--green)}
+.switch button svg{width:16px;height:16px}
+.controls{margin:22px 0 15px}
+.controls .hint{color:var(--dim);font-size:13px}
+.card{border:1px solid var(--stroke);background:var(--card);border-radius:18px;box-shadow:var(--shadow);min-width:0}
+.cards{display:grid;grid-template-columns:1.13fr 1fr;gap:18px;align-items:start}
+.cardHead{padding:19px 22px 14px}.cardHead .switch button{padding:5px 10px}
+.c-head{font-size:12px;color:var(--dim);font-weight:500}
+.compare{width:100%;display:grid;grid-template-columns:1.43fr .83fr 1.15fr .85fr 16px;text-align:left;align-items:center;gap:6px;padding:10px 21px;line-height:1.35}
+.compare.c-head{border-bottom:1px solid var(--stroke)}
+button.compare{white-space:normal;font-size:14px;font-weight:500;min-height:65px;border-bottom:1px solid #e9ebe4;border-left:3px solid transparent;padding-left:18px}
+.compare:disabled{opacity:.82}.compare.active:disabled{opacity:1}.compare:hover{background:#f7f9f5}
+.compare.active{background:#e9f3eb;border-left-color:#21846b}
+.compare .tile{width:27px;border-radius:4px}
+.compare .ico{color:#93a79e;width:16px}
+.compare.active .ico{color:var(--green)}
+.badge{font-size:11px;display:inline-block;background:#d4eadd;padding:3px 7px;color:#146450;border-radius:5px;font-weight:650;line-height:15px;white-space:nowrap}
+.badge.hot{color:#aa3f28;background:#fce4d9}
+.compare .badge{margin-left:2px}
+.strong{color:var(--green);font-weight:650}.hot{color:var(--red)}
+.risk{display:inline-flex;align-items:center;gap:8px;font-size:13px}
+.risk em{width:7px;height:7px;display:inline-block;border-radius:50%;background:#5e9b78}
+.risk.med em{background:#dca649}.risk.high em{background:#d36745}
+.more{padding:13px;width:100%;color:var(--dim);font-size:13px}
+.detail{padding:22px}
+.stats{padding:14px 0 17px;display:flex;align-items:stretch;gap:21px}
+.stats>div{border-right:1px solid var(--stroke);padding-right:24px}
+.stats>div:last-child{border:0;padding:0}
+.stats b{font-size:24px;line-height:1.4;display:block;font-variant-numeric:tabular-nums}
+.stats small{font-size:12px}
+.outs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.out{display:flex;align-items:center;flex-direction:column;gap:5px;font-size:12px;font-variant-numeric:tabular-nums;color:#556c63}
+.out.dead{opacity:.5}.out .tile{width:30px}
+.note{font-size:14px;line-height:1.8;padding:12px 15px;background:#eff4eb;border-radius:10px;color:#345746}
+.note.warn{color:#9b402b;background:#fcf0e8}
+.detail details,.helpBody details{border-top:1px solid var(--stroke);margin-top:15px;padding-top:13px}
+details summary{cursor:pointer;font-size:14px;font-weight:600}
+details[open] summary{margin-bottom:11px}
+.miniLine{padding:6px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+.miniLine+ .miniLine{border-top:1px dashed #e0e4d9}
+.miniLine .tile{width:22px}
+.winCard{padding:28px}.winCard .big{font-weight:750;color:var(--green);font-size:34px;margin:12px 0}
+.winCard .note{margin:16px 0}
+#assistant{padding:21px;margin-bottom:16px}
+#assistant p,#assistant .actions{margin-top:12px}
+#assistant code{overflow-wrap:anywhere}
+textarea{min-height:110px;resize:vertical}
+#assistant textarea{margin-top:10px}
+footer{padding:24px 0 32px;font-size:12px;color:#687b72}
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);border-radius:13px;background:#173e36;padding:13px 19px;box-shadow:0 9px 28px #103a3333;color:white;z-index:30;width:max-content;max-width:88%;font-size:14px}
+dialog{border:none;background:var(--card);color:var(--ink);padding:0;border-radius:20px;width:min(750px,calc(100% - 26px));max-height:91dvh;box-shadow:0 23px 80px #102d343f}
+dialog::backdrop{background:#13292077;backdrop-filter:blur(3px)}
+.dHead,.dFoot{padding:16px 24px;background:var(--card);position:sticky;z-index:5}
+.dHead{top:0;border-bottom:1px solid var(--stroke)}
+.dFoot{bottom:0;border-top:1px solid var(--stroke)}
+.formBody,.helpBody{padding:20px 24px}
+.helpBody h3{margin-bottom:6px}.helpBody p,.helpBody li{font-size:14px;line-height:1.9;margin-bottom:10px}
+.helpBody ul,.helpBody ol{padding-left:21px;margin:9px 0 18px}
+.helpBody code,.callout{background:#eaf1e7;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.close{width:32px;height:32px;border-radius:9px;background:#edf1e9}
+label.field{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:550;min-width:0}
+input,textarea,select{min-width:0;width:100%;border:1px solid #cfdacf;background:#fff;border-radius:9px;padding:9px 11px;font-size:15px;outline:0;font-weight:500}
+input:focus,textarea:focus,select:focus{border-color:var(--green)}
+input[type=text],textarea{font-family:ui-monospace,"SF Mono",monospace}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:14px 0}
+.eq4{grid-template-columns:repeat(4,1fr)}.wide{grid-column:1/-1}
+#fhand{font-size:17px;color:var(--green);font-weight:600;letter-spacing:.015em}
+#miniHand{min-height:49px;display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:7px}
+#miniHand .tile{width:30px}
+#miniHand .tile:last-child{margin-left:6px}
+.pad{padding:12px;background:#eef3ea;border-radius:12px;margin:9px 0 15px}
+.pad .tile{width:100%;border-radius:11%}
+.keys{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin:8px 0 3px;max-width:485px}
+.keys button{max-width:41px;min-width:0}.keys button:hover{transform:translateY(-2px)}
+.pad .soft{padding:4px 7px;font-size:13px;background:#dee9dd}
+.formBody details{margin-top:14px;border:1px solid var(--stroke);border-radius:11px;padding:10px 13px}
+.opp{margin:10px 0;display:grid;grid-template-columns:40px 1fr 63px 94px;gap:8px;align-items:center;font-size:13px}
+.opp select{padding-left:8px;padding-right:1px}
+#editError{color:var(--red);font-size:13px;flex:1;line-height:1.4}
+.actionRow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#payload{font-size:13px}
+@media(max-width:930px){
+ .shell{width:calc(100% - 40px)}.context{padding:15px 22px 0}.bottom{padding:15px 22px}.hand{padding:26px 21px 18px}
+ .cards{grid-template-columns:1.12fr 1fr;gap:12px}
+ .compare{grid-template-columns:1.32fr .85fr 1fr .95fr 12px;font-size:13px;gap:4px;padding:9px 13px}
+ button.compare{padding-left:10px;font-size:13px}
+ .compare .badge{font-size:10px;padding:2px 4px}
+ .compare .group{gap:4px}
+ .detail,.cardHead{padding:16px}
+ .stats{gap:14px}.stats>div{padding-right:14px}.controls .hint{display:none}
+ .casePick b{font-size:18px}
+ .outline,.solid,.soft{padding:9px 12px}
+}
+@media(max-width:770px){
+ header .shell{height:64px}.logo>svg{width:38px;height:38px}.logo{gap:8px}h1{font-size:21px}.brandtext{display:none}
+ .cards{grid-template-columns:1fr;gap:14px}
+ .cards .detail{grid-row:1}.piece{gap:12px}.hand{gap:4px}.piece .tile{box-shadow:0 2px 0 #d7d8c2,0 5px 0 #c69239,0 8px 3px #091c1455}
+ .casePick b{font-size:17px}.toolbar{margin:14px 0}.controls{margin:16px 0 12px}
+ .context{min-height:53px;font-size:13px}.pickline h2{font-size:19px}.detail{padding:18px}
+ .gold{padding:10px 14px;font-size:14px}.bottom{padding:17px 19px}.pickline .tile{width:34px}
+ .compare{grid-template-columns:1.42fr .95fr 1.14fr .85fr 14px;padding:9px 16px}
+ button.compare{padding-left:13px;min-height:58px;font-size:14px}
+ .compare .group{gap:7px}.compare .badge{padding:2px 6px}
+ .casePick{max-width:70%}
+ .stats{gap:24px}.stats>div{padding-right:24px}
+ input,textarea,select{font-size:16px}
+ .dHead,.dFoot,.formBody,.helpBody{padding:14px 16px}
+}
+@media(max-width:640px){
+ .shell{width:calc(100% - 26px)}.status{font-size:12px}header .group{gap:6px}
+ header button.ghost{font-size:13px;padding:8px 0 8px 7px}
+ .toolbar{flex-wrap:wrap;gap:10px}.toolbar>.group{gap:5px}
+ .toolbar .casePick{max-width:none}
+ .toolbar .hideNarrow{display:none}
+ .casePick b{font-size:16px}.casePick{gap:5px}#caseNum{padding-right:6px;font-size:12px}
+ .toolbar button{padding:8px 9px;font-size:13px;gap:5px}
+ .toolbar .ico{width:16px;height:16px}
+ .context{padding:13px 14px 0;font-size:12px;gap:6px;flex-wrap:wrap;min-height:42px}
+ .context .group{gap:5px}.context button{padding:5px 7px;font-size:12px}
+ .context .dora{font-size:12px;gap:5px}.dora .tile{width:21px}
+ .dora .ico{width:14px}.felt{border-radius:17px}
+ .hand{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:20px 18px 14px;gap:11px 6px}
+ .piece,.piece.drawn{width:100%;margin:0;align-self:end;justify-self:center;padding-top:5px;gap:9px}
+ .piece.drawn .index{font-size:11px;line-height:15px}
+ .piece .index{font-size:11px;line-height:15px}
+ .piece.picked .tile{transform:translateY(-4px);box-shadow:0 0 0 2px var(--gold),0 4px 0 #d4932b,0 7px 6px #18362980}
+ .piece.suggested:before{top:-11px;border-width:5px}.piece.suggested:not(.picked):before{top:-7px}
+ .bottom{padding:14px;gap:12px;min-height:78px;flex-wrap:wrap}
+ .bottom .group{gap:8px}.bottom .miniCheck{font-size:13px}
+ .pickline{gap:9px}.pickline .tile{width:30px}.pickline h2{font-size:18px}
+ .pickline .over{font-size:12px}.pickline small{font-size:12px}
+ .bottom .group:only-child{width:100%}.bottom .group:last-child{margin-left:auto}
+ .gold{padding:9px 13px}.whiteBtn{font-size:12px;padding:7px}
+ .controls .switch button{padding:6px 10px;font-size:13px}
+ .controls .ghost{padding:6px 5px;font-size:13px}
+ .cardHead h2,.detail h2{font-size:17px}
+ .opp{grid-template-columns:31px 1fr 52px 72px;gap:5px}
+ .opp select,.opp input[type=text]{font-size:14px;padding:9px 4px}
+ .opp .miniCheck{gap:4px;font-size:13px}
+ .formBody details{padding:9px}.keys{gap:7px 4px}
+ .pad{padding:9px}#miniHand .tile{width:23px}
+ .eq4{grid-template-columns:1fr 1fr}
+ .formBody .fgrid{gap:10px}
+ .stats{gap:17px}.stats>div{padding-right:17px}
+ .stats b{font-size:21px}
+ #rivers{padding:10px 15px 0}.riverline{gap:4px}.riverline .tile{width:19px}
+ .winCard{padding:20px}footer{flex-wrap:wrap}.detail .outs{gap:7px}
+ .compare .tile{width:23px}.compare .group{gap:5px}
+ .compare{grid-template-columns:1.55fr .85fr 1.14fr .87fr 11px;gap:3px;padding:9px 10px}
+ button.compare{padding-left:7px;font-size:13px}
+ .compare .badge{font-size:10px;padding:2px 4px}
+}
+@media(max-width:380px){
+ .hand{padding-left:13px;padding-right:13px;gap:11px 4px}
+ .stats{gap:14px}.stats>div{padding-right:14px}
+ .controls .switch button{padding:6px 7px}.controls .ghost{font-size:12px}
+ .compare .badge{padding:1px 3px}.compare .group{gap:3px}
+ .toolbar .casePick b{font-size:15px}.toolbar{gap:6px}.toolbar button{padding:7px}
+}
+</style>
+</head>
+<body>
+<header><div class="shell between">
+<div class="logo"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="3" y="2" width="46" height="47" rx="15" fill="#166453"/><path d="M14 20Q10 12 18 12Q27 4 34 12Q42 11 38 21L38 27Q37 41 26 41Q15 41 14 27Z" fill="#fff9de"/><g fill="none" stroke="#ebbd61" stroke-width="3.5" stroke-linecap="round"><path d="M15 18C4 15 5 32 14 30Q19 28 15 24"/><path d="M37 18C48 15 47 32 38 30Q33 28 37 24"/></g><g fill="#16493e"><circle cx="21" cy="25" r="2"/><circle cx="31" cy="25" r="2"/><path d="M23 30Q26 28 29 30L26 33Z"/></g><path d="M23 34Q25 36 26 33Q27 36 29 34" fill="none" stroke="#16493e" stroke-width="1.4" stroke-linecap="round"/></svg><h1>小羊雀室</h1><span class="brandtext">四人日麻 · 何切练习</span></div>
+<div class="group"><span class="status">本地运算</span><a href="小羊竞技场.html" target="_blank" rel="noopener">竞技场</a><button class="ghost" data-do="help"><i data-i="help"></i>用法</button></div></div></header>
+<main class="shell">
+<section class="toolbar between">
+<div class="casePick"><span id="caseNum"></span><b id="caseName"></b><i data-i="down"></i><select aria-label="选择练习" id="cases"></select></div>
+<div class="group"><button class="outline" data-do="random"><i data-i="shuffle"></i>随机<span class="hideNarrow">发牌</span></button><button class="solid" data-do="edit"><i data-i="edit"></i>录入<span class="hideNarrow">牌局</span></button></div>
+</section>
+<section class="felt" aria-label="手牌与执行">
+<div class="context between" id="context"></div>
+<div id="rivers" hidden></div><div class="hand" id="hand"></div>
+<div class="bottom between" id="bottom" aria-live="polite"></div>
+</section>
+<div class="controls between">
+<div class="group"><div class="switch" id="modes"><button data-do="human"><i data-i="hand"></i>小羊点牌</button><button data-do="agent"><i data-i="agent"></i>Skydive</button></div><span class="hint" id="hint"></span></div>
+<button class="ghost" data-do="blind" id="blind"></button>
+</div>
+<section id="assistant" class="card" hidden></section>
+<div id="panels"></div>
+<footer class="between"><span>仅供离线练习与复盘 · 无需登录，不读屏，不操作其他应用</span><span>小羊雀室　v1.0</span></footer>
+</main>
+<dialog id="editor" aria-label="录入局面">
+<div class="dHead between"><h2>录入牌局</h2><button class="close" data-do="close" aria-label="关闭"><i data-i="x"></i></button></div>
+<div class="formBody">
+<label class="field">手牌 · 按从左到右的顺序，末张是摸牌或荣和来牌<input id="fhand" type="text" autocomplete="off" spellcheck="false" placeholder="示例 123m789p34567s11z7s"></label>
+<div id="miniHand"></div>
+<div class="pad"><div class="between"><span id="targetLabel" class="muted"></span><div class="group"><button class="soft" data-do="clearField">清空</button><button class="soft" data-do="back">退一张</button></div></div><div class="keys" id="keys"></div></div>
+<p class="muted">m 万　p 筒　s 索　z 字　0 赤五。字牌 1–7 依次为东南西北白发中。点选输入框后可用上方牌键追加。</p>
+<div class="fgrid">
+<label class="field">现在要做什么<select id="fphase"><option value="draw">摸牌后切牌 / 自摸</option><option value="ron">检查末张能否荣和</option><option value="call">吃碰后切牌</option></select></label>
+<label class="field">固定面子 · 空格分组<input type="text" id="fmelds" placeholder="123m 555z !9999s"></label>
+<label class="field">自己的牌河<input type="text" id="friver" placeholder="按顺序填入弃牌"></label>
+<label class="field">宝牌指示牌<input type="text" id="findicators" placeholder="填翻开的指示牌"></label>
+<label class="field wide">其他可见牌 · 只记尚未计入的牌<input type="text" id="fvisible" placeholder="如他人吃碰杠公开的其余牌"></label>
+</div>
+<div class="fgrid eq4">
+<label class="field">场风<select id="fround"></select></label>
+<label class="field">自风<select id="fseat"></select></label>
+<label class="field">剩余牌山<input type="number" id="fremain" min="0" max="70" placeholder="未知"></label>
+<label class="field">打法<select id="fstyle"><option value="balance">均衡</option><option value="attack">进攻</option><option value="defend">防守</option></select></label>
+</div>
+<div class="actionRow"><label class="miniCheck"><input type="checkbox" id="fclosedRiichi">已立直</label><label class="miniCheck"><input type="checkbox" id="freds">三赤</label><label class="miniCheck"><input type="checkbox" id="flastHand">末局</label></div>
+<h3 style="margin:18px 0 6px">其他三家</h3><div id="other"></div>
+<p class="muted">把被鸣走的牌留在原牌河，再填副露时别重复计算。上述牌河也可用牌键录入。</p>
+<details id="adv"><summary>顺位、振听与特殊情况</summary>
+<div class="fgrid">
+<label class="field wide">点数 · 自己、下家、对家、上家<input type="text" id="fscores"></label>
+<label class="field wide">吃碰后执行前须填禁切牌 · 如 3m6m<input type="text" id="fblocked"></label>
+<div class="actionRow wide"><label class="miniCheck"><input type="checkbox" id="ftemporary">同巡漏和</label><label class="miniCheck"><input type="checkbox" id="friichiPass">立直后漏和</label><label class="miniCheck"><input type="checkbox" id="fippatsu">一发</label><label class="miniCheck"><input type="checkbox" id="frinshan">岭上</label><label class="miniCheck"><input type="checkbox" id="fhaitei">海底 / 河底</label></div>
+</div><div id="otherSafe"></div>
+</details>
+<details id="jsonDetails"><summary>用 JSON 交换局面</summary><p class="muted">可从脚本或另一台设备粘贴局面。导入后仍需点击“分析这手牌”。</p><textarea id="stateText" aria-label="局面 JSON" spellcheck="false"></textarea><div class="actionRow"><button class="soft" data-do="load">导入表单</button><button class="outline" data-do="generate">从表单生成</button></div></details>
+</div>
+<div class="dFoot between"><span role="alert" id="editError"></span><button class="outline" data-do="clean">全部清空</button><button class="solid" data-do="submit">分析这手牌</button></div>
+</dialog>
+<dialog id="help" aria-label="使用说明"><div class="dHead between"><h2>小羊雀室怎么用</h2><button class="close" data-do="close" aria-label="关闭"><i data-i="x"></i></button></div>
+<div class="helpBody">
+<h3>先试第一题</h3>
+<p>点最后的七索，再点三索。切七索会听二、五、八索，但自己打过二索，因此三张都不能荣和。切三索，改听七索和东。你会怎么选？</p>
+<h3>两种执行方式，共用一套判断</h3>
+<ol><li><b>小羊点牌</b>　箭头是建议，金框是你选的牌。点任何手牌比较，按切牌按钮才会在本页执行。切完可以撤回，也可以随机再摸一张，练自己的牌效。续摸不模拟对手行动。</li>
+<li><b>Skydive</b>　可复制本地动作、核对后执行，或让能操作本页的助手按指令点“执行本题”。已换题或牌序不符时，旧指令会被拒绝。此页面不会主动联系 Skydive。</li>
+<li><b>先盲选</b>　先隐藏建议，自己选牌再揭晓。切换例题会保留盲选模式，方便和五步羊轮流做题。</li></ol>
+<h3>换成自己的牌</h3>
+<p>在“录入”里点牌或输入 <code>123m789p34567s11z7s</code>。手牌按屏幕顺序写，末尾为刚摸到或要检查荣和的牌。输入的固定面子不放入手牌。暗杠前加 !，如 <code>!1111s</code>。不清楚余牌数时可留空，不会主动建议立直。</p>
+<details><summary>怎么看数字</summary>
+<p>向听数同时考虑普通型、七对子和国士无双。有效进张按降低向听数的牌计算，扣除已知牌，包含本次切出的牌。未见枚数包含对手手中和王牌中的牌，不能保证摸得到。五的枚数含赤五。</p>
+<p>风险是启发式指数，越低越保守。只对打过这张牌的那家保证现物。筋、壁、宝牌、立直、明副露数、场况会影响估计。攻守权重可调整，并非放铳概率或胜率。</p>
+<p>试算用相同的未见牌抽样比较前三种切法，之后按简化牌效走到听牌，再固定待牌。只看牌形，不要求有役，不考虑他家先和、打点、鸣牌和出铳。试算独立于首选，不会改变建议。</p></details>
+<details><summary>适用范围和计分约定</summary>
+<p>四人日麻，食断，默认三赤。检查自摸、荣和、无役、振听和已立直摸切。支持录好面子后的切牌。吃碰后请在“顺位、振听与特殊情况”里填好食替禁切牌。不会决定吃、碰、杠、抢杠、流局选择或自动推断食替禁切。检查来牌时“不荣和”仅指不能荣和。</p>
+<p>常见役种按高点法计算，连风对子 4 符，不切上满贯。役满每种单倍，忽略天和、地和、双立直、里宝、本场、供托、包牌等。未来待牌的示例打点优先按普通五，不计一发等临时役。结果不等于平台结算。</p></details>
+<p class="muted" style="margin-top:16px">本地练习工具，不接入线上对局。刷新会清空未导出的进度。</p>
+</div></dialog>
+<div id="toast" role="status" hidden></div>
+<script id="engine">
+/* 小羊雀室 · dependency-free riichi study engine. Node >=18 or modern browser.
+   This module consumes local, explicit positions. It never reads a game client. */
+(function(root, make) {
+  const api=make();
+  if(typeof module==='object' && module.exports) {
+    module.exports=api;
+    if(require.main===module) api.cli(process.argv.slice(2));
+  } else root.Sheep=api;
+})(typeof globalThis!=='undefined'?globalThis:this, function(){
+'use strict';
+const VERSION='1.0.0', SUITS='mpsz', Z='东南西北白发中', DIGITS='一二三四五六七八九', ORPHANS=[0,8,9,17,18,26,27,28,29,30,31,32,33];
+const all=Array.from({length:34},(_,i)=>i), zero=()=>Array(34).fill(0), pos=['下家','对家','上家'];
+const num=i=>i%9+1,suit=i=>Math.floor(i/9),code=i=>num(i)+SUITS[suit(i)],idx=t=>9*SUITS.indexOf(t[1])+(+t[0]||5)-1;
+const label=t=> t[1]==='z'? Z[+t[0]-1] : (t[0]==='0'?'赤五':DIGITS[+t[0]-1])+'万筒索'[SUITS.indexOf(t[1])];
+const terminal=i=>i>=27||i%9===0||i%9===8, count=xs=>{const c=zero();for(const t of xs)c[idx(t)]++;return c};
+const dora=i=>i<27?(i%9===8?i-8:i+1):i<31?(i===30?27:i+1):(i===33?31:i+1);
+const cmp=(a,b)=>idx(a)-idx(b)||Number(a[0]==='0')-Number(b[0]==='0');
+function check(ok,msg){if(!ok)throw Error(msg)}
+function parse(v,what='牌') {
+  if(Array.isArray(v))return v.flatMap(x=>{check(typeof x==='string',what+'必须为牌码');return parse(x,what)});
+  check(typeof v==='string',what+'必须是字符串或牌码数组');
+  let s=v.toLowerCase().replace(/[\s,，|、]/g,'').replace(/[东東南西北白发發中]/g,x=>(Z.indexOf(x==='東'?'东':x==='發'?'发':x)+1)+'z');
+  const arr=[];
+  for(let p=0;p<s.length;){
+    const m=/^(\d+)([mpsz])/.exec(s.slice(p));
+    check(m,what+'的「'+s.slice(p,p+8)+'」无法识别。示例 123m456p789s11z');
+    for(const n of m[1]){check(m[2]!=='z'||n>='1'&&n<='7','字牌只用 1z 到 7z');arr.push(n+m[2])}
+    p+=m[0].length;
+  }
+  return arr;
+}
+function pack(ts){let a='',last='';for(const t of ts){if(t[1]!==last)a+=last;a+=t[0];last=t[1]}return a+last}
+function group(s) {
+  check(typeof s==='string','每组副露用一个牌码串');
+  const closed=s.startsWith('!'), tiles=parse(closed?s.slice(1):s,'面子').sort(cmp), ids=tiles.map(idx);
+  const i=ids[0],length=ids.length;
+  check(length===3||length===4,'每组吃碰须 3 张，杠须 4 张');
+  check(!closed||length===4,'! 只用于暗杠');
+  const same=ids.every(j=>j===i);
+  check(same||(length===3&&i<27&&i%9<7&&ids[1]===i+1&&ids[2]===i+2),'无效的固定面子 '+s);
+  return {i,kind:same?length===4?'kan':'trip':'seq',open:!closed,tiles};
+}
+function fullSet(reds=true){
+  return all.flatMap(i=>Array.from({length:4},(_,k)=>reds&&i<27&&num(i)===5&&k===0?'0'+code(i)[1]:code(i)));
+}
+function normalize(input){
+  const s=typeof input==='string'?{hand:input}:input;
+  check(s&&typeof s==='object'&&!Array.isArray(s),'需要局面对象或手牌串');
+  const hand=parse(s.hand,'手牌'), melds=typeof s.melds==='string'?s.melds.trim().split(/[\s,，]+/).filter(Boolean):s.melds??[];
+  check(Array.isArray(melds)&&melds.length<=4,'固定面子最多四组');
+  const groups=melds.map(group),closed=groups.every(g=>!g.open);
+  check(hand.length===14-3*groups.length,'目前有 '+hand.length+' 张手牌。固定 '+groups.length+' 组时须填 '+(14-3*groups.length)+' 张，含末尾的摸牌或来牌。');
+  const phase=s.phase??'draw',style=s.style??'balance';
+  check(['draw','call','ron'].includes(phase),'phase 仅支持 draw、call、ron');
+  check(['attack','balance','defend'].includes(style),'未知打法');
+  check(phase!=='call'||groups.some(g=>g.open&&g.kind!=='kan'),'吃碰后切牌须有已吃碰的面子');
+  const river=parse(s.river??'','自己牌河'),indicators=parse(s.indicators??'','指示牌'),visible=parse(s.visible??'','其他明牌');
+  check(indicators.length<=5,'指示牌最多五枚');
+  check(s.opponents==null||Array.isArray(s.opponents)&&s.opponents.length<=3,'对手最多三位，按下、对、上顺序');
+  const opponents=pos.map((_,j)=>{
+    const o=s.opponents?.[j]??{};
+    check(typeof o==='object' && !Array.isArray(o),'请为每家填写牌河与立直状态');
+    check(o.riichi==null||typeof o.riichi==='boolean','立直标记必须为布尔值');
+    return {river:parse(o.river??'',pos[j]+'牌河'),riichi:!!o.riichi,safe:parse(o.safe??'',pos[j]+'额外现物'),calls:o.calls??0};
+  });
+  for(const o of opponents)check(Number.isInteger(o.calls)&&o.calls>=0&&o.calls<=4&&!(o.riichi&&o.calls),'对手明副露数应为 0 至 4，副露后无法立直');
+  for(const b of ['reds','locked','riichiPass','temporary','lastHand','rinshan','haitei','ippatsu'])check(s[b]===undefined||typeof s[b]==='boolean',b+' 必须是布尔值');
+  const reds=s.reds!==false,locked=!!s.locked, seat=s.seat??1, round=s.round??1, remain=s.remain??null;
+  check(Number.isInteger(seat)&&seat>=1&&seat<=4&&Number.isInteger(round)&&round>=1&&round<=4,'自风、场风均用 1 至 4');
+  check(remain===null||Number.isInteger(remain)&&remain>=0&&remain<=70,'剩余巡摸牌数须为 0 至 70');
+  check(!locked||closed,'明副露后不能立直');
+  check(!s.riichiPass||locked,'立直后漏和须勾选已立直');
+  check(!s.ippatsu||locked,'一发须已立直');
+  check(!s.temporary||phase==='ron'&&!locked,'同巡振听仅适用于未立直的荣和检查');
+  check(!s.rinshan||phase==='draw'&&groups.some(g=>g.kind==='kan')&&!s.haitei&&!s.ippatsu,'岭上摸牌需要有杠，不能与海底或一发并存');
+  check(!s.haitei||phase!=='call'&&(remain===0||remain===null),'海底或河底须为最后一张');
+  const scores=s.scores??[25000,25000,25000,25000];
+  check(Array.isArray(scores)&&scores.length===4&&scores.every(x=>Number.isFinite(x)&&x>=0&&x<1000000),'请按自、下、对、上填写四个非负分数');
+  const blocked=parse(s.blocked??'','禁止切牌').map(idx);
+  check(!blocked.length||phase==='call','禁切只用于吃碰后');
+  const used=groups.flatMap(g=>g.tiles),allVisible=[...hand,...used,...river,...indicators,...visible,...opponents.flatMap(o=>o.river)];
+  const stock=new Map();
+  for(const t of fullSet(reds))stock.set(t,1+(stock.get(t)||0));
+  for(const t of allVisible) {
+    const n=stock.get(t)||0;
+    check(n>0,label(t)+' 数量超出牌组。检查重复记录、副露和赤五设置。');stock.set(t,n-1);
+  }
+  const seen=count(allVisible), unseen=Array.from(stock,([k,n])=>Array(n).fill(k)).flat();
+  check(remain===null||remain<=unseen.length,'余牌数超过未见牌总数');
+  const idata={hand, melds:groups.map(g=>(g.open?'':'!')+pack(g.tiles)),river,indicators,visible,opponents,reds,locked,seat,round,remain,phase,style,scores,
+    blocked:blocked.map(code),lastHand:!!s.lastHand,temporary:!!s.temporary,riichiPass:!!s.riichiPass,haitei:!!s.haitei,rinshan:!!s.rinshan,ippatsu:!!s.ippatsu};
+  return {...idata,groups,closed,used,fixed:count(used),seen,unseen,stock,doras:indicators.map(t=>dora(idx(t))),idata};
+}
+
+/* Exact distance to a complete hand, minus one. Each suit is scanned left to
+   right. a,b are outstanding copies due on this and the next rank from
+   sequences started previously. Cap targets by one's own declared melds.
+   Vector [2*melds + pair] stores minimum missing tiles for that target. */
+const memo=new Map(), INF=60, BASE=[0,INF,INF,INF,INF,INF,INF,INF,INF,INF];
+function block(h,f,n,a=0,b=0,honor=false){
+  if(n===0)return BASE;
+  const k=((((h*1953125+f)*10+n)*5+a)*5+b)*2+Number(honor);
+  let saved=memo.get(k); if(saved)return saved;
+  const v=new Array(10).fill(INF),cap=4-f%5-a,own=h%5, hn=Math.floor(h/5),fn=Math.floor(f/5);
+  for(let trip=0;trip<=1;trip++)for(let pair=0;pair<=1;pair++){
+    const single=trip*3+pair*2,space=cap-single;
+    if(space<0)continue;
+    const most=honor||n<3?0:space;
+    for(let seq=0;seq<=most;seq++){
+      const next=block(hn,fn,n-1,b+seq,seq,honor);
+      const add=Math.max(0,a+single+seq-own),j=(trip+seq)*2+pair;
+      for(let r=0;r+j<=9;r+=1+pair)if(add+next[r]<v[r+j])v[r+j]=add+next[r];
+    }
+  }
+  if(memo.size>160000)memo.clear();
+  memo.set(k,v);return v;
+}
+// Even targets require two pair-free halves. Odd targets require the pair
+// in exactly one half. Every whole-suit vector costs 0 at index 0.
+function merge(A,B,limit){
+  const v=[0,Math.min(A[1],B[1]),0,0,0,0,0,0,0,0];
+  for(let m=2;m<limit;m+=2){
+    let plain=INF,pair=INF;
+    for(let x=0;x<=m;x+=2){
+      const y=m-x;
+      plain=Math.min(plain,A[x]+B[y]);
+      pair=Math.min(pair,A[x]+B[y+1],A[x+1]+B[y]);
+    }
+    v[m]=plain;v[m+1]=pair;
+  }
+  return v;
+}
+function combined(A,B,limit){
+  let best=INF;
+  for(let j=0;j<=limit;j++)best=Math.min(best,A[j]+B[limit-j]);
+  return best-1;
+}
+function keyOf(c,o,n){let k=0;for(let i=o+n-1;i>=o;i--)k=5*k+c[i];return k}
+function keys(c){return [keyOf(c,0,9),keyOf(c,9,9),keyOf(c,18,9),keyOf(c,27,7)]}
+const empty=zero(),noFixed=keys(empty),powers=Array.from({length:9},(_,j)=>5**j);
+// Reuse common whole-suit results independently of the recursive search
+// cache. Its entries turn over rapidly when the bots declare many melds.
+const suitMemo=new Map();
+function suitBlock(h,f,honor){
+  const key=h+1953125*f+(honor?1953125**2:0);
+  let v=suitMemo.get(key);
+  if(!v){
+    v=block(h,f,honor?7:9,0,0,honor);
+    if(suitMemo.size>50000)suitMemo.clear();
+    suitMemo.set(key,v);
+  }
+  return v;
+}
+function special(c){
+  let pairs=0,distinct=0,orphans=0,hasPair=0;
+  for(let i=0;i<34;i++){if(c[i]>0)distinct++;if(c[i]>1)pairs++}
+  for(const i of ORPHANS){if(c[i]>0)orphans++;if(c[i]>1)hasPair=1}
+  return {seven:6-pairs+Math.max(0,7-distinct),kokushi:13-orphans-hasPair,distinct,hasPair};
+}
+function distance(c,openN=0,fixed=empty,detail=false){
+  const lim=9-2*openN, f=openN?keys(fixed):noFixed;
+  const left=merge(suitBlock(keyOf(c,0,9),f[0],false),suitBlock(keyOf(c,9,9),f[1],false),lim);
+  const right=merge(suitBlock(keyOf(c,18,9),f[2],false),suitBlock(keyOf(c,27,7),f[3],true),lim);
+  const regular=combined(left,right,lim);
+  const {seven,kokushi}=openN?{seven:null,kokushi:null}:special(c);
+  const shanten=openN?regular:Math.min(regular,seven,kokushi);
+  return detail?{shanten,regular,seven,kokushi}:shanten;
+}
+function shanten(hand,melds=[]){
+  const arr=parse(hand), fixed=melds.map(group).flatMap(g=>g.tiles);
+  check(melds.length<=4&&[13,14].includes(arr.length+3*melds.length),'手牌数与固定面子不符');
+  check(count([...arr,...fixed]).every(n=>n<=4),'牌超出四枚');
+  return distance(count(arr),melds.length,count(fixed),true);
+}
+/* Enumerate all winning decompositions, including which group receives the
+   winning tile. A ron-completed triplet is open only for fu and concealed trips. */
+function decompositions(c,need){
+  const out=[],bag=[];
+  function dfs(p){
+    let i=0;while(i<34&&!c[i])i++;
+    if(i===34){if(p>=0&&bag.length===need)out.push({p,sets:bag.slice()});return}
+    if(p<0&&c[i]>=2){c[i]-=2;dfs(i);c[i]+=2}
+    if(bag.length===need)return;
+    if(c[i]>=3){c[i]-=3;bag.push({i,kind:'trip',open:false});dfs(p);bag.pop();c[i]+=3}
+    if(i<27&&i%9<7&&c[i+1]&&c[i+2]){
+      c[i]--;c[i+1]--;c[i+2]--;bag.push({i,kind:'seq',open:false});dfs(p);
+      bag.pop();c[i]++;c[i+1]++;c[i+2]++;
+    }
+  }
+  dfs(-1);return out;
+}
+function settle(fu,han,yakuman,dealer,tsumo) {
+  const base=yakuman?8000*yakuman:han>=13?8000:han>=11?6000:han>=8?4000:han>=6?3000:han>=5?2000:Math.min(2000,fu*2**(han+2));
+  const pay=x=>Math.ceil(base*x/100)*100;
+  if(!tsumo)return {points:pay(dealer?6:4),ron:pay(dealer?6:4)};
+  const child=pay(dealer?2:1),parent=pay(2);
+  return {points:2*child+parent,child,parent:dealer?null:parent};
+}
+// Rule primitive for a complete hand. The referee supplies any eligible ura
+// dora in state.doras (tile indices) and sets transient flags only at the win.
+function score(tiles,state,tsumo,riichi=state.locked,now=false) {
+  const c=count(tiles), win=idx(tiles.at(-1)), allTiles=[...tiles,...state.used], a=count(allTiles),ids=all.filter(i=>a[i]);
+  const closed=state.closed, seat=26+state.seat,round=26+state.round;
+  const bonus=state.doras.reduce((n,k)=>n+a[k],0)+allTiles.filter(t=>t[0]==='0').length;
+  const suits=new Set(ids.filter(i=>i<27).map(suit)), honors=ids.some(i=>i>=27);
+  const common=[],add=(arr,y,n=1)=>arr.push({name:y,han:n});
+  if(closed&&tsumo)add(common,'门前清自摸和');
+  if(closed&&riichi){
+    if(now&&state.doubleRiichi)add(common,'双立直',2);
+    else add(common,'立直');
+  }
+  if(now&&state.ippatsu&&riichi)add(common,'一发');
+  if(now&&state.chankan&&!tsumo)add(common,'抢杠');
+  if(now&&state.rinshan&&tsumo)add(common,'岭上开花');
+  if(now&&state.haitei)add(common,tsumo?'海底摸月':'河底捞鱼');
+  if(ids.every(i=>!terminal(i)))add(common,'断幺九');
+  if(suits.size===1)add(common,honors?'混一色':'清一色',(honors?3:6)-(closed?0:1));
+  if(ids.every(terminal))add(common,'混老头',2);
+  const ultra=[];
+  if(now&&tsumo&&state.firstTurn&&!state.groups.length)ultra.push(state.seat===1?'天和':'地和');
+  if(ids.every(i=>i>=27))ultra.push('字一色');
+  if(ids.every(i=>i<27&&terminal(i)))ultra.push('清老头');
+  if(ids.every(i=>[19,20,21,23,25,32].includes(i)))ultra.push('绿一色');
+  if(!state.groups.length&&!honors&&suits.size===1){
+    const off=9*suit(ids[0]);if([3,1,1,1,1,1,1,1,3].every((n,i)=>a[off+i]>=n))ultra.push('九莲宝灯');
+  }
+  let best=null;
+  function save(list,fu,limit){
+    const baseHan=list.reduce((n,y)=>n+y.han,0);
+    if(!baseHan&&!limit.length)return;
+    const han=limit.length?0:baseHan+bonus;
+    const v={yaku:limit.length?limit:list.map(x=>x.name),han,fu:limit.length?0:fu,bonus:limit.length?0:bonus,yakuman:limit.length,
+             ...settle(fu,han,limit.length,state.seat===1,tsumo)};
+    if(!best||v.points>best.points||v.points===best.points&&v.han>best.han)best=v;
+  }
+  if(!state.groups.length){
+    if(ORPHANS.every(i=>c[i])&&ORPHANS.some(i=>c[i]===2))save([],0,[...ultra,'国士无双']);
+    if(ids.length===7&&ids.every(i=>c[i]===2))save([...common,{name:'七对子',han:2}],25,ultra);
+  }
+  for(const {p,sets} of decompositions(c,4-state.groups.length)){
+    const allSets=sets.concat(state.groups),seqs=allSets.filter(g=>g.kind==='seq').map(g=>g.i);
+    const trips=allSets.filter(g=>g.kind!=='seq'),tri=trips.map(g=>g.i);
+    const receives=[];if(p===win)receives.push(-1);
+    sets.forEach((g,i)=>{if(win===g.i||g.kind==='seq'&&win>g.i&&win<=g.i+2)receives.push(i)});
+    for(const w of receives){
+      const g=sets[w],list=common.slice(),limit=ultra.slice();
+      const pairFu=2*(Number(p>=31)+Number(p===seat)+Number(p===round));
+      const waitFu=(w===-1||g.kind==='seq'&&(win===g.i+1||g.i%9===0&&win===g.i+2||g.i%9===6&&win===g.i))?2:0;
+      const pinfu=closed&&!pairFu&&!waitFu&&seqs.length===4;
+      let fu=20+pairFu+waitFu+(closed&&!tsumo?10:0)+(tsumo&&!pinfu?2:0),concealed=0;
+      if(pinfu)add(list,'平和');
+      const dragons=tri.filter(i=>i>=31).length,winds=tri.filter(i=>i>=27&&i<31).length;
+      if(dragons===3)limit.push('大三元');else if(dragons===2&&p>=31)add(list,'小三元',2);
+      if(winds===4)limit.push('大四喜');else if(winds===3&&p>=27&&p<31)limit.push('小四喜');
+      const k=trips.filter(g=>g.kind==='kan').length;
+      if(k===4)limit.push('四杠子');else if(k===3)add(list,'三杠子',2);
+      for(const t of trips){
+        if(t.i>=31)add(list,'役牌·'+Z[t.i-27]);
+        if(t.i===seat)add(list,'自风');
+        if(t.i===round)add(list,'场风');
+        const isOpen=t.open||!tsumo&&t===g;
+        if(!isOpen)concealed++;
+        fu+=(t.kind==='kan'?8:2)*(isOpen?1:2)*(terminal(t.i)?2:1);
+      }
+      if(concealed===4)limit.push('四暗刻');else if(concealed===3)add(list,'三暗刻',2);
+      if(!seqs.length)add(list,'对对和',2);
+      const triple=arr=>arr.some(i=>i<9&&arr.includes(i+9)&&arr.includes(i+18));
+      if(triple(seqs))add(list,'三色同顺',closed?2:1);
+      if(triple(tri))add(list,'三色同刻',2);
+      if([0,9,18].some(i=>seqs.includes(i)&&seqs.includes(i+3)&&seqs.includes(i+6)))add(list,'一气通贯',closed?2:1);
+      if(closed){
+        const pairs=[...new Set(seqs)].reduce((n,i)=>n+Math.floor(seqs.filter(k=>k===i).length/2),0);
+        if(pairs>=2)add(list,'二杯口',3);else if(pairs===1)add(list,'一杯口');
+      }
+      if(seqs.length&&terminal(p)&&tri.every(terminal)&&seqs.every(i=>i%9===0||i%9===6))add(list,honors?'混全带幺九':'纯全带幺九',(honors?2:3)-(closed?0:1));
+      if(!closed&&fu===20)fu=30;
+      save(list,Math.ceil(fu/10)*10,limit);
+    }
+  }
+  return best;
+}
+// Effective draw indices for a 13-tile equivalent hand, including exhausted
+// waits. Compute the cost of the other three suits once per changed suit.
+// A single draw can improve each form by at most one shanten, so only forms
+// tied at the current minimum matter. Passing 0 restricts results to wins.
+function effective(c,openN=0,fixed=empty,sh=distance(c,openN,fixed)){
+  const lim=9-2*openN,h=keys(c),f=openN?keys(fixed):noFixed;
+  const v=h.map((k,j)=>suitBlock(k,f[j],j===3));
+  const left=merge(v[0],v[1],lim),right=merge(v[2],v[3],lim);
+  const regular=combined(left,right,lim)===sh;
+  const spec=openN?null:special(c),seven=spec?.seven===sh,kokushi=spec?.kokushi===sh;
+  const result=[];
+  if(!regular&&!seven&&!kokushi)return result;
+  for(let j=0;j<4;j++){
+    const rest=regular?merge(v[j^1],j<2?right:left,lim):null;
+    for(let k=0;k<(j===3?7:9);k++){
+      const i=j*9+k;
+      if(c[i]+fixed[i]>=4)continue;
+      if(seven&&(c[i]===1||!c[i]&&spec.distinct<7)||
+         kokushi&&terminal(i)&&(!c[i]||c[i]===1&&!spec.hasPair)||
+         regular&&combined(suitBlock(h[j]+powers[k],f[j],j===3),rest,lim)<sh)result.push(i);
+    }
+  }
+  return result;
+}
+function waitsOf(c,S){return effective(c,S.groups.length,S.fixed,0)}
+function furiten(S,waits,discard=-1){
+  const inRiver=new Set(S.river.map(idx));inRiver.add(discard);
+  const matches=waits.filter(i=>inRiver.has(i)).map(code);
+  return {blocked:matches.length>0||S.riichiPass||S.temporary,matches,riichiPass:S.riichiPass,temporary:S.temporary};
+}
+function emptyFuri(){return {blocked:false,matches:[],riichiPass:false,temporary:false}}
+function shape(d){
+  const tags=[];
+  if(d.regular===d.shanten)tags.push('普通型');
+  if(d.seven===d.shanten)tags.push('七对子');
+  if(d.kokushi===d.shanten)tags.push('国士无双');
+  return tags;
+}
+function threats(S){
+  return S.opponents.map((o,j)=>{
+    const safe=new Set([...o.river,...o.safe].map(idx));
+    const late=S.remain!==null?S.remain<=24:o.river.length>=11;
+    return {name:pos[j],safe,active:o.riichi||o.calls>=2,weight:o.riichi?1:o.calls>=3?.82:o.calls===2?.55:o.calls===1?.23:late?.20:.07,
+            riichi:o.riichi,dealer:(S.seat-1+j+1)%4===0};
+  });
+}
+function danger(t,S,enemies) {
+  const i=idx(t), val=num(i), bonus=Number(t[0]==='0')+S.doras.filter(d=>d===i).length;
+  let total=0,max=0;
+  const details=enemies.map(o=>{
+    const reasons=[];let r=0;
+    if(o.safe.has(i))reasons.push('现物');
+    else {
+      if(i>=27){
+        r=[0,48,29,12,4][S.seen[i]];reasons.push('字牌已见'+S.seen[i]+'枚');
+      }else{
+        r=[0,48,60,73,79,84,79,73,60,48][val];
+        const sides=[];if(val>=4)sides.push(i-3);if(val<=6)sides.push(i+3);
+        const safeSides=sides.filter(d=>o.safe.has(d)).length;
+        if(safeSides){const full=safeSides===sides.length;reasons.push(full?'筋':'半筋');r*=full?.58:.82}
+        const seqs=[i-2,i-1,i].filter(a=>a>=0&&suit(i)===suit(a)&&a%9<=6);
+        const possible=seqs.filter(a=>[a,a+1,a+2].every(b=>b===i||S.seen[b]<4)).length;
+        if(possible<seqs.length){reasons.push('壁');r*=.52+.48*possible/seqs.length}
+        if(S.seen[i]>=3)r*=.90;
+      }
+      if(bonus){r+=10*bonus;reasons.push('宝牌')}
+      if(!reasons.length)reasons.push('无筋');
+      r=Math.min(99,Math.round(r));
+    }
+    const weighted=r*o.weight*(o.dealer?1.12:1);total+=weighted;max=Math.max(max,weighted);
+    return {who:o.name,riichi:o.riichi,active:o.active,index:r,reasons};
+  });
+  return {value:Math.min(145,Math.round(max*.75+total*.45)),details};
+}
+function profile(S,enemies) {
+  const lead=S.scores[0]-Math.max(...S.scores.slice(1)), last=S.scores[0]<Math.min(...S.scores.slice(1));
+  let pressure=enemies.filter(o=>o.active).length, weight=1;
+  if(S.lastHand&&lead>0)weight=lead>=8000?1.7:1.35;
+  if(S.lastHand&&last)weight=.55;
+  if(S.style==='defend')weight*=2.6;
+  if(S.style==='attack')weight*=.12;
+  return {lead,last,pressure,weight};
+}
+function tieCost(i,c,S) {
+  let w=0;
+  if(i<27)for(let k=-2;k<=2;k++)if(k&&i+k>=0&&suit(i+k)===suit(i))w+=c[i+k]*(Math.abs(k)===1?1.2:.6);
+  if(i>=31||i===26+S.round||i===26+S.seat)w+=S.seen[i]>=3?.1:1.6;
+  return w+1.8*c[i]+(terminal(i)?0:.35);
+}
+function winData(S,rem,entry){
+  let tsumo=0,ron=0,withRiichi=0,total=0;
+  for(const info of entry.effective){
+    const i=idx(info.tile),live=info.left;
+    const variants=i<27&&num(i)===5&&S.reds?[code(i),'0'+code(i)[1]]:[code(i)];
+    const best=variants.find(t=>S.stock.get(t))||code(i);
+    info.ron=score([...rem,best],S,false,S.locked);
+    info.tsumo=score([...rem,best],S,true,S.locked);
+    if(live){
+      if(info.ron)ron+=live;
+      if(info.tsumo)tsumo+=live;
+      total+=live*(info.tsumo?.points||0);
+      if(S.closed&&!S.locked)withRiichi+=live*(score([...rem,best],S,true,true)?.points||0);
+    }
+    info.exampleTile=best;
+  }
+  entry.tsumoOuts=tsumo;entry.ronOuts=entry.furiten.blocked?0:ron;
+  entry.noYakuOuts=entry.ukeire-ron;
+  entry.tsumoPoints=tsumo?Math.round(total/tsumo):0;
+  entry.riichiPoints=entry.ukeire?Math.round(withRiichi/entry.ukeire):0;
+  const enough=S.remain!==null&&S.remain>=4&&!S.haitei;
+  entry.canRiichi=Boolean(S.closed&&!S.locked&&S.phase==='draw'&&S.scores[0]>=1000&&enough);
+}
+function makeRow(S,t,enemies,plan) {
+  const i=idx(t), slot=S.hand.lastIndexOf(t)+1;
+  const rest=S.hand.slice();rest.splice(slot-1,1);const c=count(rest);
+  const d=distance(c,S.groups.length,S.fixed,true);
+  const e=effective(c,S.groups.length,S.fixed,d.shanten).map(j=>({tile:code(j),left:4-S.seen[j]}));
+  const u=e.reduce((a,b)=>a+b.left,0), dangerInfo=danger(t,S,enemies);
+  const row={tile:t,label:label(t),slot,from:S.phase==='draw'&&slot===S.hand.length?'draw':'hand',
+    shanten:d.shanten,paths:shape(d),ukeire:u,effective:e,types:e.filter(b=>b.left>0).length,
+    furiten:d.shanten===0?furiten(S,e.map(b=>idx(b.tile)),i):emptyFuri(),risk:dangerInfo.value,vs:dangerInfo.details,
+    lostDora:Number(t[0]==='0')+S.doras.filter(v=>v===i).length,canRiichi:false,recommendRiichi:false};
+  if(!row.shanten)winData(S,rest,row);
+  const kept=rest.concat(S.used).reduce((n,a)=>n+Number(a[0]==='0')+S.doras.filter(v=>v===idx(a)).length,0);
+  const tempo=d.shanten===0?0:d.shanten===1?-65:-65-46*(d.shanten-1);
+  let power=tempo+Math.min(u,65)*(d.shanten===0?4.5:d.shanten===1?1.25:.84)+row.types*.4;
+  if(d.shanten===0) {
+    if(!u||!row.tsumoOuts)power-=113;
+    if(row.furiten.blocked)power-=28;
+    if(!S.closed)power-=(u-row.ronOuts)*2;
+    const damaCost=plan.pressure>0&&u<5||S.lastHand&&plan.lead>0;
+    row.recommendRiichi=!!(row.canRiichi&&u>0&&!row.furiten.blocked&&
+      (row.ronOuts<u||(!damaCost&&row.tsumoPoints<8000&&S.remain>=8)));
+    const pts=row.recommendRiichi?row.riichiPoints:row.tsumoPoints;
+    power+=Math.min(24,Math.log2(1+pts/1000)*5.5);
+  }
+  const riskRate=(d.shanten===0?.52:d.shanten===1?1.0:1.54)/(1+Math.min(4,kept)*.09);
+  const defense=row.risk*riskRate*plan.weight;
+  const eff=power-row.lostDora*7-tieCost(i,c,S);
+  row.attackScore=+eff.toFixed(3);
+  row.score=+(eff-defense).toFixed(3);
+  return row;
+}
+function stateId(S) {
+  // A quick mismatch check for a copied exercise, not an authentication token.
+  const s=JSON.stringify(S.idata);
+  let h=2166136261;
+  for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);
+  return (h>>>0).toString(16).padStart(8,'0').toUpperCase();
+}
+function packet(S,action,row=null){
+  return {format:'sheep/1',id:stateId(S),action,tile:row?row.tile:S.hand.at(-1),slot:row?row.slot:null,
+    label:row?row.label:label(S.hand.at(-1)),from:row?row.from:S.phase==='ron'?'offered':'draw',
+    riichi:!!row?.recommendRiichi,hand:pack(S.hand)};
+}
+function describe(row,S,plan,attack){
+  const lines=[];
+  if(S.locked)lines.push('已立直，本次摸牌没有和牌，只考虑摸切。');
+  else if(attack.tile!==row.tile&&row.risk<attack.risk)lines.push('若只看进攻会切'+attack.label+'。改切'+row.label+'，可降低当前的防守风险。');
+  if(!row.shanten){
+    if(row.furiten.matches.length)lines.push('舍牌振听。待牌中有'+row.furiten.matches.map(label).join('、')+'出现在自己的舍牌里，整组无法荣和。');
+    if(row.furiten.riichiPass)lines.push('立直后漏和，本局只能自摸。');
+    if(!row.ukeire)lines.push('形听，但待牌已全部可见。');
+    if(row.noYakuOuts&&!row.furiten.blocked&&!S.locked)lines.push('当前不立直有 '+row.noYakuOuts+' 枚形听进张无役，不能靠宝牌单独荣和。');
+    if(S.remain===null&&!S.haitei&&S.closed&&!S.locked)lines.push('未填余牌数，暂不建议宣言立直。');
+    if(row.recommendRiichi)lines.push(row.ronOuts<row.ukeire?'建议立直，给无役的待牌增加役。':'建议立直，提高这手牌的打点。');
+    else if(row.canRiichi&&!row.furiten.blocked&&row.ukeire)lines.push('倾向默听，保留换牌或撤退的余地。');
+  }
+  const safe=row.vs.filter(v=>v.active&&!v.index).map(v=>v.who);
+  if(safe.length)lines.push('这张是'+safe.join('、')+'的现物。');
+  if(S.lastHand&&plan.lead>0)lines.push('末局领先 '+plan.lead+' 点，防守权重提高。');
+  if(S.lastHand&&plan.last)lines.push('末局暂列第四，进攻权重提高。');
+  if(row.lostDora)lines.push('会打掉 '+row.lostDora+' 番宝牌。');
+  if(!lines.length)lines.push(row.shanten?'优先推进'+row.paths.join('或')+'，兼顾有效进张、宝牌和牌形。':'此切法保持听牌，先比较未见的待牌和打点。');
+  return lines;
+}
+function analyze(input){
+  const S=normalize(input),tiles=S.hand,cr=count(tiles), n=S.groups.length;
+  const enemies=threats(S),plan=profile(S,enemies), base={version:VERSION,id:stateId(S),hand:tiles,dora:S.doras.map(code),closed:S.closed,profile:plan,rows:[],notes:[]};
+  const pre=count(tiles.slice(0,-1));
+  if(S.locked)check(distance(pre,n,S.fixed)===0,'勾选了已立直，但去掉最后一张后未听牌。请核对手牌顺序。');
+  if(S.phase==='ron'){
+    const w=waitsOf(pre,S),f=furiten(S,w);
+    const fits=w.includes(idx(tiles.at(-1)));
+    const value=fits?score(tiles,S,false,S.locked,true):null;
+    const ok=fits&&!!value&&!f.blocked;
+    const why=!fits?'这张牌无法组成和牌牌形。':f.matches.length?'舍牌振听，'+f.matches.map(label).join('、')+'也在待牌中，整组都无法荣和。':f.temporary?'同巡漏和，尚未轮到自己摸牌。':f.riichiPass?'立直后漏和，不能再荣和。':!value?'牌形已成，但没有役。宝牌不能单独构成役。':'可以荣和。';
+    return {...base,decision:packet(S,ok?'ron':'pass'),win:ok?value:null,waits:w.map(code),furiten:f,notes:[why]};
+  }
+  let noYaku=false;
+  if(S.phase==='draw'&&distance(cr,n,S.fixed)<0){
+    const value=score(tiles,S,true,S.locked,true);
+    if(value)return {...base,decision:packet(S,'tsumo'),win:value,notes:['牌形完整且有役。振听不限制自摸。']};
+    noYaku=true;
+  }
+  const forbidden=new Set(S.blocked.map(idx));
+  const actions=[...new Set(S.locked?[tiles.at(-1)]:tiles)].filter(t=>!forbidden.has(idx(t)));
+  check(actions.length,'没有可切的牌，请核对禁切设置');
+  const rows=actions.map(t=>makeRow(S,t,enemies,plan));
+  const order=(a,b)=>b.score-a.score||b.ukeire-a.ukeire||a.lostDora-b.lostDora||b.slot-a.slot;
+  rows.sort(order);
+  const best=rows[0],attack=rows.slice().sort((a,b)=>b.attackScore-a.attackScore||order(a,b))[0];
+  const notes=describe(best,S,plan,attack);
+  if(noYaku)notes.unshift('当前无役，不能自摸。');
+  if(S.phase==='call'&&!S.blocked.length)notes.push('未提供禁切牌，请核对食替限制。');
+  return {...base,decision:packet(S,'discard',best),notes,rows};
+}
+function brief(p){
+  if(p.action==='discard')return (p.riichi?'立直，':'')+'切'+p.label+'（左起第 '+p.slot+' 张，'+(p.from==='draw'?'摸切':'手切')+'）';
+  return {ron:'荣和',tsumo:'自摸',pass:'不荣和'}[p.action]+' · '+p.label;
+}
+function execute(input,proposed=null,manual=null){
+  // Pure, local transition. Bind BOTH the ordered hand and the current position.
+  const S=normalize(input),a=analyze(input),expected=a.decision;
+  check(S.phase!=='call'||S.blocked.length,'吃碰后需要先填写食替禁切牌，才可执行。');
+  let p;
+  if(manual!==null) {
+    check(expected.action==='discard','当前无需切牌');
+    const slot=manual.slot,tile=S.hand[slot-1],r=a.rows.find(r=>r.tile===tile);
+    check(Number.isInteger(slot)&&r&&(!S.locked||slot===S.hand.length),'该位置不允许切牌');
+    check(!manual.riichi||r.canRiichi,'该位置不能宣言立直');
+    p={...packet(S,'discard',r),slot,from:S.phase==='draw'&&slot===S.hand.length?'draw':'hand',riichi:!!manual.riichi};
+  }else{
+    p=proposed?.decision??proposed;
+    check(p&&typeof p==='object','请传入本题的动作 JSON');
+    check(p.id===a.id&&p.hand===expected.hand,'局面已变，拒绝旧指令。请重新获取本题动作。');
+    for(const k of Object.keys(expected))check(p[k]===expected[k],'动作不匹配（'+k+'）。请核对赤牌、牌序和位置。');
+    p=expected;
+  }
+  const hand=S.hand.slice(),river=S.river.slice(),scores=S.scores.slice();
+  if(p.action==='discard'){hand.splice(p.slot-1,1);river.push(p.tile);if(p.riichi)scores[0]-=1000}
+  if(p.action==='pass')hand.pop();
+  return {id:a.id,performed:p,hand:pack(hand),river:pack(river),scores,locked:S.locked||p.riichi,win:a.win||null};
+}
+function randomSource(seed){
+  let a=seed>>>0;
+  return ()=>{a=(Math.imul(a,1664525)+1013904223)>>>0;return a/4294967296};
+}
+function shuffle(array,rng=Math.random){
+  const a=array.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(rng()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a;
+}
+/* Paired rollouts on the same unseen draws. Once ready, hold the wait.
+   This is a solo exercise about tenpai speed, not an estimate of match equity. */
+function simulate(input,{trials=200,draws=5,seed=2026}={}){
+  check(Number.isInteger(trials)&&trials>=1&&trials<=5000,'试算次数 1 至 5000');
+  check(Number.isInteger(draws)&&draws>=1&&draws<=12,'试算步数 1 至 12');
+  check(Number.isInteger(seed),'种子须为整数');
+  const S=normalize(input),a=analyze(input),rng=randomSource(seed),n=S.groups.length;
+  const k=Math.min(draws,S.unseen.length,S.haitei?0:S.remain===null?12:Math.floor(S.remain/4));
+  check(k>0,'余牌不足以再自摸一巡');
+  check(a.rows.length,'该局面没有可试算的切牌');
+  const rows=a.rows.slice(0,3).map(r=>{
+    const c=count(S.hand);c[idx(r.tile)]--;
+    return {tile:r.tile,c,sh:r.shanten,tenpai:0,winShape:0};
+  });
+  const cache=new Map();
+  for(let j=0;j<trials;j++){
+    const wall=S.unseen.slice(),path=[];
+    for(let i=0;i<k;i++){const m=Math.floor(rng()*wall.length);path.push(idx(wall[m]));wall[m]=wall.at(-1);wall.pop()}
+    for(const r of rows){
+      let sh=r.sh;const c=r.c.slice();
+      for(const x of path){
+        c[x]++;
+        const d=distance(c,n,S.fixed);
+        if(d<0){sh=-1;break}
+        if(sh===0){c[x]--;continue}
+        const key=c.join('');
+        let cut=cache.get(key);
+        if(cut===undefined){
+          let value=Infinity;
+          for(const t of all)if(c[t]){
+            c[t]--;
+            const z=distance(c,n,S.fixed)*100+tieCost(t,c,S)+3*Number(S.doras.includes(t));
+            c[t]++;if(z<value){value=z;cut=t}
+          }
+          cache.set(key,cut);
+        }
+        c[cut]--;sh=d;
+      }
+      if(sh<=0)r.tenpai++;
+      if(sh<0)r.winShape++;
+    }
+  }
+  return {trials,draws:k,seed,rows:rows.map(({tile,tenpai,winShape})=>({tile,tenpai,winShape}))};
+}
+function cli(args) {
+  const fs=require('node:fs');
+  try{
+    if(args.includes('--help')||args.includes('-h')){
+      console.log('node riichi.js [hand | state.json | -] [--brief | --packet | --apply action.json | --manual N | --trials 200]\n省略输入或使用 - 可从标准输入读取局面 JSON。只处理本地数据。');return;
+    }
+    function option(k){
+      const i=args.indexOf(k);if(i<0)return undefined;
+      check(args[i+1]!==undefined,k+' 缺参数');return args.splice(i,2)[1];
+    }
+    const apply=option('--apply'),manual=option('--manual'),trials=option('--trials');
+    const flags=args.filter(s=>s.startsWith('--')),src=args.filter(s=>!s.startsWith('--'));
+    check(src.length<=1&&flags.every(f=>['--packet','--brief'].includes(f))&&flags.length+Number(apply!==undefined)+Number(manual!==undefined)+Number(trials!==undefined)<=1,'命令格式不正确。用 --help 查看。');
+    const s=src[0]??'-',raw=s==='-'?fs.readFileSync(0,'utf8'):s.endsWith('.json')?fs.readFileSync(s,'utf8'):s;
+    const input=raw.trim().startsWith('{')?JSON.parse(raw):raw.trim();
+    let value;
+    if(apply!==undefined)value=execute(input,JSON.parse(fs.readFileSync(apply,'utf8')));
+    else if(manual!==undefined)value=execute(input,null,{slot:Number(manual)});
+    else if(trials!==undefined)value=simulate(input,{trials:Number(trials)});
+    else{
+      value=analyze(input);
+      if(flags.includes('--brief')){console.log(brief(value.decision)+'\n'+value.notes.join(' '));return}
+      if(flags.includes('--packet'))value=value.decision;
+    }
+    console.log(JSON.stringify(value,null,2));
+  }catch(err){console.error(JSON.stringify({error:err.message}));process.exitCode=1}
+}
+return {VERSION,parse,pack,idx,code,label,cmp,dora,fullSet,normalize,shanten,analyze,execute,simulate,shuffle,brief,cli,
+        count,distance,group,effective,waitsOf,score,threats,danger,tieCost};
+});
+
+</script>
+<script>
+const CASES=[
+ {name:'一张牌的分岔',state:{hand:'123m789p34567s11z7s',river:'9m8p2s',indicators:'6s',opponents:[{river:'19p4z'},{river:'8m1p3z'},{river:'7z9s9m'}],seat:2,round:1,remain:56}},
+ {name:'上家立直',state:{hand:'24689m1348p256s3z5m',river:'7z1p9s9m3p7p4z',indicators:'4m',opponents:[{river:'98m91p6z3s2m'},{river:'5z1s4m2z3p8s1m'},{river:'3z7z9s7p2p1s0s',riichi:true}],seat:2,round:2,remain:38,lastHand:true,scores:[37200,16400,24000,22400]}},
+ {name:'七对还是两杯口',state:{hand:'112233m440566p8s8p',river:'1s9p6z2s',indicators:'7s',seat:3,round:1,remain:50}},
+ {name:'十三面听',state:{hand:'19m19p19s1234567z5p',indicators:'9m',seat:4,round:1,remain:62}},
+ {name:'副露后的取舍',state:{hand:'23467m2238p7s8m',melds:['666z'],indicators:'1p',river:'1s3z1z9m7s',seat:3,round:1,remain:46}},
+ {name:'振听也能自摸',state:{hand:'123456m22789p45s6s',river:'3s1z',indicators:'1p',seat:2,round:1,remain:57}},
+ {name:'明明没切过这张',state:{hand:'123456m22789p45s6s',river:'3s1z',indicators:'1p',seat:2,round:1,remain:57,phase:'ron'}},
+ {name:'立直后摸到赤五',state:{hand:'123456m22789p45s0m',river:'1z9s',indicators:'4m',seat:2,round:1,remain:57,locked:true}}
+];
+if(typeof module!=='undefined'&&module.exports)module.exports=CASES;
+
+</script>
+<script>
+'use strict';
+const ink='#172e3e',red='#c83325',jade='#087055',blue='#20568d';
+const txt=(x,y,sz,t,c)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+sz+'" font-family="Kaiti SC,STKaiti,KaiTi,Songti SC,Noto Serif CJK SC,serif" font-weight="900" fill="'+c+'" stroke="'+c+'" stroke-width=".55">'+t+'</text>';
+function pip(x,y,r,c){
+ return '<g transform="translate('+x+' '+y+')"><circle r="'+r+'" fill="'+c+'"/><circle r="'+(r*.66)+'" fill="none" stroke="#fffdfa" stroke-width="'+(r*.14)+'"/><circle r="'+(r*.24)+'" fill="#fffaf1"/></g>';
+}
+function stick(x,y,w,h,c,a=0){
+ return '<g transform="translate('+x+' '+y+') rotate('+a+')"><rect x="'+(-w*.38)+'" y="'+(-h*.5)+'" width="'+(w*.76)+'" height="'+h+'" rx="2" fill="'+c+'"/>'+[-.4,0,.4].map(v=>'<rect x="'+(-w*.5)+'" y="'+(h*v-1.8)+'" width="'+w+'" height="3.6" rx="1.3" fill="'+c+'"/><path d="M'+(-w*.25)+' '+(h*v+2)+'h'+(w*.5)+'" stroke="white" stroke-width=".9"/>').join('')+'</g>';
+}
+const memoTiles={};
+function tile(t){
+ if(memoTiles[t])return memoTiles[t];
+ const n=Number(t[0])||5,isRed=t[0]==='0',s=t[1];let body='';
+ if(s==='m')body=txt(30,35,32,'一二三四五六七八九'[n-1],isRed?red:ink)+txt(30,70,33,'萬',red);
+ if(s==='z')body=n===5?'<rect x="10" y="10" width="40" height="60" rx="3" fill="none" stroke="'+blue+'" stroke-width="4"/><rect x="14" y="14" width="32" height="52" fill="none" stroke="'+blue+'" stroke-width="1"/>':txt(30,56,43,'東南西北白發中'[n-1],n===6?jade:n===7?red:ink);
+ if(s==='p'){
+   if(n===1)body=pip(30,40,23,blue)+pip(30,40,12,jade)+pip(30,40,6,red);
+   if(n===2)body=pip(30,22,13,jade)+pip(30,58,13,blue);
+   if(n===3)body=pip(16,17,11,blue)+pip(30,40,11,red)+pip(44,63,11,jade);
+   if(n===4||n===5){for(const x of [16,44])for(const y of [17,63])body+=pip(x,y,10.8,isRed?red:y===17?blue:jade);if(n===5)body+=pip(30,40,11,red)}
+   if(n===6)for(const x of [17,43])for(const y of [16,40,64])body+=pip(x,y,10.5,y===16?jade:red);
+   if(n===7){for(let j=0;j<3;j++)body+=pip(13+17*j,12+10*j,8,jade);for(let x of [18,42])for(let y of [48,67])body+=pip(x,y,8.5,red)}
+   if(n===8)for(const x of [18,42])for(let y=13;y<=67;y+=18)body+=pip(x,y,8.4,blue);
+   if(n===9)for(const x of [13,30,47])for(const y of [17,40,63])body+=pip(x,y,7.6,y<25?jade:y<45?red:blue);
+ }
+ if(s==='s'){
+   if(n===1)body='<path fill="'+jade+'" d="M15 72Q3 37 32 25Q35 6 45 13Q51 18 40 27Q52 50 29 57L24 71L20 56Z"/><path d="M13 52Q18 24 35 37Q29 46 13 52Z" fill="'+blue+'" stroke="#fcf4e1" stroke-width="2"/><path d="M33 55l10 10m-18-6 4 9M38 12l-3-6m6 6 3-6m2 11 8 3-8 2" fill="none" stroke="'+red+'" stroke-width="3"/><circle cx="41" cy="18" r="2" fill="white"/>';
+   if(n===2)body=stick(30,22,14,29,jade)+stick(30,58,14,29,jade);
+   if(n===3)body=stick(30,22,12,27,blue)+stick(17,57,12,27,jade)+stick(43,57,12,27,jade);
+   if(n===4||n===5){for(const x of [14,46])for(const y of [21,59])body+=stick(x,y,11,28,isRed?red:jade);if(n===5)body+=stick(30,40,11,27,red)}
+   if(n===6)for(const x of [14,30,46])for(const y of [21,59])body+=stick(x,y,10,29,x===30?blue:jade);
+   if(n===7){body=stick(30,16,10,20,red);for(const x of [14,30,46])for(const y of [39,63])body+=stick(x,y,10,20,jade)}
+   if(n===8)for(const x of [13,24,36,47])for(const y of [22,58])body+=stick(x,y,7.3,25,x===13||x===47?jade:blue,((x===13||x===36)?1:-1)*(y===22?18:-18));
+   if(n===9)for(const x of [14,30,46])for(const y of [16,40,64])body+=stick(x,y,10,20,x===30?red:jade);
+ }
+ if(isRed)body+='<circle cx="53" cy="6" r="3.2" fill="'+red+'"/>';
+ return memoTiles[t]='<span class="tile'+(isRed?' red':'')+'" title="'+R.label(t)+'" role="img" aria-label="'+R.label(t)+'"><svg aria-hidden="true" viewBox="0 0 60 80">'+body+'</svg></span>';
+}
+
+</script>
+<script>
+'use strict';
+const R=Sheep,$=id=>document.getElementById(id), icons={
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4M12 17v.1"/>',
+ shuffle:'<path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-3m4-6c1-2 2-3 4-3h3m-4-4 4 4-4 4"/>',
+ edit:'<path d="M14 5l5 5M4 20l5-1L21 7c1-1-3-5-4-4L5 15l-1 5ZM12 20h8"/>',
+ x:'<path d="M5 5l14 14M19 5 5 19"/>',down:'<path d="m6 9 6 6 6-6"/>',next:'<path d="m9 5 7 7-7 7"/>',
+ right:'<path d="M3 12h17m-6-6 6 6-6 6"/>',back:'<path d="m8 4-5 5 5 5M3 9h10a7 7 0 0 1 7 7v2"/>',
+ hand:'<path d="M8 12V5a2 2 0 1 1 4 0v6-2a2 2 0 1 1 4 0v3-1a2 2 0 0 1 4 0v5a6 6 0 0 1-6 6h-1c-3 0-4-1-6-4l-4-5a2 2 0 0 1 3-2l2 2"/>',
+ agent:'<rect x="3" y="6" width="18" height="15" rx="4"/><path d="M12 6V2m-2 0h4M8 11v2m8-2v2m-6 4h4"/>',
+ eye:'<path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+ hide:'<path d="M3 3l18 18M2 12Q5 8 7 7m4-2q6-1 11 7l-3 4M2 12q6 10 14 6"/>',
+ done:'<path d="m4 12 5 5L20 6"/>',copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v13h5"/>',
+ file:'<path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/>'
+};
+const icon=i=>'<svg viewBox="0 0 24 24" aria-hidden="true" class="ico">'+icons[i]+'</svg>';
+document.querySelectorAll('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i));
+
+let state=CASES[0].state,number=0,A,S,mode='human',blind=false,shown=true,choice=0,decl=false,guessed=0,receipt=null,historyStack=[],showAll=false,showRivers=false,sim=null,waiting=false,toastTimer;
+const winds='东南西北',sname=s=>s===0?'听牌':s+' 向听',bySlot=i=>A.rows.find(x=>x.tile===S.hand[i-1]),names=['下家','对家','上家'];
+const pickHTML=(cmd,t,cls='outline')=>'<button class="'+cls+'" data-do="'+cmd+'">'+t+'</button>';
+function toast(t){clearTimeout(toastTimer);$('toast').textContent=t;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3400)}
+function reset(input,n=-1,preserve=false){
+ const r=R.analyze(input);S=R.normalize(input);A=r;state=S.idata;number=n;
+ receipt=null;showAll=false;shown=!blind;guessed=0;sim=null;waiting=false;
+ if(!preserve)historyStack=[];
+ choice=shown?A.decision.slot||0:0;decl=!!(shown&&A.decision.riichi);render();
+}
+function reveal(){
+ guessed=choice;shown=true;
+ if(!choice)choice=A.decision.slot||0;
+ decl=!!bySlot(choice)?.recommendRiichi;
+ render();
+}
+function selectSlot(i){
+ if(receipt||mode==='agent'||!bySlot(i)||S.locked&&i!==S.hand.length)return;
+ choice=i;decl=shown&&!!bySlot(i)?.recommendRiichi;render();
+}
+function commit(p=null){
+ const performed=p?R.execute(state,p):A.decision.action==='discard'?R.execute(state,null,{slot:choice,riichi:decl}):R.execute(state,A.decision);
+ receipt=performed;render();
+}
+function nextDraw(){
+ if(!receipt||receipt.performed.action!=='discard')return;
+ const nextRiver=receipt.river,src=R.parse(receipt.hand);
+ const left=S.remain==null?null:S.remain-4;
+ if(left!=null&&left<0||!S.unseen.length)throw Error('本题没有下一巡摸牌机会。');
+ const t=S.unseen[Math.floor(Math.random()*S.unseen.length)];
+ historyStack.push({state,number});
+ reset({...state,hand:[...src.sort(R.cmp),t],river:nextRiver,remain:left,phase:'draw',blocked:[],scores:receipt.scores,locked:receipt.locked,
+   haitei:left===0,rinshan:false,ippatsu:receipt.performed.riichi,temporary:false,opponents:S.opponents.map(o=>({...o,safe:o.riichi?o.safe:[]}))},-3,true);
+}
+function presentContext(){
+ const rival=S.opponents.map((o,j)=>o.riichi?names[j]+'立直':'').filter(Boolean);
+ const meld=S.groups.length;
+ $('context').innerHTML='<div class="group wrap"><b>'+winds[S.round-1]+'场</b><i class="dot"></i><span>'+winds[S.seat-1]+'家</span><i class="dot"></i><span>余 '+(S.remain??'—')+' 枚</span>'+
+  [...(S.lastHand?['末局']:[]),...(S.locked?['已立直']:[]),...rival].map(t=>'<span class="tag">'+t+'</span>').join('')+pickHTML('river',(showRivers?'收起':'看')+'牌河'+(meld?' · '+meld+' 组面子':''),'')+'</div>'+
+  (S.indicators.length?'<div class="dora flex">指示 '+S.indicators.map(tile).join('')+icon('right')+'宝牌 '+A.dora.map(tile).join('')+'</div>':'');
+ $('rivers').hidden=!showRivers;
+ $('rivers').innerHTML=[['自己',S.river],...S.opponents.map((o,i)=>[names[i]+(o.riichi?'立直':''),o.river]),...S.groups.map(g=>[g.open?'自己副露':'暗杠',g.tiles]),...(S.visible.length?[['其他明牌',S.visible]]:[])].map(([name,ts])=>'<div class="riverline"><span>'+name+'</span>'+ (ts.map(tile).join('')||'未填')+'</div>').join('');
+}
+function presentHand(){
+ const act=A.decision.action,can=act==='discard',height=S.hand.length;
+ $('hand').innerHTML=S.hand.map((t,i)=>{
+  const slot=i+1,drawn=slot===height&&S.phase!=='call',picked=choice===slot||!can&&shown&&drawn;
+  const cue=shown&&slot===A.decision.slot;
+  const disabled=mode==='agent'||receipt||S.locked&&!drawn||!bySlot(slot);
+  const lbl=String(slot).padStart(2,'0')+(drawn?(S.phase==='draw'?' 摸':' 来'):'');
+  return '<button aria-label="第 '+slot+' 张 '+R.label(t)+(drawn?(S.phase==='draw'?' 摸牌':' 来牌'):'')+'" aria-pressed="'+picked+'" data-slot="'+slot+'" class="piece'+(drawn?' drawn':'')+(picked?' picked':'')+(cue?' suggested':'')+'"'+(disabled?' disabled':'')+'>'+tile(t)+'<span class="index">'+lbl+'</span></button>';
+ }).join('');
+}
+function presentAction(){
+ const D=A.decision,discard=D.action==='discard',row=bySlot(choice);
+ let main='',sub='',face='',actions='',tag='';
+ if(receipt){
+   const d=receipt.performed;face=tile(d.tile);
+   main=d.action==='discard'?'已切'+d.label:R.brief(d);tag='本题已执行';
+   sub=d.action==='discard'?(d.riichi?'立直 · ':'')+'左起第 '+d.slot+' 张 · '+(d.from==='draw'?'摸切':'手切'):'仅在本页记录';
+   actions=pickHTML('undo',icon('back')+'撤回','whiteBtn')+
+    (d.action==='discard'&&S.unseen.length&&(!S.haitei&&(S.remain==null||S.remain>=4))?pickHTML('next','续摸一张'+icon('right'),'gold'):pickHTML('random','随机一手','gold'));
+ }else if(!shown){
+   face=choice?tile(S.hand[choice-1]):'';
+   main=choice?'我选'+R.label(S.hand[choice-1]):discard?'你会切哪张？':'这张能和吗？';
+   sub=discard?'点选手牌，暂不显示建议。':'想好再看理由。';
+   actions=pickHTML('reveal','揭晓答案'+icon('eye'),'gold');
+ }else if(discard){
+   const match=D.tile===row.tile;
+   tag=mode==='agent'?'Skydive 指令':match?'G 老师建议':'你的选择';face=tile(row.tile);main='切'+row.label;
+   sub='左起第 '+choice+' 张 · '+(choice===S.hand.length&&S.phase==='draw'?'摸切':'手切')+' · '+sname(row.shanten)+(row.furiten.blocked?' · 振听':'');
+   if(S.phase==='call'&&!S.blocked.length){actions=pickHTML('edit','填写禁切牌','gold')}
+   else if(mode==='human'){
+     if(!match||choice!==D.slot)actions+=pickHTML('best','回到建议','whiteBtn');
+     if(row.canRiichi)actions+='<label class="miniCheck"><input id="declare" type="checkbox" '+(decl?'checked':'')+'>立直</label>';
+     actions+=pickHTML('confirm','切这张'+icon('right'),'gold');
+   }else actions=pickHTML('runPacket','执行本题'+icon('right'),'gold');
+ }else{
+  face=tile(D.tile);main=R.brief(D);sub=A.win?'和牌检查通过':'仅检查荣和，不判断吃碰杠';
+  actions=pickHTML(mode==='agent'?'runPacket':'confirm',mode==='agent'?'执行本题':D.action==='pass'?'跳过荣和':'确认和牌','gold');
+ }
+ $('bottom').innerHTML='<div class="pickline">'+face+'<div><h2>'+(tag?'<span class="over">'+tag+'</span>':'')+main+'</h2><small>'+sub+'</small></div></div><div class="group wrap">'+actions+'</div>';
+}
+function riskTag(r){
+ const active=r.vs.filter(v=>v.active);
+ if(active.length&&active.every(v=>v.index===0))return '<span class="strong">较低</span>';
+ const value=active.length?r.risk:Math.max(...r.vs.map(v=>v.index))*.45;
+ return '<span class="risk '+(value>63?'high':value>28?'med':'')+'"><em></em>'+(value>63?'较高':value>28?'中等':'较低')+'</span>';
+}
+function compare(){
+ const hasMore=A.rows.length>5;
+ return '<section class="card"><div class="cardHead between"><h2>切牌比较</h2><div class="switch">'+[['balance','均衡'],['attack','进攻'],['defend','防守']].map(([v,l])=>'<button data-style="'+v+'" class="'+(S.style===v?'active':'')+'"'+(receipt?' disabled':'')+'>'+l+'</button>').join('')+'</div></div>'+
+ '<div class="compare c-head"><span>切出</span><span>向听</span><span>未见进张</span><span>风险估计</span><span></span></div>'+
+ A.rows.map((r,i)=>!showAll&&i>=5&&bySlot(choice)!==r?'':'<button class="compare '+(bySlot(choice)===r?'active':'')+'" data-row="'+r.slot+'" '+(mode==='agent'||receipt?'disabled':'')+'><span class="group">'+tile(r.tile)+'<span>'+r.label+'</span>'+(r.furiten.blocked?'<span class="badge hot">振听</span>':i===0?'<span class="badge">首选</span>':r.tsumoOuts===0?'<span class="badge hot">无役</span>':'')+'</span><span class="'+(r.shanten?'':'strong')+'">'+sname(r.shanten)+'</span><span>'+r.types+' 种 '+r.ukeire+' 枚</span>'+riskTag(r)+icon('next')+'</button>').join('')+
+ (hasMore?pickHTML('more',showAll?'收起候选':'查看全部 '+A.rows.length+' 种切法 '+icon('down'),'more'):'')+'</section>';
+}
+function compared(r){
+ const best=A.rows[0],lines=[];
+ if(guessed)lines.push(S.hand[guessed-1]===best.tile?'盲选与首选一致。':'你盲选了'+R.label(S.hand[guessed-1])+'，脚本首选'+best.label+'。');
+ if(r===best){
+   lines.push(...A.notes);
+   const alt=A.rows.find(t=>t.shanten===0&&t.ukeire>r.ukeire&&t.furiten.blocked);
+   if(!r.shanten&&!r.furiten.blocked&&alt)lines.push('切'+alt.label+'虽有 '+alt.ukeire+' 枚未见，但自己打过'+alt.furiten.matches.map(R.label).join('、')+'，整组待牌都不能荣和。');
+ }else{
+  const delta=r.ukeire-best.ukeire;
+  lines.push('首选切'+best.label+'。'+(r.shanten===best.shanten?(delta===0?'两种切法的未见进张一样多。':'改切'+r.label+'，未见进张'+(delta>0?'多':'少')+Math.abs(delta)+'枚。'):'切'+best.label+'后是'+sname(best.shanten)+'，共 '+best.ukeire+' 枚进张。'));
+  if(r.furiten.blocked)lines.push('舍牌振听。自己打过'+r.furiten.matches.map(R.label).join('、')+'，所有待牌都不能荣和，仍可自摸。');
+  if(!r.furiten.blocked&&r.noYakuOuts)lines.push('当前有 '+r.noYakuOuts+' 枚待牌无役，无法直接荣和。');
+  if(r.lostDora)lines.push('会打掉 '+r.lostDora+' 番宝牌。');
+  if(r.risk>best.risk+12)lines.push('对当前对手，这张的防守风险也偏高。');
+ }
+ return lines.join(' ');
+}
+function scoreText(w){return w?(w.yakuman?(w.yakuman===1?'役满':w.yakuman+' 倍役满'):w.han+' 番 '+w.fu+' 符')+' · '+w.points+' 点':'无役'}
+function simulation(){
+ const info=sim?'<p class="muted">每种切法共试 '+sim.trials+' 次，每次接下来摸 '+sim.draws+' 张。三种切法使用相同的抽牌序列。</p>'+
+ sim.rows.map(b=>'<div class="miniLine"><b>切'+R.label(b.tile)+'</b><span>听牌或成形 '+(b.tenpai/sim.trials*100).toFixed(1)+'%</span><span>成形 '+(b.winShape/sim.trials*100).toFixed(1)+'%</span></div>').join(''):'';
+ return '<details id="simPanel" '+(sim||waiting?'open':'')+'><summary>向后试摸 · 蒙特卡洛</summary>'+info+
+ '<p class="muted">只比较前三种切法练到听牌或完成牌形的速度。忽略役种、鸣牌和对手行动，不能当作和牌率。</p>'+
+ (waiting?'<p>正在试摸…</p>':sim?'':S.haitei||S.remain!=null&&S.remain<4?'<p class="muted">余牌不足一巡。</p>':'<div style="margin-top:10px">'+pickHTML('simulate','每种试摸 200 次','soft')+'</div>')+'</details>';
+}
+function details(){
+ const r=bySlot(choice),isReady=r.shanten===0;
+ const lines=r.vs.map(v=>'<div class="miniLine"><span>'+v.who+(v.riichi?' <span class="badge hot">立直</span>':'')+'</span><span>'+v.reasons.join(' · ')+'</span><b>'+v.index+' / 99</b></div>').join('');
+ return '<section class="card detail"><div class="between"><h2>切'+r.label+'之后</h2><span class="badge '+(r.furiten.blocked?'hot':'')+'">'+(r.furiten.blocked?'振听':r.paths.join(' / '))+'</span></div>'+
+ '<div class="stats"><div><small>手牌状态</small><b>'+sname(r.shanten)+'</b></div><div><small>'+(isReady?'待牌未见':'有效进张')+'</small><b>'+r.ukeire+' 枚</b></div><div><small>'+(isReady?(S.locked?'可荣未见':'目前可荣'):'进张种类')+'</small><b class="'+(r.furiten.blocked?'hot':'')+'">'+(isReady?r.ronOuts+' 枚':r.types+' 种')+'</b></div></div>'+
+ '<div class="c-head">'+(isReady?'待牌':'能推进向听数的牌')+' · 下方数字为未见枚数</div><div class="outs">'+r.effective.map(e=>'<div class="out'+(!e.left?' dead':'')+'">'+tile(e.tile)+'<b>×'+e.left+'</b></div>').join('')+'</div>'+
+ '<div class="note'+(r.furiten.blocked?' warn':'')+'">'+compared(r)+'</div>'+
+ (isReady?'<details><summary>逐张查看役种与打点</summary>'+r.effective.map(e=>'<div class="miniLine"><b>'+R.label(e.exampleTile)+'</b><div style="text-align:right">自摸　'+scoreText(e.tsumo)+'<br>荣和　'+(r.furiten.blocked?'振听':scoreText(e.ron))+'<br><small>自摸役　'+(e.tsumo?.yaku.join('、')||'无役')+'</small></div></div>').join('')+'<p class="muted">按当前立直状态估算，不计未来宣言、里宝和本场。五优先按普通五估算，零枚的待牌仅展示理论点数。</p></details>':'')+
+ '<details '+(A.profile.pressure?'open':'')+'><summary>对三家的防守依据</summary>'+lines+'<p class="muted">分数越低越安全，仅为启发式估计，不是放铳概率。某家的现物对其他人不一定安全。</p></details>'+simulation()+'</section>';
+}
+function presentPanels(){
+ const d=A.decision,w=A.win;
+ let body='';
+ if(!shown)body='<section class="card winCard"><h2>先选自己的答案</h2><p style="margin-top:10px">建议和候选排名已隐藏。你们可以先各自报一张，再一起揭晓。</p></section>';
+ else if(d.action==='discard')body='<div class="cards">'+compare()+details()+'</div>';
+ else body='<section class="card winCard"><h2>'+R.brief(d)+'</h2>'+(w?'<p class="big">'+scoreText(w)+'</p><p>'+w.yaku.join(' · ')+(w.bonus?' · 宝牌 '+w.bonus:'')+'</p>':'')+
+  '<p class="note '+(!w?'warn':'')+'">'+A.notes.join(' ')+'</p>'+
+  (A.waits?.length?'<div class="group wrap"><span>完整待牌</span>'+A.waits.map(tile).join('')+'</div>':'')+
+  (w?'<small>不含本场、供托和里宝，具体规则见用法。</small>':'')+'</section>';
+ $('panels').innerHTML=body;
+}
+function promptAgent(){
+ const D=A.decision;
+ return '仅在本地的「小羊雀室」练习页操作，保持 Skydive 模式。核对题号 '+D.id+' 和从左至右的手牌 '+D.hand+'，核对建议为「'+R.brief(D)+'」。把下方整段 JSON 粘进“粘贴动作 JSON”框，点击“校验并执行”。若页面不对、校验失败、已执行或牌序不符就停止，不要换题。只执行一次，回报结果。不要操作其他应用或线上对局。\n'+JSON.stringify(D);
+}
+function presentAgent(){
+ $('assistant').hidden=mode!=='agent'||!shown;
+ if($('assistant').hidden)return;
+ $('assistant').innerHTML='<div class="between wrap"><h2>Skydive 交接</h2><b class="badge">题号 '+A.id+'</b></div>'+
+ '<p>按当前牌序执行　<b>'+R.brief(A.decision)+'</b></p><p class="muted">将指令交给能操作此本地页面的助手。没有连接助手时，可点上方“执行本题”做同样的本地演练。换题后旧指令失效。</p>'+
+ '<div class="actionRow actions">'+pickHTML('copyAgent',icon('copy')+'复制给 Skydive','solid')+pickHTML('copyPacket','复制动作 JSON')+pickHTML('saveState',icon('file')+'导出局面')+'</div>'+
+ '<details style="margin-top:14px" open><summary>粘贴动作 JSON</summary><textarea id="payload" placeholder="粘贴本题动作，或点下方“填入示例”" aria-label="粘贴动作 JSON" spellcheck="false"></textarea><div class="actionRow">'+pickHTML('sample','填入示例','soft')+'<button data-do="apply" class="solid" '+(receipt?'disabled':'')+'>校验并执行</button><span class="muted" id="verify"></span></div></details>';
+ if(receipt)$('verify').textContent='已执行 · '+R.brief(receipt.performed);
+}
+function render(){
+ $('caseNum').textContent=number>=0?'题 '+String(number+1).padStart(2,'0'):number===-2?'随机':number===-3?'续摸':'自选';
+ $('caseName').textContent=number>=0?CASES[number].name:number===-2?'随机一手':number===-3?'第 '+historyStack.length+' 次续摸':'我的牌局';
+ $('cases').value=number<0?'':String(number);
+ presentContext();presentHand();presentAction();
+ $('modes').querySelectorAll('button').forEach(b=>{b.classList.toggle('active',b.dataset.do===mode);b.setAttribute('aria-pressed',b.dataset.do===mode)});
+ $('hint').textContent=mode==='agent'?'核对题号与动作后执行':receipt?'可撤回，或只练自己下一巡的摸切。':A.rows.length?'点手牌看差别，金色箭头是建议。':'先判断能否和牌。';
+ if(!shown)$('hint').textContent='建议已隐藏。';
+ $('blind').innerHTML=historyStack.length?icon('back')+'回到上巡':icon(blind?'eye':'hide')+(blind?(shown?'退出盲选':'显示建议'):'先盲选');
+ $('blind').disabled=mode==='agent'&&!historyStack.length||!!receipt&&!historyStack.length;
+ presentAgent();presentPanels();
+}
+const fieldNames={fhand:'手牌',friver:'自己牌河',findicators:'指示牌',fvisible:'其他明牌',fblocked:'禁切牌'};
+let target='fhand';
+function initForm(){
+ const opts=[...'东南西北'].map((w,i)=>'<option value="'+(i+1)+'">'+w+'</option>').join('');
+ $('fround').innerHTML=$('fseat').innerHTML=opts;
+ $('other').innerHTML=names.map((n,i)=>{
+   fieldNames['or'+i]=n+'牌河';fieldNames['os'+i]=n+'额外现物';
+   return '<div class="opp"><b>'+n+'</b><input type="text" id="or'+i+'" placeholder="牌河" aria-label="'+n+'牌河"><label class="miniCheck"><input id="ori'+i+'" type="checkbox">立直</label><select id="oc'+i+'" aria-label="'+n+'明副露数">'+[0,1,2,3,4].map(x=>'<option value="'+x+'">'+x+' 副露</option>').join('')+'</select></div>';
+ }).join('');
+ $('otherSafe').innerHTML=names.map((n,i)=>'<label class="field" style="margin-top:8px">'+n+'额外现物 · 仅作标记，不重复计数<input id="os'+i+'" type="text"></label>').join('');
+ $('keys').innerHTML=[...'mpsz'].map(s=>[...(s==='z'?'1234567':'1234567890')].map(n=>'<button data-tile="'+n+s+'" aria-label="添加'+R.label(n+s)+'">'+tile(n+s)+'</button>').join('')).join('');
+ Object.keys(fieldNames).forEach(k=>{
+   $(k).addEventListener('focus',()=>{target=k;mini()});
+   $(k).addEventListener('input',()=>{target=k;mini()});
+ });
+ $('cases').innerHTML='<option disabled value="">选择例题</option>'+CASES.map((c,i)=>'<option value="'+i+'">'+String(i+1).padStart(2,'0')+' · '+c.name+'</option>').join('');
+ $('cases').onchange=()=>{const n=+$('cases').value;reset(CASES[n].state,n)};
+}
+function mini(){
+ try{
+  const ts=R.parse($('fhand').value);
+  $('miniHand').innerHTML=ts.slice(0,14).map(tile).join('')+'<small>　'+ts.length+' 张</small>';
+ }catch(e){$('miniHand').textContent=e.message}
+ $('targetLabel').textContent='正在输入 · '+fieldNames[target];
+}
+function fill(s){
+ target='fhand';
+ for(const k of ['hand','river','indicators','visible','blocked'])$('f'+k).value=R.pack(s[k]||[]);
+ $('fmelds').value=(s.melds||[]).join(' ');
+ for(const k of ['round','seat','phase','style','remain'])$('f'+k).value=s[k]??'';
+ $('fscores').value=s.scores.join(' ');$('fclosedRiichi').checked=!!s.locked;
+ for(const k of ['reds','lastHand','temporary','riichiPass','ippatsu','rinshan','haitei'])$('f'+k).checked=!!s[k];
+ s.opponents.forEach((o,i)=>{$('or'+i).value=R.pack(o.river);$('ori'+i).checked=o.riichi;$('os'+i).value=R.pack(o.safe);$('oc'+i).value=o.calls});
+ $('editError').textContent='';$('stateText').value=JSON.stringify(s,null,2);mini();
+}
+function read(){
+ const s={};
+ for(const k of ['hand','river','indicators','visible','blocked','melds','phase','style'])s[k]=$('f'+k).value;
+ for(const k of ['round','seat','remain'])s[k]=$('f'+k).value===''?null:+$('f'+k).value;
+ for(const k of ['reds','lastHand','temporary','riichiPass','ippatsu','rinshan','haitei'])s[k]=$('f'+k).checked;
+ s.locked=$('fclosedRiichi').checked;s.scores=$('fscores').value.trim().split(/[\s,，]+/).map(Number);
+ s.opponents=names.map((_,i)=>({river:$('or'+i).value,riichi:$('ori'+i).checked,safe:$('os'+i).value,calls:+$('oc'+i).value}));
+ return s;
+}
+function copy(text){
+ const done=()=>toast('已复制');
+ function alt(){
+  const b=document.createElement('textarea');b.value=text;document.body.appendChild(b);b.select();
+  try{if(!document.execCommand('copy'))throw Error();done()}catch(e){$('payload').value=text;$('payload').select();toast('已选中内容，请手动复制')}b.remove();
+ }
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(done,alt);else alt();
+}
+function download(){
+ const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+ const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='sheep-'+A.id+'.json';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+}
+function change(w){
+ const a=$(target);if(w==='clearField')a.value='';
+ else{const arr=R.parse(a.value);if(w==='back')arr.pop();else arr.push(w);a.value=R.pack(arr)}
+ mini();
+}
+document.addEventListener('change',e=>{if(e.target.id==='declare')decl=e.target.checked});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ const {do:cmd,slot,row,tile:face,style}=b.dataset;
+ try{
+   if(b.closest('#editor'))$('editError').textContent='';
+   if(slot||row){selectSlot(Number(slot||row));return}
+   if(style){if(!receipt){const old=blind;blind=blind&&!shown;reset({...state,style},number,true);blind=old;render()}return}
+   if(face){change(face);return}
+   switch(cmd){
+    case 'help':$('help').showModal();break;
+    case 'close':b.closest('dialog').close();break;
+    case 'edit':fill(state);$('adv').open=state.phase==='call';$('jsonDetails').open=false;$('editor').showModal();$('editor').scrollTop=0;break;
+    case 'clean':fill({...R.normalize('123456m789p345s11z').idata,hand:[]});$('stateText').value='';$('editor').scrollTop=0;break;
+    case 'submit':reset(read());$('editor').close();break;
+    case 'back':case 'clearField':change(cmd);break;
+    case 'generate':$('stateText').value=JSON.stringify(R.normalize(read()).idata,null,2);break;
+    case 'load':fill(R.normalize(JSON.parse($('stateText').value)).idata);$('editor').scrollTop=0;break;
+    case 'random':{
+     const deck=R.shuffle(R.fullSet());
+     reset({hand:deck.slice(0,13).sort(R.cmp).concat(deck[13]),indicators:[deck[14]],seat:1,round:1,remain:69},-2);break;
+    }
+    case 'river':showRivers=!showRivers;presentContext();break;
+    case 'best':selectSlot(A.decision.slot);break;
+    case 'more':showAll=!showAll;presentPanels();break;
+    case 'human':mode='human';render();break;
+    case 'agent':
+      mode='agent';shown=true;blind=false;
+      if(!receipt){choice=A.decision.slot||0;decl=A.decision.riichi}
+      render();break;
+    case 'confirm':commit();break;
+    case 'runPacket':commit(A.decision);break;
+    case 'undo':receipt=null;if(mode==='agent'){choice=A.decision.slot||0;decl=A.decision.riichi}render();break;
+    case 'next':nextDraw();break;
+    case 'reveal':reveal();break;
+    case 'blind':
+      if(historyStack.length){const prev=historyStack.pop();reset(prev.state,prev.number,true);break}
+      if(!shown){reveal();break}
+      blind=!blind;reset(state,number);break;
+    case 'copyAgent':copy(promptAgent());break;
+    case 'copyPacket':copy(JSON.stringify(A.decision));break;
+    case 'saveState':download();break;
+    case 'sample':$('payload').value=JSON.stringify(A.decision);break;
+    case 'apply':{
+      try{commit(JSON.parse($('payload').value))}catch(err){$('verify').textContent=err instanceof SyntaxError?'请粘贴完整的动作 JSON。':err.message;$('verify').className='hot'}
+      break;
+    }
+    case 'simulate':{
+      const a=A;waiting=true;$('simPanel').outerHTML=simulation();
+      setTimeout(()=>{if(a!==A)return;try{sim=R.simulate(state)}catch(err){toast(err.message)}finally{waiting=false;const h=$('simPanel');if(h)h.outerHTML=simulation()}},60);
+      break;
+    }
+   }
+ }catch(err){if($('editor').open)$('editError').textContent=err.message;else toast(err.message)}
+});
+initForm();reset(state,number);
+
+</script>
+</body>
+</html>

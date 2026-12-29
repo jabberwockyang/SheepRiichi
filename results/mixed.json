@@ -1,0 +1,90 @@
+{
+  "mode": "hand",
+  "seed": 960000,
+  "sets": 5000,
+  "reds": true,
+  "games": 20000,
+  "hands": 20000,
+  "carried": 3303000,
+  "ends": {
+    "ron": 10962,
+    "tsumo": 6074,
+    "draw": 2685,
+    "abort": 279,
+    "nagashi": 0
+  },
+  "players": [
+    {
+      "name": "tuned",
+      "params": {},
+      "slot": 1,
+      "net": 2959000,
+      "avgPoints": 147.95,
+      "adjusted": 189.2375,
+      "wins": 4801,
+      "dealIns": 2487,
+      "winRate": 0.2401,
+      "tsumoRate": 0.082,
+      "dealInRate": 0.1244,
+      "riichiRate": 0.2684,
+      "openRate": 0.2483,
+      "kans": 641
+    },
+    {
+      "name": "sheep",
+      "params": {},
+      "slot": 2,
+      "net": -1423700,
+      "avgPoints": -71.185,
+      "adjusted": -29.8975,
+      "wins": 3125,
+      "dealIns": 1965,
+      "winRate": 0.1563,
+      "tsumoRate": 0.051,
+      "dealInRate": 0.0983,
+      "riichiRate": 0.2436,
+      "openRate": 0,
+      "kans": 0
+    },
+    {
+      "name": "balance",
+      "params": {},
+      "slot": 3,
+      "net": 975300,
+      "avgPoints": 48.765,
+      "adjusted": 90.0525,
+      "wins": 4436,
+      "dealIns": 2494,
+      "winRate": 0.2218,
+      "tsumoRate": 0.076,
+      "dealInRate": 0.1247,
+      "riichiRate": 0.2648,
+      "openRate": 0.2163,
+      "kans": 555
+    },
+    {
+      "name": "efficiency",
+      "params": {},
+      "slot": 4,
+      "net": -5813600,
+      "avgPoints": -290.68,
+      "adjusted": -249.3925,
+      "wins": 4906,
+      "dealIns": 4016,
+      "winRate": 0.2453,
+      "tsumoRate": 0.0949,
+      "dealInRate": 0.2008,
+      "riichiRate": 0.3183,
+      "openRate": 0.2349,
+      "kans": 642
+    }
+  ],
+  "slot1Adjusted": {
+    "n": 5000,
+    "mean": 189.2375,
+    "ci95": [
+      134.5502,
+      243.9248
+    ]
+  }
+}

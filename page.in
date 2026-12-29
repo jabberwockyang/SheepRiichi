@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>小羊雀室 · 何切练习</title>
+<style>
+:root{--paper:#f7f6ef;--ink:#1d3934;--dim:#63766f;--stroke:#dfe4da;--card:#fffefa;--green:#156555;--light:#e8f2e9;--felt:#114f43;--gold:#ffd678;--red:#b3432a;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;--shadow:0 3px 8px #2f453a05}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+input,select,button,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:none;border:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;white-space:nowrap;touch-action:manipulation;transition:color .14s,background .14s,box-shadow .14s,transform .14s}
+button:hover:not(:disabled){filter:brightness(.96)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.46;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #e88847;outline-offset:3px}
+a{color:var(--green)}h1,h2,h3,p{margin:0}h2{font-size:18px;letter-spacing:.02em}h3{font-size:15px}
+small,.muted{color:var(--dim);font-size:13px}strong,b{font-weight:700}
+svg.ico{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.shell{width:min(1104px,calc(100% - 64px));margin:auto}
+.flex,.between,.mid,.group{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}.mid{justify-content:center}.group{gap:8px}.wrap{flex-wrap:wrap}
+header{border-bottom:1px solid #dde1d7}
+header .shell{height:76px}
+header a{color:var(--ink);font-size:14px;text-underline-offset:4px}
+@media(max-width:440px){header .group .status{display:none}}
+.logo{display:flex;align-items:center;gap:11px}
+.logo>svg{width:45px;height:45px}
+h1{font:900 24px/1.1 var(--serif);letter-spacing:.06em}
+.brandtext{font-size:13px;padding-left:16px;border-left:1px solid #cad3c8;color:#68786f;letter-spacing:.06em}
+.status{font-size:13px;display:flex;gap:7px;align-items:center;color:var(--dim)}
+.status:before{content:"";display:block;width:7px;height:7px;background:#409570;border-radius:50%}
+.outline,.solid,.soft,.gold,.ghost{padding:10px 16px;border-radius:11px;line-height:20px;font-size:14px}
+.outline{background:var(--card);box-shadow:var(--shadow);border:1px solid #d4dbd1}
+.ghost{padding:10px 9px;color:#47655d}.ghost:hover,.soft{color:var(--green);background:#e3ede5}
+.solid{color:white;background:var(--green)}
+.gold{color:#283c2c;background:var(--gold);box-shadow:0 2px 0 #e0ac44;font-size:15px;padding:12px 21px}
+.toolbar{margin:26px 0 17px;gap:10px}
+.casePick{position:relative;display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0}
+.casePick select{position:absolute;width:100%;height:100%;inset:0;opacity:0}
+.casePick:focus-within{outline:2px solid #dc9142;outline-offset:4px;border-radius:5px}
+.casePick b{font-size:20px;font-weight:700;white-space:nowrap}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--dim);font-weight:600}
+#caseNum{color:var(--green);font:700 14px/1.3 ui-monospace,monospace;border-right:1px solid #ccd8ce;padding-right:10px}
+.felt{color:#fcfffa;position:relative;border-radius:24px;background:radial-gradient(ellipse at 42% 17%,#267765,transparent 70%),linear-gradient(145deg,#145848,#0f493e 80%);box-shadow:0 3px 0 #0f3e36,0 10px 24px #17362c12;overflow:hidden}
+.felt:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;background:repeating-linear-gradient(40deg,#e0f4df 0 1px,transparent 1px 4px);mask-image:linear-gradient(35deg,black,transparent 48%,black)}
+.felt>*{position:relative}
+.context{padding:20px 29px 0;color:#e2efe7;font-size:14px;font-weight:500;min-height:62px}
+.context .dot{width:3px;height:3px;border-radius:50%;background:#99c8b7}
+.context .tag{border-radius:6px;padding:3px 8px;color:#fcce7c;background:#184238}
+.context button{color:#e7f5ec;font-size:13px;padding:6px 10px;border-radius:8px;background:#ffffff15;font-weight:500}
+.context .micro{color:#c5e2d8}
+.dora{gap:8px;font-size:13px}
+.tile{display:inline-flex;position:relative;flex-shrink:0;width:32px;aspect-ratio: .735;align-items:center;justify-content:center;vertical-align:middle;background:linear-gradient(110deg,#fffefd,#fbf6e7 94%);border:1px solid #d7d4c5;border-radius:5px;box-shadow:0 2px 0 #d9d4c4,0 3px 2px #071a1620;isolation:isolate;color:#152f35}
+.tile svg{display:block;width:100%;height:100%;overflow:visible}
+.dora .tile,.context .tile{width:25px;border-radius:4px}
+.tile.red{background:#fff6e7}
+.hand{display:flex;align-items:end;justify-content:center;gap:clamp(4px,.58vw,7px);margin:0 auto;padding:30px 32px 21px}
+.piece{flex-direction:column;min-width:0;width:6.4%;max-width:67px;position:relative;gap:14px;padding-top:8px}
+.piece.drawn{margin-left:1.5%}
+.piece .tile{width:100%;border-radius:12%;box-shadow:0 2px 0 #fcf8eb,0 5px 0 #c9c9b4,0 8px 0 #c69239,0 10px 5px #021a1788;transition:transform .18s,box-shadow .18s;transform-origin:50% 100%}
+.piece .index{color:#bbd7cc;font:500 13px/1.4 ui-monospace,monospace}
+.piece.drawn .index{font-size:12px;white-space:nowrap}
+.piece:hover .tile{transform:translateY(-4px)}
+.piece.picked .tile{transform:translateY(-9px);box-shadow:0 0 0 3px var(--gold),0 6px 0 #d4932b,0 10px 8px #18362980;background:#fff9de}
+.piece.picked .index,.piece.suggested .index{color:var(--gold);font-weight:800}
+.piece.suggested:before{position:absolute;content:"";width:0;height:0;top:-14px;border:6px solid transparent;border-top:8px solid var(--gold)}
+.piece.suggested:not(.picked):before{top:-4px}
+.piece:disabled{opacity:.86}.piece.picked:disabled{opacity:1}
+.piece:disabled:hover .tile{transform:none}
+#rivers{padding:16px 30px 0}
+.riverline{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:13px;color:#d3ecde;margin:6px 0}
+.riverline>span:first-child{min-width:68px}.riverline .tile{width:24px}
+.bottom{border-top:1px solid #ffffff20;background:#062e2860;padding:19px 28px;min-height:96px;gap:14px}
+.bottom small{color:#bcdbd0}
+.pickline{display:flex;align-items:center;gap:12px}
+.pickline .tile{width:39px}.pickline h2{font-size:23px;line-height:1.4;letter-spacing:0}
+.pickline .over{color:#f5d18b;font-size:13px;font-weight:600;margin-right:5px}
+.miniCheck{display:inline-flex;flex-direction:row;align-items:center;gap:7px;cursor:pointer;font-weight:500;font-size:14px;white-space:nowrap}
+input[type=checkbox]{appearance:auto;min-height:0;width:16px;height:16px;padding:0;accent-color:var(--green);margin:0}
+.felt input[type=checkbox]{accent-color:var(--gold)}
+.whiteBtn{color:white;padding:9px 11px;border-radius:9px;border:1px solid #ffffff55;font-size:13px}
+.switch{background:#e6eae1;padding:4px;display:inline-flex;gap:1px;border-radius:11px}
+.switch button{color:#556b63;padding:7px 12px;border-radius:8px;font-size:13px;line-height:19px}
+.switch button.active{background:var(--card);box-shadow:0 1px 4px #253b3420;color:var(--green)}
+.switch button svg{width:16px;height:16px}
+.controls{margin:22px 0 15px}
+.controls .hint{color:var(--dim);font-size:13px}
+.card{border:1px solid var(--stroke);background:var(--card);border-radius:18px;box-shadow:var(--shadow);min-width:0}
+.cards{display:grid;grid-template-columns:1.13fr 1fr;gap:18px;align-items:start}
+.cardHead{padding:19px 22px 14px}.cardHead .switch button{padding:5px 10px}
+.c-head{font-size:12px;color:var(--dim);font-weight:500}
+.compare{width:100%;display:grid;grid-template-columns:1.43fr .83fr 1.15fr .85fr 16px;text-align:left;align-items:center;gap:6px;padding:10px 21px;line-height:1.35}
+.compare.c-head{border-bottom:1px solid var(--stroke)}
+button.compare{white-space:normal;font-size:14px;font-weight:500;min-height:65px;border-bottom:1px solid #e9ebe4;border-left:3px solid transparent;padding-left:18px}
+.compare:disabled{opacity:.82}.compare.active:disabled{opacity:1}.compare:hover{background:#f7f9f5}
+.compare.active{background:#e9f3eb;border-left-color:#21846b}
+.compare .tile{width:27px;border-radius:4px}
+.compare .ico{color:#93a79e;width:16px}
+.compare.active .ico{color:var(--green)}
+.badge{font-size:11px;display:inline-block;background:#d4eadd;padding:3px 7px;color:#146450;border-radius:5px;font-weight:650;line-height:15px;white-space:nowrap}
+.badge.hot{color:#aa3f28;background:#fce4d9}
+.compare .badge{margin-left:2px}
+.strong{color:var(--green);font-weight:650}.hot{color:var(--red)}
+.risk{display:inline-flex;align-items:center;gap:8px;font-size:13px}
+.risk em{width:7px;height:7px;display:inline-block;border-radius:50%;background:#5e9b78}
+.risk.med em{background:#dca649}.risk.high em{background:#d36745}
+.more{padding:13px;width:100%;color:var(--dim);font-size:13px}
+.detail{padding:22px}
+.stats{padding:14px 0 17px;display:flex;align-items:stretch;gap:21px}
+.stats>div{border-right:1px solid var(--stroke);padding-right:24px}
+.stats>div:last-child{border:0;padding:0}
+.stats b{font-size:24px;line-height:1.4;display:block;font-variant-numeric:tabular-nums}
+.stats small{font-size:12px}
+.outs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.out{display:flex;align-items:center;flex-direction:column;gap:5px;font-size:12px;font-variant-numeric:tabular-nums;color:#556c63}
+.out.dead{opacity:.5}.out .tile{width:30px}
+.note{font-size:14px;line-height:1.8;padding:12px 15px;background:#eff4eb;border-radius:10px;color:#345746}
+.note.warn{color:#9b402b;background:#fcf0e8}
+.detail details,.helpBody details{border-top:1px solid var(--stroke);margin-top:15px;padding-top:13px}
+details summary{cursor:pointer;font-size:14px;font-weight:600}
+details[open] summary{margin-bottom:11px}
+.miniLine{padding:6px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+.miniLine+ .miniLine{border-top:1px dashed #e0e4d9}
+.miniLine .tile{width:22px}
+.winCard{padding:28px}.winCard .big{font-weight:750;color:var(--green);font-size:34px;margin:12px 0}
+.winCard .note{margin:16px 0}
+#assistant{padding:21px;margin-bottom:16px}
+#assistant p,#assistant .actions{margin-top:12px}
+#assistant code{overflow-wrap:anywhere}
+textarea{min-height:110px;resize:vertical}
+#assistant textarea{margin-top:10px}
+footer{padding:24px 0 32px;font-size:12px;color:#687b72}
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);border-radius:13px;background:#173e36;padding:13px 19px;box-shadow:0 9px 28px #103a3333;color:white;z-index:30;width:max-content;max-width:88%;font-size:14px}
+dialog{border:none;background:var(--card);color:var(--ink);padding:0;border-radius:20px;width:min(750px,calc(100% - 26px));max-height:91dvh;box-shadow:0 23px 80px #102d343f}
+dialog::backdrop{background:#13292077;backdrop-filter:blur(3px)}
+.dHead,.dFoot{padding:16px 24px;background:var(--card);position:sticky;z-index:5}
+.dHead{top:0;border-bottom:1px solid var(--stroke)}
+.dFoot{bottom:0;border-top:1px solid var(--stroke)}
+.formBody,.helpBody{padding:20px 24px}
+.helpBody h3{margin-bottom:6px}.helpBody p,.helpBody li{font-size:14px;line-height:1.9;margin-bottom:10px}
+.helpBody ul,.helpBody ol{padding-left:21px;margin:9px 0 18px}
+.helpBody code,.callout{background:#eaf1e7;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.close{width:32px;height:32px;border-radius:9px;background:#edf1e9}
+label.field{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:550;min-width:0}
+input,textarea,select{min-width:0;width:100%;border:1px solid #cfdacf;background:#fff;border-radius:9px;padding:9px 11px;font-size:15px;outline:0;font-weight:500}
+input:focus,textarea:focus,select:focus{border-color:var(--green)}
+input[type=text],textarea{font-family:ui-monospace,"SF Mono",monospace}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:14px 0}
+.eq4{grid-template-columns:repeat(4,1fr)}.wide{grid-column:1/-1}
+#fhand{font-size:17px;color:var(--green);font-weight:600;letter-spacing:.015em}
+#miniHand{min-height:49px;display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:7px}
+#miniHand .tile{width:30px}
+#miniHand .tile:last-child{margin-left:6px}
+.pad{padding:12px;background:#eef3ea;border-radius:12px;margin:9px 0 15px}
+.pad .tile{width:100%;border-radius:11%}
+.keys{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin:8px 0 3px;max-width:485px}
+.keys button{max-width:41px;min-width:0}.keys button:hover{transform:translateY(-2px)}
+.pad .soft{padding:4px 7px;font-size:13px;background:#dee9dd}
+.formBody details{margin-top:14px;border:1px solid var(--stroke);border-radius:11px;padding:10px 13px}
+.opp{margin:10px 0;display:grid;grid-template-columns:40px 1fr 63px 94px;gap:8px;align-items:center;font-size:13px}
+.opp select{padding-left:8px;padding-right:1px}
+#editError{color:var(--red);font-size:13px;flex:1;line-height:1.4}
+.actionRow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#payload{font-size:13px}
+@media(max-width:930px){
+ .shell{width:calc(100% - 40px)}.context{padding:15px 22px 0}.bottom{padding:15px 22px}.hand{padding:26px 21px 18px}
+ .cards{grid-template-columns:1.12fr 1fr;gap:12px}
+ .compare{grid-template-columns:1.32fr .85fr 1fr .95fr 12px;font-size:13px;gap:4px;padding:9px 13px}
+ button.compare{padding-left:10px;font-size:13px}
+ .compare .badge{font-size:10px;padding:2px 4px}
+ .compare .group{gap:4px}
+ .detail,.cardHead{padding:16px}
+ .stats{gap:14px}.stats>div{padding-right:14px}.controls .hint{display:none}
+ .casePick b{font-size:18px}
+ .outline,.solid,.soft{padding:9px 12px}
+}
+@media(max-width:770px){
+ header .shell{height:64px}.logo>svg{width:38px;height:38px}.logo{gap:8px}h1{font-size:21px}.brandtext{display:none}
+ .cards{grid-template-columns:1fr;gap:14px}
+ .cards .detail{grid-row:1}.piece{gap:12px}.hand{gap:4px}.piece .tile{box-shadow:0 2px 0 #d7d8c2,0 5px 0 #c69239,0 8px 3px #091c1455}
+ .casePick b{font-size:17px}.toolbar{margin:14px 0}.controls{margin:16px 0 12px}
+ .context{min-height:53px;font-size:13px}.pickline h2{font-size:19px}.detail{padding:18px}
+ .gold{padding:10px 14px;font-size:14px}.bottom{padding:17px 19px}.pickline .tile{width:34px}
+ .compare{grid-template-columns:1.42fr .95fr 1.14fr .85fr 14px;padding:9px 16px}
+ button.compare{padding-left:13px;min-height:58px;font-size:14px}
+ .compare .group{gap:7px}.compare .badge{padding:2px 6px}
+ .casePick{max-width:70%}
+ .stats{gap:24px}.stats>div{padding-right:24px}
+ input,textarea,select{font-size:16px}
+ .dHead,.dFoot,.formBody,.helpBody{padding:14px 16px}
+}
+@media(max-width:640px){
+ .shell{width:calc(100% - 26px)}.status{font-size:12px}header .group{gap:6px}
+ header button.ghost{font-size:13px;padding:8px 0 8px 7px}
+ .toolbar{flex-wrap:wrap;gap:10px}.toolbar>.group{gap:5px}
+ .toolbar .casePick{max-width:none}
+ .toolbar .hideNarrow{display:none}
+ .casePick b{font-size:16px}.casePick{gap:5px}#caseNum{padding-right:6px;font-size:12px}
+ .toolbar button{padding:8px 9px;font-size:13px;gap:5px}
+ .toolbar .ico{width:16px;height:16px}
+ .context{padding:13px 14px 0;font-size:12px;gap:6px;flex-wrap:wrap;min-height:42px}
+ .context .group{gap:5px}.context button{padding:5px 7px;font-size:12px}
+ .context .dora{font-size:12px;gap:5px}.dora .tile{width:21px}
+ .dora .ico{width:14px}.felt{border-radius:17px}
+ .hand{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:20px 18px 14px;gap:11px 6px}
+ .piece,.piece.drawn{width:100%;margin:0;align-self:end;justify-self:center;padding-top:5px;gap:9px}
+ .piece.drawn .index{font-size:11px;line-height:15px}
+ .piece .index{font-size:11px;line-height:15px}
+ .piece.picked .tile{transform:translateY(-4px);box-shadow:0 0 0 2px var(--gold),0 4px 0 #d4932b,0 7px 6px #18362980}
+ .piece.suggested:before{top:-11px;border-width:5px}.piece.suggested:not(.picked):before{top:-7px}
+ .bottom{padding:14px;gap:12px;min-height:78px;flex-wrap:wrap}
+ .bottom .group{gap:8px}.bottom .miniCheck{font-size:13px}
+ .pickline{gap:9px}.pickline .tile{width:30px}.pickline h2{font-size:18px}
+ .pickline .over{font-size:12px}.pickline small{font-size:12px}
+ .bottom .group:only-child{width:100%}.bottom .group:last-child{margin-left:auto}
+ .gold{padding:9px 13px}.whiteBtn{font-size:12px;padding:7px}
+ .controls .switch button{padding:6px 10px;font-size:13px}
+ .controls .ghost{padding:6px 5px;font-size:13px}
+ .cardHead h2,.detail h2{font-size:17px}
+ .opp{grid-template-columns:31px 1fr 52px 72px;gap:5px}
+ .opp select,.opp input[type=text]{font-size:14px;padding:9px 4px}
+ .opp .miniCheck{gap:4px;font-size:13px}
+ .formBody details{padding:9px}.keys{gap:7px 4px}
+ .pad{padding:9px}#miniHand .tile{width:23px}
+ .eq4{grid-template-columns:1fr 1fr}
+ .formBody .fgrid{gap:10px}
+ .stats{gap:17px}.stats>div{padding-right:17px}
+ .stats b{font-size:21px}
+ #rivers{padding:10px 15px 0}.riverline{gap:4px}.riverline .tile{width:19px}
+ .winCard{padding:20px}footer{flex-wrap:wrap}.detail .outs{gap:7px}
+ .compare .tile{width:23px}.compare .group{gap:5px}
+ .compare{grid-template-columns:1.55fr .85fr 1.14fr .87fr 11px;gap:3px;padding:9px 10px}
+ button.compare{padding-left:7px;font-size:13px}
+ .compare .badge{font-size:10px;padding:2px 4px}
+}
+@media(max-width:380px){
+ .hand{padding-left:13px;padding-right:13px;gap:11px 4px}
+ .stats{gap:14px}.stats>div{padding-right:14px}
+ .controls .switch button{padding:6px 7px}.controls .ghost{font-size:12px}
+ .compare .badge{padding:1px 3px}.compare .group{gap:3px}
+ .toolbar .casePick b{font-size:15px}.toolbar{gap:6px}.toolbar button{padding:7px}
+}
+</style>
+</head>
+<body>
+<header><div class="shell between">
+<div class="logo"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="3" y="2" width="46" height="47" rx="15" fill="#166453"/><path d="M14 20Q10 12 18 12Q27 4 34 12Q42 11 38 21L38 27Q37 41 26 41Q15 41 14 27Z" fill="#fff9de"/><g fill="none" stroke="#ebbd61" stroke-width="3.5" stroke-linecap="round"><path d="M15 18C4 15 5 32 14 30Q19 28 15 24"/><path d="M37 18C48 15 47 32 38 30Q33 28 37 24"/></g><g fill="#16493e"><circle cx="21" cy="25" r="2"/><circle cx="31" cy="25" r="2"/><path d="M23 30Q26 28 29 30L26 33Z"/></g><path d="M23 34Q25 36 26 33Q27 36 29 34" fill="none" stroke="#16493e" stroke-width="1.4" stroke-linecap="round"/></svg><h1>小羊雀室</h1><span class="brandtext">四人日麻 · 何切练习</span></div>
+<div class="group"><span class="status">本地运算</span><a href="小羊竞技场.html" target="_blank" rel="noopener">竞技场</a><button class="ghost" data-do="help"><i data-i="help"></i>用法</button></div></div></header>
+<main class="shell">
+<section class="toolbar between">
+<div class="casePick"><span id="caseNum"></span><b id="caseName"></b><i data-i="down"></i><select aria-label="选择练习" id="cases"></select></div>
+<div class="group"><button class="outline" data-do="random"><i data-i="shuffle"></i>随机<span class="hideNarrow">发牌</span></button><button class="solid" data-do="edit"><i data-i="edit"></i>录入<span class="hideNarrow">牌局</span></button></div>
+</section>
+<section class="felt" aria-label="手牌与执行">
+<div class="context between" id="context"></div>
+<div id="rivers" hidden></div><div class="hand" id="hand"></div>
+<div class="bottom between" id="bottom" aria-live="polite"></div>
+</section>
+<div class="controls between">
+<div class="group"><div class="switch" id="modes"><button data-do="human"><i data-i="hand"></i>小羊点牌</button><button data-do="agent"><i data-i="agent"></i>Skydive</button></div><span class="hint" id="hint"></span></div>
+<button class="ghost" data-do="blind" id="blind"></button>
+</div>
+<section id="assistant" class="card" hidden></section>
+<div id="panels"></div>
+<footer class="between"><span>仅供离线练习与复盘 · 无需登录，不读屏，不操作其他应用</span><span>小羊雀室　v1.0</span></footer>
+</main>
+<dialog id="editor" aria-label="录入局面">
+<div class="dHead between"><h2>录入牌局</h2><button class="close" data-do="close" aria-label="关闭"><i data-i="x"></i></button></div>
+<div class="formBody">
+<label class="field">手牌 · 按从左到右的顺序，末张是摸牌或荣和来牌<input id="fhand" type="text" autocomplete="off" spellcheck="false" placeholder="示例 123m789p34567s11z7s"></label>
+<div id="miniHand"></div>
+<div class="pad"><div class="between"><span id="targetLabel" class="muted"></span><div class="group"><button class="soft" data-do="clearField">清空</button><button class="soft" data-do="back">退一张</button></div></div><div class="keys" id="keys"></div></div>
+<p class="muted">m 万　p 筒　s 索　z 字　0 赤五。字牌 1–7 依次为东南西北白发中。点选输入框后可用上方牌键追加。</p>
+<div class="fgrid">
+<label class="field">现在要做什么<select id="fphase"><option value="draw">摸牌后切牌 / 自摸</option><option value="ron">检查末张能否荣和</option><option value="call">吃碰后切牌</option></select></label>
+<label class="field">固定面子 · 空格分组<input type="text" id="fmelds" placeholder="123m 555z !9999s"></label>
+<label class="field">自己的牌河<input type="text" id="friver" placeholder="按顺序填入弃牌"></label>
+<label class="field">宝牌指示牌<input type="text" id="findicators" placeholder="填翻开的指示牌"></label>
+<label class="field wide">其他可见牌 · 只记尚未计入的牌<input type="text" id="fvisible" placeholder="如他人吃碰杠公开的其余牌"></label>
+</div>
+<div class="fgrid eq4">
+<label class="field">场风<select id="fround"></select></label>
+<label class="field">自风<select id="fseat"></select></label>
+<label class="field">剩余牌山<input type="number" id="fremain" min="0" max="70" placeholder="未知"></label>
+<label class="field">打法<select id="fstyle"><option value="balance">均衡</option><option value="attack">进攻</option><option value="defend">防守</option></select></label>
+</div>
+<div class="actionRow"><label class="miniCheck"><input type="checkbox" id="fclosedRiichi">已立直</label><label class="miniCheck"><input type="checkbox" id="freds">三赤</label><label class="miniCheck"><input type="checkbox" id="flastHand">末局</label></div>
+<h3 style="margin:18px 0 6px">其他三家</h3><div id="other"></div>
+<p class="muted">把被鸣走的牌留在原牌河，再填副露时别重复计算。上述牌河也可用牌键录入。</p>
+<details id="adv"><summary>顺位、振听与特殊情况</summary>
+<div class="fgrid">
+<label class="field wide">点数 · 自己、下家、对家、上家<input type="text" id="fscores"></label>
+<label class="field wide">吃碰后执行前须填禁切牌 · 如 3m6m<input type="text" id="fblocked"></label>
+<div class="actionRow wide"><label class="miniCheck"><input type="checkbox" id="ftemporary">同巡漏和</label><label class="miniCheck"><input type="checkbox" id="friichiPass">立直后漏和</label><label class="miniCheck"><input type="checkbox" id="fippatsu">一发</label><label class="miniCheck"><input type="checkbox" id="frinshan">岭上</label><label class="miniCheck"><input type="checkbox" id="fhaitei">海底 / 河底</label></div>
+</div><div id="otherSafe"></div>
+</details>
+<details id="jsonDetails"><summary>用 JSON 交换局面</summary><p class="muted">可从脚本或另一台设备粘贴局面。导入后仍需点击“分析这手牌”。</p><textarea id="stateText" aria-label="局面 JSON" spellcheck="false"></textarea><div class="actionRow"><button class="soft" data-do="load">导入表单</button><button class="outline" data-do="generate">从表单生成</button></div></details>
+</div>
+<div class="dFoot between"><span role="alert" id="editError"></span><button class="outline" data-do="clean">全部清空</button><button class="solid" data-do="submit">分析这手牌</button></div>
+</dialog>
+<dialog id="help" aria-label="使用说明"><div class="dHead between"><h2>小羊雀室怎么用</h2><button class="close" data-do="close" aria-label="关闭"><i data-i="x"></i></button></div>
+<div class="helpBody">
+<h3>先试第一题</h3>
+<p>点最后的七索，再点三索。切七索会听二、五、八索，但自己打过二索，因此三张都不能荣和。切三索，改听七索和东。你会怎么选？</p>
+<h3>两种执行方式，共用一套判断</h3>
+<ol><li><b>小羊点牌</b>　箭头是建议，金框是你选的牌。点任何手牌比较，按切牌按钮才会在本页执行。切完可以撤回，也可以随机再摸一张，练自己的牌效。续摸不模拟对手行动。</li>
+<li><b>Skydive</b>　可复制本地动作、核对后执行，或让能操作本页的助手按指令点“执行本题”。已换题或牌序不符时，旧指令会被拒绝。此页面不会主动联系 Skydive。</li>
+<li><b>先盲选</b>　先隐藏建议，自己选牌再揭晓。切换例题会保留盲选模式，方便和五步羊轮流做题。</li></ol>
+<h3>换成自己的牌</h3>
+<p>在“录入”里点牌或输入 <code>123m789p34567s11z7s</code>。手牌按屏幕顺序写，末尾为刚摸到或要检查荣和的牌。输入的固定面子不放入手牌。暗杠前加 !，如 <code>!1111s</code>。不清楚余牌数时可留空，不会主动建议立直。</p>
+<details><summary>怎么看数字</summary>
+<p>向听数同时考虑普通型、七对子和国士无双。有效进张按降低向听数的牌计算，扣除已知牌，包含本次切出的牌。未见枚数包含对手手中和王牌中的牌，不能保证摸得到。五的枚数含赤五。</p>
+<p>风险是启发式指数，越低越保守。只对打过这张牌的那家保证现物。筋、壁、宝牌、立直、明副露数、场况会影响估计。攻守权重可调整，并非放铳概率或胜率。</p>
+<p>试算用相同的未见牌抽样比较前三种切法，之后按简化牌效走到听牌，再固定待牌。只看牌形，不要求有役，不考虑他家先和、打点、鸣牌和出铳。试算独立于首选，不会改变建议。</p></details>
+<details><summary>适用范围和计分约定</summary>
+<p>四人日麻，食断，默认三赤。检查自摸、荣和、无役、振听和已立直摸切。支持录好面子后的切牌。吃碰后请在“顺位、振听与特殊情况”里填好食替禁切牌。不会决定吃、碰、杠、抢杠、流局选择或自动推断食替禁切。检查来牌时“不荣和”仅指不能荣和。</p>
+<p>常见役种按高点法计算，连风对子 4 符，不切上满贯。役满每种单倍，忽略天和、地和、双立直、里宝、本场、供托、包牌等。未来待牌的示例打点优先按普通五，不计一发等临时役。结果不等于平台结算。</p></details>
+<p class="muted" style="margin-top:16px">本地练习工具，不接入线上对局。刷新会清空未导出的进度。</p>
+</div></dialog>
+<div id="toast" role="status" hidden></div>
+<script id="engine">
+/*ENGINE*/
+</script>
+<script>
+/*EXAMPLES*/
+</script>
+<script>
+/*TILES*/
+</script>
+<script>
+/*UI*/
+</script>
+</body>
+</html>

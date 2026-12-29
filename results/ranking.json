@@ -1,0 +1,120 @@
+{
+  "mode": "hanchan",
+  "reds": true,
+  "bots": [
+    "tuned",
+    "balance",
+    "attack",
+    "defend",
+    "efficiency",
+    "random",
+    "tsumogiri",
+    "sheep"
+  ],
+  "combos": 70,
+  "ordersPerCombo": 6,
+  "wallSeedsPerOrder": 12,
+  "rotations": 4,
+  "seed0": 5800000,
+  "design": "Enumerate four-bot subsets in index order, fix first and permute remaining three in lexicographic order. For order k=0..419 and repeat j=0..11 use tournament.game with seed0+k+420*j and four cyclic rotations.",
+  "games": 20160,
+  "hands": 196091,
+  "gamesPerBot": 10080,
+  "gamesPerOpponent": 4320,
+  "gamesPerOpponentPerDirection": 1440,
+  "board": [
+    {
+      "name": "attack",
+      "rankCounts": [
+        3979,
+        2999,
+        2123,
+        979
+      ],
+      "averageRank": 2.010119047619048,
+      "firstRate": 0.3947420634920635
+    },
+    {
+      "name": "tuned",
+      "rankCounts": [
+        3694,
+        3305,
+        2261,
+        820
+      ],
+      "averageRank": 2.0205357142857143,
+      "firstRate": 0.36646825396825394
+    },
+    {
+      "name": "balance",
+      "rankCounts": [
+        3623,
+        3207,
+        2410,
+        840
+      ],
+      "averageRank": 2.046329365079365,
+      "firstRate": 0.3594246031746032
+    },
+    {
+      "name": "efficiency",
+      "rankCounts": [
+        3502,
+        2994,
+        2295,
+        1289
+      ],
+      "averageRank": 2.136011904761905,
+      "firstRate": 0.3474206349206349
+    },
+    {
+      "name": "defend",
+      "rankCounts": [
+        2691,
+        3734,
+        2823,
+        832
+      ],
+      "averageRank": 2.178174603174603,
+      "firstRate": 0.2669642857142857
+    },
+    {
+      "name": "sheep",
+      "rankCounts": [
+        2671,
+        3604,
+        2878,
+        927
+      ],
+      "averageRank": 2.2044642857142858,
+      "firstRate": 0.26498015873015873
+    },
+    {
+      "name": "tsumogiri",
+      "rankCounts": [
+        0,
+        160,
+        2754,
+        7166
+      ],
+      "averageRank": 3.6950396825396825,
+      "firstRate": 0
+    },
+    {
+      "name": "random",
+      "rankCounts": [
+        0,
+        157,
+        2616,
+        7307
+      ],
+      "averageRank": 3.7093253968253967,
+      "firstRate": 0
+    }
+  ],
+  "gap": 0.010416666666666519,
+  "approx95GapCI": [
+    -0.016980937566785786,
+    0.037814270900118824
+  ]
+}

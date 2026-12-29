@@ -1,0 +1,19 @@
+{
+  "hand": "123m789p34567s11z7s",
+  "river": "9m8p2s",
+  "indicators": "6s",
+  "opponents": [
+    {
+      "river": "19p4z"
+    },
+    {
+      "river": "8m1p3z"
+    },
+    {
+      "river": "7z9s9m"
+    }
+  ],
+  "seat": 2,
+  "round": 1,
+  "remain": 56
+}

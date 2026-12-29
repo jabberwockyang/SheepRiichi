@@ -1,0 +1,102 @@
+{
+  "mode": "hanchan",
+  "seed": 730000,
+  "sets": 2000,
+  "reds": true,
+  "games": 8000,
+  "hands": 85295,
+  "carried": 0,
+  "ends": {
+    "ron": 44630,
+    "tsumo": 27755,
+    "draw": 11373,
+    "abort": 1537,
+    "nagashi": 0
+  },
+  "players": [
+    {
+      "name": "tuned",
+      "params": {},
+      "slot": 1,
+      "net": 3434400,
+      "avgPoints": 429.3,
+      "adjusted": 429.3,
+      "wins": 18967,
+      "dealIns": 11201,
+      "winRate": 0.2224,
+      "tsumoRate": 0.084,
+      "dealInRate": 0.1313,
+      "riichiRate": 0.262,
+      "openRate": 0.2384,
+      "kans": 2885,
+      "avgRank": 2.4611,
+      "firstRate": 0.2666,
+      "lastRate": 0.2423
+    },
+    {
+      "name": "balance",
+      "params": {},
+      "slot": 2,
+      "net": -296900,
+      "avgPoints": -37.1125,
+      "adjusted": -37.1125,
+      "wins": 18201,
+      "dealIns": 11070,
+      "winRate": 0.2134,
+      "tsumoRate": 0.081,
+      "dealInRate": 0.1298,
+      "riichiRate": 0.2596,
+      "openRate": 0.2253,
+      "kans": 2576,
+      "avgRank": 2.5036,
+      "firstRate": 0.2459,
+      "lastRate": 0.2516
+    },
+    {
+      "name": "balance",
+      "params": {},
+      "slot": 3,
+      "net": -1889200,
+      "avgPoints": -236.15,
+      "adjusted": -236.15,
+      "wins": 18002,
+      "dealIns": 11222,
+      "winRate": 0.2111,
+      "tsumoRate": 0.0798,
+      "dealInRate": 0.1316,
+      "riichiRate": 0.2598,
+      "openRate": 0.2244,
+      "kans": 2553,
+      "avgRank": 2.519,
+      "firstRate": 0.2448,
+      "lastRate": 0.2542
+    },
+    {
+      "name": "balance",
+      "params": {},
+      "slot": 4,
+      "net": -1248300,
+      "avgPoints": -156.0375,
+      "adjusted": -156.0375,
+      "wins": 18091,
+      "dealIns": 11137,
+      "winRate": 0.2121,
+      "tsumoRate": 0.0806,
+      "dealInRate": 0.1306,
+      "riichiRate": 0.2591,
+      "openRate": 0.2252,
+      "kans": 2555,
+      "avgRank": 2.5163,
+      "firstRate": 0.2428,
+      "lastRate": 0.2519
+    }
+  ],
+  "slot1Adjusted": {
+    "n": 2000,
+    "mean": 429.3,
+    "ci95": [
+      158.7134,
+      699.8866
+    ]
+  }
+}
