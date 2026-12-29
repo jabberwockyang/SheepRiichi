@@ -1,0 +1,1077 @@
+[
+  {
+    "seed": 152000027,
+    "rotation": 2,
+    "handIndex": 9,
+    "decisionIndex": 48,
+    "a": {
+      "tile": "7p",
+      "shanten": 1,
+      "ukeire": 8,
+      "risk": 18,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "4m",
+      "shanten": 1,
+      "ukeire": 8,
+      "risk": 25,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000047,
+    "rotation": 3,
+    "handIndex": 12,
+    "decisionIndex": 43,
+    "a": {
+      "tile": "5s",
+      "shanten": 2,
+      "ukeire": 14,
+      "risk": 19,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "8p",
+      "shanten": 2,
+      "ukeire": 14,
+      "risk": 21,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000060,
+    "rotation": 0,
+    "handIndex": 9,
+    "decisionIndex": 25,
+    "a": {
+      "tile": "2z",
+      "shanten": 1,
+      "ukeire": 9,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "3s",
+      "shanten": 1,
+      "ukeire": 9,
+      "risk": 11,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000072,
+    "rotation": 3,
+    "handIndex": 9,
+    "decisionIndex": 4,
+    "a": {
+      "tile": "1p",
+      "shanten": 4,
+      "ukeire": 68,
+      "risk": 6,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "9p",
+      "shanten": 4,
+      "ukeire": 63,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000093,
+    "rotation": 0,
+    "handIndex": 10,
+    "decisionIndex": 12,
+    "a": {
+      "tile": "7z",
+      "shanten": 1,
+      "ukeire": 12,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "7s",
+      "shanten": 1,
+      "ukeire": 12,
+      "risk": 11,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000103,
+    "rotation": 0,
+    "handIndex": 8,
+    "decisionIndex": 26,
+    "a": {
+      "tile": "3s",
+      "shanten": 1,
+      "ukeire": 8,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "3m",
+      "shanten": 1,
+      "ukeire": 8,
+      "risk": 11,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000130,
+    "rotation": 0,
+    "handIndex": 17,
+    "decisionIndex": 1,
+    "a": {
+      "tile": "7z",
+      "shanten": 2,
+      "ukeire": 10,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "2m",
+      "shanten": 2,
+      "ukeire": 10,
+      "risk": 9,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000133,
+    "rotation": 3,
+    "handIndex": 11,
+    "decisionIndex": 16,
+    "a": {
+      "tile": "8p",
+      "shanten": 3,
+      "ukeire": 36,
+      "risk": 7,
+      "lostDora": 0,
+      "scoredA": false,
+      "scoredB": false
+    },
+    "b": {
+      "tile": "9p",
+      "shanten": 2,
+      "ukeire": 15,
+      "risk": 35,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000135,
+    "rotation": 0,
+    "handIndex": 7,
+    "decisionIndex": 25,
+    "a": {
+      "tile": "1p",
+      "shanten": 3,
+      "ukeire": 25,
+      "risk": 5,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "9s",
+      "shanten": 3,
+      "ukeire": 43,
+      "risk": 16,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000139,
+    "rotation": 3,
+    "handIndex": 9,
+    "decisionIndex": 2,
+    "a": {
+      "tile": "1m",
+      "shanten": 4,
+      "ukeire": 67,
+      "risk": 6,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "9m",
+      "shanten": 4,
+      "ukeire": 69,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000145,
+    "rotation": 2,
+    "handIndex": 12,
+    "decisionIndex": 64,
+    "a": {
+      "tile": "4s",
+      "shanten": 0,
+      "ukeire": 6,
+      "risk": 22,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "7s",
+      "shanten": 0,
+      "ukeire": 6,
+      "risk": 30,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000153,
+    "rotation": 3,
+    "handIndex": 9,
+    "decisionIndex": 12,
+    "a": {
+      "tile": "8p",
+      "shanten": 2,
+      "ukeire": 41,
+      "risk": 9,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": false
+    },
+    "b": {
+      "tile": "3p",
+      "shanten": 2,
+      "ukeire": 41,
+      "risk": 11,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": true
+  },
+  {
+    "seed": 152000181,
+    "rotation": 3,
+    "handIndex": 10,
+    "decisionIndex": 3,
+    "a": {
+      "tile": "9s",
+      "shanten": 3,
+      "ukeire": 23,
+      "risk": 6,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "8p",
+      "shanten": 3,
+      "ukeire": 27,
+      "risk": 9,
+      "lostDora": 0,
+      "scoredA": false,
+      "scoredB": true
+    },
+    "changedScan": true
+  },
+  {
+    "seed": 152000190,
+    "rotation": 2,
+    "handIndex": 8,
+    "decisionIndex": 3,
+    "a": {
+      "tile": "1s",
+      "shanten": 3,
+      "ukeire": 57,
+      "risk": 6,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "5z",
+      "shanten": 3,
+      "ukeire": 64,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000212,
+    "rotation": 0,
+    "handIndex": 9,
+    "decisionIndex": 1,
+    "a": {
+      "tile": "9p",
+      "shanten": 3,
+      "ukeire": 23,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "8m",
+      "shanten": 3,
+      "ukeire": 23,
+      "risk": 9,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000213,
+    "rotation": 2,
+    "handIndex": 8,
+    "decisionIndex": 44,
+    "a": {
+      "tile": "5s",
+      "shanten": 1,
+      "ukeire": 10,
+      "risk": 50,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "3m",
+      "shanten": 1,
+      "ukeire": 14,
+      "risk": 53,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000222,
+    "rotation": 3,
+    "handIndex": 11,
+    "decisionIndex": 69,
+    "a": {
+      "tile": "7m",
+      "shanten": 0,
+      "ukeire": 2,
+      "risk": 59,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "6m",
+      "shanten": 0,
+      "ukeire": 6,
+      "risk": 74,
+      "lostDora": 1,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000269,
+    "rotation": 3,
+    "handIndex": 12,
+    "decisionIndex": 51,
+    "a": {
+      "tile": "4s",
+      "shanten": 1,
+      "ukeire": 14,
+      "risk": 20,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "6p",
+      "shanten": 1,
+      "ukeire": 10,
+      "risk": 21,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000302,
+    "rotation": 3,
+    "handIndex": 11,
+    "decisionIndex": 18,
+    "a": {
+      "tile": "2s",
+      "shanten": 2,
+      "ukeire": 27,
+      "risk": 9,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "3p",
+      "shanten": 2,
+      "ukeire": 31,
+      "risk": 11,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000309,
+    "rotation": 2,
+    "handIndex": 12,
+    "decisionIndex": 38,
+    "a": {
+      "tile": "7s",
+      "shanten": 2,
+      "ukeire": 25,
+      "risk": 11,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": false
+    },
+    "b": {
+      "tile": "4s",
+      "shanten": 2,
+      "ukeire": 21,
+      "risk": 12,
+      "lostDora": 0,
+      "scoredA": false,
+      "scoredB": true
+    },
+    "changedScan": true
+  },
+  {
+    "seed": 152000348,
+    "rotation": 3,
+    "handIndex": 12,
+    "decisionIndex": 27,
+    "a": {
+      "tile": "1p",
+      "shanten": 1,
+      "ukeire": 7,
+      "risk": 4,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "5m",
+      "shanten": 1,
+      "ukeire": 10,
+      "risk": 12,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000360,
+    "rotation": 2,
+    "handIndex": 12,
+    "decisionIndex": 3,
+    "a": {
+      "tile": "9m",
+      "shanten": 3,
+      "ukeire": 32,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "2s",
+      "shanten": 3,
+      "ukeire": 32,
+      "risk": 9,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000370,
+    "rotation": 2,
+    "handIndex": 13,
+    "decisionIndex": 7,
+    "a": {
+      "tile": "4z",
+      "shanten": 2,
+      "ukeire": 15,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "2p",
+      "shanten": 2,
+      "ukeire": 15,
+      "risk": 9,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": true
+  },
+  {
+    "seed": 152000381,
+    "rotation": 2,
+    "handIndex": 8,
+    "decisionIndex": 17,
+    "a": {
+      "tile": "9p",
+      "shanten": 2,
+      "ukeire": 26,
+      "risk": 6,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "3m",
+      "shanten": 2,
+      "ukeire": 29,
+      "risk": 11,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": true
+  },
+  {
+    "seed": 152000391,
+    "rotation": 2,
+    "handIndex": 8,
+    "decisionIndex": 18,
+    "a": {
+      "tile": "1m",
+      "shanten": 3,
+      "ukeire": 64,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "8m",
+      "shanten": 3,
+      "ukeire": 65,
+      "risk": 9,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000397,
+    "rotation": 3,
+    "handIndex": 9,
+    "decisionIndex": 19,
+    "a": {
+      "tile": "9p",
+      "shanten": 2,
+      "ukeire": 17,
+      "risk": 6,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "2z",
+      "shanten": 2,
+      "ukeire": 20,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000406,
+    "rotation": 2,
+    "handIndex": 10,
+    "decisionIndex": 26,
+    "a": {
+      "tile": "9s",
+      "shanten": 2,
+      "ukeire": 7,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "2s",
+      "shanten": 2,
+      "ukeire": 7,
+      "risk": 9,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000418,
+    "rotation": 3,
+    "handIndex": 10,
+    "decisionIndex": 12,
+    "a": {
+      "tile": "5z",
+      "shanten": 3,
+      "ukeire": 50,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "8p",
+      "shanten": 3,
+      "ukeire": 50,
+      "risk": 9,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000421,
+    "rotation": 2,
+    "handIndex": 9,
+    "decisionIndex": 17,
+    "a": {
+      "tile": "8m",
+      "shanten": 2,
+      "ukeire": 19,
+      "risk": 7,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "2s",
+      "shanten": 2,
+      "ukeire": 19,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000490,
+    "rotation": 3,
+    "handIndex": 9,
+    "decisionIndex": 20,
+    "a": {
+      "tile": "2m",
+      "shanten": 2,
+      "ukeire": 21,
+      "risk": 6,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "4p",
+      "shanten": 2,
+      "ukeire": 30,
+      "risk": 12,
+      "lostDora": 0,
+      "scoredA": false,
+      "scoredB": true
+    },
+    "changedScan": true
+  },
+  {
+    "seed": 152000498,
+    "rotation": 3,
+    "handIndex": 11,
+    "decisionIndex": 18,
+    "a": {
+      "tile": "2z",
+      "shanten": 3,
+      "ukeire": 41,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "2s",
+      "shanten": 3,
+      "ukeire": 41,
+      "risk": 9,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000524,
+    "rotation": 3,
+    "handIndex": 10,
+    "decisionIndex": 2,
+    "a": {
+      "tile": "9m",
+      "shanten": 4,
+      "ukeire": 61,
+      "risk": 6,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "1z",
+      "shanten": 4,
+      "ukeire": 68,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000535,
+    "rotation": 3,
+    "handIndex": 13,
+    "decisionIndex": 10,
+    "a": {
+      "tile": "9p",
+      "shanten": 2,
+      "ukeire": 20,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "3p",
+      "shanten": 2,
+      "ukeire": 20,
+      "risk": 11,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000541,
+    "rotation": 2,
+    "handIndex": 11,
+    "decisionIndex": 26,
+    "a": {
+      "tile": "8p",
+      "shanten": 2,
+      "ukeire": 16,
+      "risk": 7,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "8m",
+      "shanten": 2,
+      "ukeire": 26,
+      "risk": 15,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000557,
+    "rotation": 2,
+    "handIndex": 17,
+    "decisionIndex": 3,
+    "a": {
+      "tile": "9s",
+      "shanten": 4,
+      "ukeire": 61,
+      "risk": 6,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "3z",
+      "shanten": 4,
+      "ukeire": 68,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": true
+  },
+  {
+    "seed": 152000577,
+    "rotation": 0,
+    "handIndex": 11,
+    "decisionIndex": 13,
+    "a": {
+      "tile": "6z",
+      "shanten": 2,
+      "ukeire": 26,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "8m",
+      "shanten": 2,
+      "ukeire": 26,
+      "risk": 9,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000613,
+    "rotation": 0,
+    "handIndex": 9,
+    "decisionIndex": 14,
+    "a": {
+      "tile": "8p",
+      "shanten": 2,
+      "ukeire": 16,
+      "risk": 22,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "4s",
+      "shanten": 2,
+      "ukeire": 24,
+      "risk": 29,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000666,
+    "rotation": 2,
+    "handIndex": 10,
+    "decisionIndex": 12,
+    "a": {
+      "tile": "2z",
+      "shanten": 3,
+      "ukeire": 72,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "8s",
+      "shanten": 3,
+      "ukeire": 64,
+      "risk": 9,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000678,
+    "rotation": 3,
+    "handIndex": 8,
+    "decisionIndex": 45,
+    "a": {
+      "tile": "8s",
+      "shanten": 1,
+      "ukeire": 10,
+      "risk": 9,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "5p",
+      "shanten": 1,
+      "ukeire": 10,
+      "risk": 12,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000690,
+    "rotation": 0,
+    "handIndex": 9,
+    "decisionIndex": 5,
+    "a": {
+      "tile": "9p",
+      "shanten": 3,
+      "ukeire": 46,
+      "risk": 8,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "5p",
+      "shanten": 3,
+      "ukeire": 50,
+      "risk": 13,
+      "lostDora": 0,
+      "scoredA": false,
+      "scoredB": true
+    },
+    "changedScan": true
+  },
+  {
+    "seed": 152000693,
+    "rotation": 0,
+    "handIndex": 9,
+    "decisionIndex": 84,
+    "a": {
+      "tile": "7p",
+      "shanten": 1,
+      "ukeire": 14,
+      "risk": 13,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "8m",
+      "shanten": 1,
+      "ukeire": 6,
+      "risk": 15,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000699,
+    "rotation": 0,
+    "handIndex": 9,
+    "decisionIndex": 13,
+    "a": {
+      "tile": "8p",
+      "shanten": 2,
+      "ukeire": 26,
+      "risk": 22,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "3m",
+      "shanten": 2,
+      "ukeire": 26,
+      "risk": 27,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "changedScan": false
+  },
+  {
+    "seed": 152000701,
+    "rotation": 3,
+    "handIndex": 10,
+    "decisionIndex": 18,
+    "a": {
+      "tile": "9p",
+      "shanten": 4,
+      "ukeire": 42,
+      "risk": 6,
+      "lostDora": 0,
+      "scoredA": true,
+      "scoredB": true
+    },
+    "b": {
+      "tile": "2m",
+      "shanten": 4,
+      "ukeire": 59,
+      "risk": 9,
+      "lostDora": 0,
+      "scoredA": false,
+      "scoredB": true
+    },
+    "changedScan": true
+  }
+]

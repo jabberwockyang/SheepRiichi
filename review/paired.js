@@ -6,7 +6,8 @@ const {isMainThread,parentPort,workerData}=require('node:worker_threads');
 const {createBot}=require('../bots');
 const {playMatch}=require('../match');
 const {playHand}=require('../referee');
-const {makeCandidate,target}=require('./policy');
+const {policyFor}=require('./strategies');
+const {target:narrowLead}=require('./policy');
 const seats=[0,1,2,3];
 const orders=pool=>pool.flatMap(a=>pool.filter(b=>b!==a).flatMap(b=>
   pool.filter(c=>c!==a&&c!==b).map(c=>[a,b,c])));
@@ -27,9 +28,11 @@ function table(plan,stage,t,r){
 // anything except the exact two arguments of a referee decision.
 function runSide(config,candidate,{trace=false,timing=null}={}){
   const {hero,lineup,mode,seed,reds}=config;
+  const {name:version,makeCandidate,target}=policyFor(config.experiment);
+  const v2=version==='S4-lead-v2';
   const shadow=candidate||config.stage==='smokeAA'?createBot('tuned'):makeCandidate(mode);
   const choices=[],changes=[],starts=[];
-  let handIndex=-1,decisionIndex,hits=0,invocations=0;
+  let handIndex=-1,decisionIndex,hits=0,invocations=0,blockedByRiichi=0;
   const bots=lineup.map((name,i)=>{
     const policy=i===hero&&candidate?makeCandidate(mode):createBot(name);
     return (v,actions)=>{
@@ -41,6 +44,11 @@ function runSide(config,candidate,{trace=false,timing=null}={}){
         const us=Math.ceil(Number(process.hrtime.bigint()-before)/1000);
         if(timing)timing[us]=(timing[us]||0)+1;
         invocations++;
+        if(v2&&narrowLead(v,mode)&&(v.locked||v.opponents.some(o=>o.riichi))){
+          blockedByRiichi++;
+          assert(!target(v,mode));
+          if(candidate)assert.equal(action,shadow(v,actions),'立直后未恢复原版');
+        }
         if(target(v,mode)){
           hits++;
           // This extra evaluation is excluded from the timed call and has no
@@ -77,10 +85,11 @@ function runSide(config,candidate,{trace=false,timing=null}={}){
       south4.push({i,score,lead,rank:rankAt(x,hero),delta:h.delta[hero],dealIn:h.loser===hero});
     }
   });
-  const summary={version:candidate?'S4-lead-v1':'tuned',scores:game.scores,ranks:game.ranks,
+  const summary={version:candidate?version:'tuned',scores:game.scores,ranks:game.ranks,
     hands:game.hands.length,reason:game.reason,rank:game.ranks[hero],net:game.scores[hero]-25000,
     dealIns,maxDealIn,dealHand,south4,finalStartRank:rankAt(starts.at(-1),hero),
     hits,changes:changes.length,invocations,decisions:choices.length,decisionHash:digest(choices)};
+  if(v2)summary.blockedByRiichi=blockedByRiichi;
   return {game,choices,changes,summary};
 }
 function compare(config,timing={a:{},b:{}},trace=false){

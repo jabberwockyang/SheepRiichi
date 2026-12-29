@@ -17,10 +17,23 @@ function write(file,data){
   fs.writeFileSync(tmp,typeof data==='string'?data:JSON.stringify(data,null,2)+'\n');
   fs.renameSync(tmp,file);
 }
-function identity(plan){
+function identity(plan,archived=false){
   const files=['riichi.js','referee.js','match.js','bots.js','tuned.json','arena.js','tournament.js',
     'review/policy.js','review/paired.js','review/statistics.js'];
-  return {node:process.version,plan,hashes:Object.fromEntries(files.map(f=>[f,sha(join(root,f))]))};
+  if(!archived)files.push('review/strategies.js','review/ledger.js','review/runner.js');
+  const hashes=Object.fromEntries(files.map(f=>[f,sha(join(root,f))]));
+  // The original completed v1 study predates the version selector. Verify
+  // its two changed driver files against their committed contents. Never
+  // use this path to execute a stage or resume a checkpoint.
+  if(archived){
+    assert.equal(plan.experiment,'S4-lead-v1');
+    for(const file of ['review/paired.js','review/statistics.js']){
+      const ref='cdc86467ef4a63960d85af59c5cec758d4aca2dd:'+file;
+      const source=execFileSync('git',['show',ref],{cwd:root});
+      hashes[file]=createHash('sha256').update(source).digest('hex');
+    }
+  }
+  return {node:process.version,plan,hashes};
 }
 function manifestFor(plan,stage,workers){
   const spec=identity(plan);
@@ -73,8 +86,9 @@ async function execute(plan,stage,tasks,workers,save){
   }finally{await Promise.all(pool.map(w=>w.terminate()))}
 }
 const lines=file=>fs.readFileSync(file,'utf8').trimEnd().split('\n').map(s=>JSON.parse(s));
-function checkManifest(man,plan,stage){
-  const spec=identity(plan);
+function checkManifest(man,plan,stage,completed=false){
+  const archived=completed&&man.study==='9abe006946c35aec3da2beee7fd9d795ca9d01489d394c79fec7c54fd84fd7c2';
+  const spec=identity(plan,archived);
   assert.equal(man.study,digest(spec),'代码、环境或计划已更改，请另用新实验和种子');
   assert.deepEqual({node:man.node,plan:man.plan,hashes:man.hashes},spec,'清单与记录指纹不匹配');
   assert.deepEqual(man.orders,orders(plan.opponentPool));
@@ -84,7 +98,7 @@ function checkManifest(man,plan,stage){
 function loadStage(out,plan,name){
   const dir=join(out,name),man=read(join(dir,'manifest.json')),summary=read(join(dir,'summary.json'));
   const stage=plan.stages.find(s=>s.name===name);
-  checkManifest(man,plan,stage);
+  checkManifest(man,plan,stage,true);
   const rows=lines(join(dir,'pairs.jsonl')),timing=lines(join(dir,'timings.jsonl'));
   assert.equal(rows.length,stage.pairedMatches);
   const blocks=timing.map(({seed,...hist},i)=>{
@@ -115,12 +129,12 @@ async function runStage({plan,name,out,workers}){
   fs.mkdirSync(dir,{recursive:true});
   const expected=manifestFor(plan,stage,workers);
   if(fs.existsSync(manifest)){
+    if(fs.existsSync(join(dir,'summary.json')))return loadStage(out,plan,name);
     checkManifest(read(manifest),plan,stage);
   }else{
     assert(!fs.readdirSync(dir).length,'输出目录已有其他文件');
     write(manifest,expected);
   }
-  if(fs.existsSync(join(dir,'summary.json')))return loadStage(out,plan,name);
   const blocks=recover(pending,plan,stage,expected.study);
   const tasks=Array.from({length:stage.groups},(_,i)=>i).filter(i=>!blocks.has(i));
   console.error(name+' 已核对 '+blocks.size+' 组，待运行 '+tasks.length+' 组');

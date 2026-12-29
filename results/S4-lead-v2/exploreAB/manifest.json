@@ -1,0 +1,541 @@
+{
+  "node": "v22.17.1",
+  "plan": {
+    "experiment": "S4-lead-v2",
+    "status": "prespecified",
+    "reference": "cdc86467ef4a63960d85af59c5cec758d4aca2dd",
+    "mode": "hanchan",
+    "reds": true,
+    "heroSlot": 0,
+    "baseline": "tuned",
+    "opponentPool": [
+      "attack",
+      "balance",
+      "defend",
+      "efficiency",
+      "sheep"
+    ],
+    "seatRotations": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "orderCount": 60,
+    "candidate": {
+      "only": "nondealer, South 4, lastHand, phase draw/call, 0 < lead < 3000, nobody in riichi (including self)",
+      "minLeadExclusive": 0,
+      "maxLeadExclusive": 3000,
+      "oldLeaderMultiplier": 1.5,
+      "newLeaderMultiplier": 1,
+      "changeOtherLogic": false,
+      "requireNoRiichi": true
+    },
+    "difference": "candidate minus baseline",
+    "primary": "mean final rank, lower is better",
+    "secondary": [
+      "firstRate",
+      "lastRate",
+      "meanFinalNet",
+      "dealInRate",
+      "p95DecisionMs"
+    ],
+    "stages": [
+      {
+        "name": "smokeAA",
+        "seed0": 151000000,
+        "repeatsPerOrder": 2,
+        "groups": 120,
+        "pairedMatches": 480
+      },
+      {
+        "name": "exploreAB",
+        "seed0": 152000000,
+        "repeatsPerOrder": 12,
+        "groups": 720,
+        "pairedMatches": 2880
+      },
+      {
+        "name": "confirmAB",
+        "seed0": 153000000,
+        "repeatsPerOrder": 60,
+        "groups": 3600,
+        "pairedMatches": 14400
+      }
+    ],
+    "seedIndex": "seed0 + orderIndex + 60 * repeatIndex",
+    "interval": "two-sided 95% normal approximation, paired by seed group over four rotations, stratified by opponent order",
+    "recommendationOnly": true,
+    "gates": {
+      "upper95RankDifferenceExclusive": 0,
+      "upper95LastRateDifferenceInclusive": 0.002,
+      "requireNonzeroActionChanges": true,
+      "requireCleanChecks": true
+    },
+    "priorSeeds": [
+      {
+        "name": "hanchan",
+        "seed0": 730000,
+        "count": 2000
+      },
+      {
+        "name": "mixed",
+        "seed0": 960000,
+        "count": 5000
+      },
+      {
+        "name": "ranking",
+        "seed0": 5800000,
+        "count": 5040
+      },
+      {
+        "name": "search/screen",
+        "seed0": 20261227,
+        "count": 1024
+      },
+      {
+        "name": "search/finals",
+        "seed0": 20262251,
+        "count": 3072
+      },
+      {
+        "name": "search/validation",
+        "seed0": 20265323,
+        "count": 10000
+      },
+      {
+        "name": "WitchLab/south4",
+        "seed0": 58100000,
+        "count": 4800
+      },
+      {
+        "name": "WitchLab/p99",
+        "seed0": 81200000,
+        "count": 12000
+      },
+      {
+        "name": "WitchLab/trial",
+        "seed0": 91300000,
+        "count": 1800
+      },
+      {
+        "name": "WitchLab/holdout",
+        "seed0": 97600000,
+        "count": 3600
+      },
+      {
+        "name": "WitchLab/south4-next",
+        "seed0": 844283904,
+        "count": 2048
+      },
+      {
+        "name": "WitchLab/south4-next",
+        "seed0": 844286976,
+        "count": 384
+      },
+      {
+        "name": "WitchLab/south4-next",
+        "seed0": 844287392,
+        "count": 608
+      },
+      {
+        "name": "WitchLab/south4-next",
+        "seed0": 844290048,
+        "count": 1536
+      },
+      {
+        "name": "WitchLab/south4-next",
+        "seed0": 844291840,
+        "count": 96
+      },
+      {
+        "name": "WitchLab/south4-next",
+        "seed0": 844291968,
+        "count": 128
+      },
+      {
+        "name": "S4-lead-v1/smokeAA",
+        "seed0": 141000000,
+        "count": 120
+      },
+      {
+        "name": "S4-lead-v1/exploreAB",
+        "seed0": 142000000,
+        "count": 720
+      },
+      {
+        "name": "S4-lead-v1/confirmAB",
+        "seed0": 143000000,
+        "count": 3600
+      },
+      {
+        "name": "S4-lead-v1/diagnostics",
+        "seed0": 144000000,
+        "count": 3328
+      },
+      {
+        "name": "S4-lead-v1/diagnostics-next",
+        "seed0": 967905280,
+        "count": 1024
+      },
+      {
+        "name": "S4-lead-v1/diagnostics-next",
+        "seed0": 967907328,
+        "count": 2048
+      },
+      {
+        "name": "S4-lead-v1/diagnostics-next",
+        "seed0": 967902720,
+        "count": 256
+      }
+    ],
+    "diagnostics": {
+      "seed0": 154000000,
+      "samples": 256,
+      "caseLimit": 10,
+      "counterLimit": 3,
+      "largeLoss": 8000
+    }
+  },
+  "hashes": {
+    "riichi.js": "8e4c90f8a904352f7054f9295d49cca8719fe879935511861e96f4f6c29c8ef1",
+    "referee.js": "61171c6eb6d49e467359a4fb11f9edbd73bae3be7dfebe04174e90d37b89f48f",
+    "match.js": "03ebd9190e569a4439a7da5a192dc5c205f227bc7762208ed82b06fb02609607",
+    "bots.js": "0029c1c20d9a23fbbd215d9320ae0813df105f8a96af26b9f6101d6762f6729a",
+    "tuned.json": "572b9078ab6e1447be1ecec089d5da4b0f9d7421d38ba2e00d1d911e57d3277c",
+    "arena.js": "6e04192e80e61c219ed33f6f0ee97c4e2b4663f1837253d1c7a5d110b128fb2f",
+    "tournament.js": "b5d730dde75752ed69bf354886bc6e8284141f17f2d80503bd8ed75beda6bff4",
+    "review/policy.js": "9bd56741c062f34b5e58ebcfce01ff886cfd2db5db632ffb846220dd46960b21",
+    "review/paired.js": "e95821c73a06a657cecd2a0a1faba31c605f2c8a3d45ab93acd457cebbc4f415",
+    "review/statistics.js": "a838f899571cf13e177b1014fa1faa92470dfb08d0c313ba60011588049e19f7",
+    "review/strategies.js": "177db3f566ec093eadc9d4829b50326284819eda344948479b44ea02441c70e8",
+    "review/ledger.js": "382bbd8cc9a12ea8873aefdead9cf08537ae31a27418b3b8b84f643c18671ab7",
+    "review/runner.js": "18337bbe167af6b56bfc7d3fbe7c289b65b7dda10b963b4074942e4dd75ba4bc"
+  },
+  "study": "59a0d0ebeb709ac636a6ba357ced9cce246e5db00154f7ab7065d376f69c518c",
+  "stage": {
+    "name": "exploreAB",
+    "seed0": 152000000,
+    "repeatsPerOrder": 12,
+    "groups": 720,
+    "pairedMatches": 2880
+  },
+  "workers": 8,
+  "created": "2026-12-29T16:06:19.427Z",
+  "git": {
+    "head": "cdc86467ef4a63960d85af59c5cec758d4aca2dd",
+    "workingTree": "M review.js\n M review/cases.js\n M review/explain.js\n M review/paired.js\n M review/replay.js\n M review/report.js\n M review/runner.js\n M review/statistics.js\n?? results/S4-lead-v2/\n?? review/audit-v2.js\n?? review/plan-v2.json\n?? review/policy-v2-test.js\n?? review/strategies.js"
+  },
+  "parameters": {
+    "defense": 1.15,
+    "dora": 12,
+    "ukeire": 1.5,
+    "shape": 3,
+    "riichiMin": 1,
+    "callMax": 4
+  },
+  "orders": [
+    [
+      "attack",
+      "balance",
+      "defend"
+    ],
+    [
+      "attack",
+      "balance",
+      "efficiency"
+    ],
+    [
+      "attack",
+      "balance",
+      "sheep"
+    ],
+    [
+      "attack",
+      "defend",
+      "balance"
+    ],
+    [
+      "attack",
+      "defend",
+      "efficiency"
+    ],
+    [
+      "attack",
+      "defend",
+      "sheep"
+    ],
+    [
+      "attack",
+      "efficiency",
+      "balance"
+    ],
+    [
+      "attack",
+      "efficiency",
+      "defend"
+    ],
+    [
+      "attack",
+      "efficiency",
+      "sheep"
+    ],
+    [
+      "attack",
+      "sheep",
+      "balance"
+    ],
+    [
+      "attack",
+      "sheep",
+      "defend"
+    ],
+    [
+      "attack",
+      "sheep",
+      "efficiency"
+    ],
+    [
+      "balance",
+      "attack",
+      "defend"
+    ],
+    [
+      "balance",
+      "attack",
+      "efficiency"
+    ],
+    [
+      "balance",
+      "attack",
+      "sheep"
+    ],
+    [
+      "balance",
+      "defend",
+      "attack"
+    ],
+    [
+      "balance",
+      "defend",
+      "efficiency"
+    ],
+    [
+      "balance",
+      "defend",
+      "sheep"
+    ],
+    [
+      "balance",
+      "efficiency",
+      "attack"
+    ],
+    [
+      "balance",
+      "efficiency",
+      "defend"
+    ],
+    [
+      "balance",
+      "efficiency",
+      "sheep"
+    ],
+    [
+      "balance",
+      "sheep",
+      "attack"
+    ],
+    [
+      "balance",
+      "sheep",
+      "defend"
+    ],
+    [
+      "balance",
+      "sheep",
+      "efficiency"
+    ],
+    [
+      "defend",
+      "attack",
+      "balance"
+    ],
+    [
+      "defend",
+      "attack",
+      "efficiency"
+    ],
+    [
+      "defend",
+      "attack",
+      "sheep"
+    ],
+    [
+      "defend",
+      "balance",
+      "attack"
+    ],
+    [
+      "defend",
+      "balance",
+      "efficiency"
+    ],
+    [
+      "defend",
+      "balance",
+      "sheep"
+    ],
+    [
+      "defend",
+      "efficiency",
+      "attack"
+    ],
+    [
+      "defend",
+      "efficiency",
+      "balance"
+    ],
+    [
+      "defend",
+      "efficiency",
+      "sheep"
+    ],
+    [
+      "defend",
+      "sheep",
+      "attack"
+    ],
+    [
+      "defend",
+      "sheep",
+      "balance"
+    ],
+    [
+      "defend",
+      "sheep",
+      "efficiency"
+    ],
+    [
+      "efficiency",
+      "attack",
+      "balance"
+    ],
+    [
+      "efficiency",
+      "attack",
+      "defend"
+    ],
+    [
+      "efficiency",
+      "attack",
+      "sheep"
+    ],
+    [
+      "efficiency",
+      "balance",
+      "attack"
+    ],
+    [
+      "efficiency",
+      "balance",
+      "defend"
+    ],
+    [
+      "efficiency",
+      "balance",
+      "sheep"
+    ],
+    [
+      "efficiency",
+      "defend",
+      "attack"
+    ],
+    [
+      "efficiency",
+      "defend",
+      "balance"
+    ],
+    [
+      "efficiency",
+      "defend",
+      "sheep"
+    ],
+    [
+      "efficiency",
+      "sheep",
+      "attack"
+    ],
+    [
+      "efficiency",
+      "sheep",
+      "balance"
+    ],
+    [
+      "efficiency",
+      "sheep",
+      "defend"
+    ],
+    [
+      "sheep",
+      "attack",
+      "balance"
+    ],
+    [
+      "sheep",
+      "attack",
+      "defend"
+    ],
+    [
+      "sheep",
+      "attack",
+      "efficiency"
+    ],
+    [
+      "sheep",
+      "balance",
+      "attack"
+    ],
+    [
+      "sheep",
+      "balance",
+      "defend"
+    ],
+    [
+      "sheep",
+      "balance",
+      "efficiency"
+    ],
+    [
+      "sheep",
+      "defend",
+      "attack"
+    ],
+    [
+      "sheep",
+      "defend",
+      "balance"
+    ],
+    [
+      "sheep",
+      "defend",
+      "efficiency"
+    ],
+    [
+      "sheep",
+      "efficiency",
+      "attack"
+    ],
+    [
+      "sheep",
+      "efficiency",
+      "balance"
+    ],
+    [
+      "sheep",
+      "efficiency",
+      "defend"
+    ]
+  ],
+  "rules": "三赤四人半庄，25000 起始，30000 返还，按当前 match.js 和 referee.js 规则结算",
+  "method": "独立跑完每对半庄。每个种子轮座四次，按对手排列分层。两版交替先行。耗时仅计本家实际调用，向上取整至微秒。"
+}

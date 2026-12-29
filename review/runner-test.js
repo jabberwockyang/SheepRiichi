@@ -19,6 +19,14 @@ async function test(){
   assert.throws(()=>validate(collision),/重叠/);
   const historical=structuredClone(plan);historical.stages[1].seed0=97600000;
   assert.throws(()=>validate(historical),/重叠/);
+  const v2=require('./plan-v2.json');
+  eq(v2.priorSeeds,ledger(plan));
+  ledger(v2);
+  const oldRange=structuredClone(v2);
+  oldRange.stages[2].seed0=plan.stages[2].seed0;
+  assert.throws(()=>ledger(oldRange),/重叠/);
+  assert.throws(()=>ledger({...v2,candidate:plan.candidate}));
+  assert.throws(()=>ledger({...v2,experiment:'unknown'}),/未知候选/);
   const lineup=orders(plan.opponentPool);
   eq(lineup.length,60);eq(new Set(lineup.map(x=>x.join())).size,60);
   eq(lineup[0],['attack','balance','defend']);
@@ -37,6 +45,12 @@ async function test(){
     eq(single.rows,b.rows);
     audit(plan,stage,b.t,b.rows,b.timing);
   }
+  // Identical test-only seats and seeds exercise the v2 worker selector.
+  await execute(v2,stage,indices,2,b=>{
+    eq(group(v2,stage,b.t).rows,b.rows);
+    audit(v2,stage,b.t,b.rows,b.timing);
+    assert(b.rows.every(x=>x.b.version==='S4-lead-v2'));
+  });
   const s=blocks[0];
   assert.throws(()=>audit(plan,stage,s.t,s.rows.slice(1),s.timing));
   assert.throws(()=>audit(plan,stage,s.t,[s.rows[0],...s.rows.slice(0,3)],s.timing));

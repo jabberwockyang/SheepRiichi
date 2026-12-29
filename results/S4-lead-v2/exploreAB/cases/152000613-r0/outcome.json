@@ -1,0 +1,232 @@
+{
+  "id": "152000613-r0",
+  "kind": "败局",
+  "key": "仅见副露 · 领先 2,000–2,900",
+  "why": [
+    "南四领先后失去首位",
+    "最后一局跌位"
+  ],
+  "experiment": "S4-lead-v2",
+  "stage": "exploreAB",
+  "mode": "hanchan",
+  "reds": true,
+  "seed": 152000613,
+  "orderIndex": 13,
+  "repeatIndex": 10,
+  "rotation": 0,
+  "hero": 0,
+  "lineup": [
+    "tuned",
+    "balance",
+    "attack",
+    "efficiency"
+  ],
+  "first": {
+    "handIndex": 9,
+    "decisionIndex": 14,
+    "player": 0,
+    "a": {
+      "type": "discard",
+      "tile": "8p",
+      "riichi": false
+    },
+    "b": {
+      "type": "discard",
+      "tile": "4s",
+      "riichi": false
+    },
+    "phase": "draw",
+    "lead": 2800,
+    "score": 33900,
+    "remain": 59,
+    "honba": 1,
+    "sticks": 2,
+    "riichi": 0,
+    "maxCalls": 1,
+    "deltaA": -2100,
+    "deltaB": -2100,
+    "dealtA": false,
+    "dealtB": false
+  },
+  "fork": {
+    "handIndex": 9,
+    "decisionIndex": 14,
+    "player": 0,
+    "original": {
+      "type": "discard",
+      "tile": "8p",
+      "riichi": false
+    },
+    "alternative": {
+      "type": "discard",
+      "tile": "4s",
+      "riichi": false
+    },
+    "lineup": [
+      "tuned",
+      "balance",
+      "attack",
+      "efficiency"
+    ],
+    "observed": {
+      "a": {
+        "rank": 2,
+        "score": 31800,
+        "handPoints": -2100,
+        "dealIn": 0,
+        "win": 0,
+        "first": 0,
+        "last": 0,
+        "hands": 10
+      },
+      "b": {
+        "rank": 2,
+        "score": 31800,
+        "handPoints": -2100,
+        "dealIn": 0,
+        "win": 0,
+        "first": 0,
+        "last": 0,
+        "hands": 10
+      }
+    },
+    "sampling": {
+      "samples": 256,
+      "seed0": 154001024,
+      "seedXor": 824465016,
+      "start": 63,
+      "end": 122,
+      "liveCount": 59,
+      "fixed": "固定起手、已摸牌、对手暗牌和王牌，杠后移入王牌的尾牌不重洗。后续局共用每组新种子。",
+      "better": 41,
+      "tied": 185,
+      "worse": 30,
+      "rank": {
+        "a": 1.58984375,
+        "b": 1.55078125,
+        "difference": -0.0390625,
+        "ci95": [
+          -0.11485247511424994,
+          0.03672747511424994
+        ]
+      },
+      "score": {
+        "a": 33801.171875,
+        "b": 33802.34375,
+        "difference": 1.171875,
+        "ci95": [
+          -449.106810107586,
+          451.450560107586
+        ]
+      },
+      "handPoints": {
+        "a": -59.765625,
+        "b": -121.875,
+        "difference": -62.109375,
+        "ci95": [
+          -500.83515665411386,
+          376.61640665411386
+        ]
+      },
+      "dealIn": {
+        "a": 0.08984375,
+        "b": 0.1015625,
+        "difference": 0.01171875,
+        "ci95": [
+          -0.026610509111199637,
+          0.05004800911119964
+        ]
+      },
+      "win": {
+        "a": 0.15625,
+        "b": 0.1953125,
+        "difference": 0.0390625,
+        "ci95": [
+          -0.010421134989157733,
+          0.08854613498915773
+        ]
+      },
+      "first": {
+        "a": 0.4453125,
+        "b": 0.50390625,
+        "difference": 0.05859375,
+        "ci95": [
+          -0.0018686727195811534,
+          0.11905617271958116
+        ]
+      },
+      "last": {
+        "a": 0,
+        "b": 0,
+        "difference": 0,
+        "ci95": null
+      },
+      "hands": {
+        "a": 10.03515625,
+        "b": 10.02734375,
+        "difference": -0.0078125,
+        "ci95": [
+          -0.04034471795804288,
+          0.024719717958042883
+        ]
+      }
+    }
+  },
+  "A": {
+    "type": "tsumo",
+    "loser": null,
+    "winners": [
+      1
+    ],
+    "dealt": null,
+    "wins": [
+      {
+        "tile": "6p",
+        "yaku": [
+          "门前清自摸和",
+          "立直",
+          "一发",
+          "平和"
+        ],
+        "player": 1,
+        "points": 8000
+      }
+    ]
+  },
+  "B": {
+    "type": "tsumo",
+    "loser": null,
+    "winners": [
+      1
+    ],
+    "dealt": null,
+    "wins": [
+      {
+        "tile": "6p",
+        "yaku": [
+          "门前清自摸和",
+          "立直",
+          "一发",
+          "平和"
+        ],
+        "player": 1,
+        "points": 8000
+      }
+    ]
+  },
+  "final": [
+    {
+      "rank": 2,
+      "score": 31800,
+      "changes": 1,
+      "hands": 10
+    },
+    {
+      "rank": 2,
+      "score": 31800,
+      "changes": 1,
+      "hands": 10
+    }
+  ],
+  "classification": "同一合法动作集上的评分分歧"
+}

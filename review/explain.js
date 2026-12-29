@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 const R=require('../riichi');
 const {createBot}=require('../bots');
 const tuned=require('../tuned.json');
-const {target,makeCandidate}=require('./policy');
+const {policyFor}=require('./strategies');
 const relatives=['自己','下家','对家','上家'];
 const simple=i=>i<27&&i%9!==0&&i%9!==8;
 
@@ -149,7 +149,8 @@ function render(result){
   }
   return lines.join('\n');
 }
-function explain(view,actions,mode='hanchan'){
+function explain(view,actions,mode='hanchan',experiment){
+  const {target,makeCandidate}=policyFor(experiment);
   const a=createBot('tuned')(view,actions),b=makeCandidate(mode)(view,actions);
   assert(actions.includes(a)&&actions.includes(b),'所选动作不在裁判选项中');
   const match=target(view,mode);

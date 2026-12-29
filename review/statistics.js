@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {orders,table}=require('./paired');
+const {policyFor}=require('./strategies');
 const sum=xs=>xs.reduce((x,y)=>x+y,0);
 const mean=xs=>sum(xs)/xs.length;
 
@@ -9,7 +10,15 @@ function validate(plan){
   assert.equal(plan.mode,'hanchan');assert.equal(plan.reds,true);
   assert.equal(plan.heroSlot,0);assert.equal(plan.baseline,'tuned');
   assert.deepEqual(plan.seatRotations,[0,1,2,3]);
-  assert.deepEqual(plan.candidate,require('./plan.json').candidate);
+  const version=policyFor(plan.experiment).name;
+  const expected={...require('./plan.json').candidate};
+  if(version==='S4-lead-v2'){
+    expected.only+=', nobody in riichi (including self)';
+    expected.requireNoRiichi=true;
+    assert.deepEqual(priorSeeds.slice(0,require('./plan-v2.json').priorSeeds.length),
+      require('./plan-v2.json').priorSeeds,'缺少 v1 及历史实验种子');
+  }
+  assert.deepEqual(plan.candidate,expected);
   assert(pool.every(x=>['attack','balance','defend','efficiency','sheep'].includes(x)));
   assert(pool.length>=3&&new Set(pool).size===pool.length);
   assert.equal(orders(pool).length,orderCount);
@@ -41,7 +50,12 @@ function audit(plan,stage,t,rows,timing){
   for(const [r,row] of rows.entries()){
     const {a,b,first,...config}=row;
     assert.deepEqual(config,table(plan,stage,t,r),'座次、种子或版本不符');
+    assert.equal(a.version,'tuned');
+    assert.equal(b.version,stage.name==='smokeAA'?'tuned':plan.experiment);
     for(const x of [a,b]){
+      if(plan.experiment==='S4-lead-v2'){
+        assert(Number.isInteger(x.blockedByRiichi)&&x.blockedByRiichi>=0&&x.hits+x.blockedByRiichi<=x.invocations);
+      }
       assert.equal(sum(x.scores),100000);
       assert.equal(x.net,x.scores[row.hero]-25000);
       assert.deepEqual(x.ranks,x.scores.map((s,i)=>1+x.scores.filter((y,j)=>y>s||y===s&&j<i).length));
@@ -52,6 +66,8 @@ function audit(plan,stage,t,rows,timing){
     assert.equal(!!first,a.decisionHash!==b.decisionHash);
     assert.equal(!!first,a.changes>0&&b.changes>0);
     if(first){
+      if(plan.experiment==='S4-lead-v2')assert.equal(first.riichi,0);
+      assert(['draw','call'].includes(first.phase));
       assert.equal(first.player,row.hero);
       assert.notDeepEqual(first.a,first.b);
       assert(first.lead>0&&first.lead<3000&&first.player!==3);
@@ -89,6 +105,7 @@ function summarize(plan,stage,groups){
     let acc=0;
     const us=Object.keys(hist).map(Number).sort((a,b)=>a-b).find(u=>(acc+=hist[u])>=Math.ceil(.95*invocations));
     return {version:data[0].version,hands,dealIns,dealInRate:dealIns/hands,
+      ...(plan.experiment==='S4-lead-v2'?{blockedByRiichi:total(x=>x.blockedByRiichi)}:{}),
       rank:total(x=>x.rank)/n,firstRate:count(data,x=>x.rank===1)/n,lastRate:count(data,x=>x.rank===4)/n,
       meanFinalNet:total(x=>x.net)/n,hits:total(x=>x.hits),hitMatches:count(data,x=>x.hits),
       changes:total(x=>x.changes),invocations,p95DecisionMs:us/1000};

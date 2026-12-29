@@ -26,7 +26,8 @@ function stageReport(s,stage,rows){
   const out=shifts('a','b'),into=shifts('b','a');
   const moves=s.stage==='smokeAA'?'两边的动作、分数及顺位全部一致。':
     '候选让 '+out+' 对脱离第四，另有 '+into+' 对跌到第四。'+
-    (out+into<10?'只有 '+(out+into)+' 对改变了垫底状态，四位率差的正态近似区间尤其不稳定。':'');
+    (out+into===0?'四位率差的正态近似区间退化，不能由此认定风险相等。':
+      out+into<10?'只有 '+(out+into)+' 对改变了垫底状态，四位率差的正态近似区间尤其不稳定。':'');
   return [
     '### '+stages[s.stage]+' · '+size(s.pairs)+' 对',
     '',
@@ -45,11 +46,34 @@ function stageReport(s,stage,rows){
     '| 决策 P95（毫秒） | '+num(a.p95DecisionMs,3)+' | '+num(b.p95DecisionMs,3)+' | '+signed(d.p95Ms,3)+' |',
     '| 放铳局 / 对局数 | '+counts(a.dealIns,a.hands)+' | '+counts(b.dealIns,b.hands)+' | — |',
     '| 命中场数 / 命中决策 | '+counts(a.hitMatches,a.hits)+' | '+counts(b.hitMatches,b.hits)+' | — |',
+    ...(a.blockedByRiichi===undefined?[]:['| 因立直保留原版的决策 | '+size(a.blockedByRiichi)+' | '+size(b.blockedByRiichi)+' | — |']),
     '| 同一视图异选次数 / 本家调用 | '+counts(a.changes,a.invocations)+' | '+counts(b.changes,b.invocations)+' | — |',
     '',
     '[实验清单]('+s.stage+'/manifest.json) · [逐对记录]('+s.stage+'/pairs.jsonl) · [耗时]('+s.stage+
       '/timings.jsonl) · [汇总]('+s.stage+'/summary.json)',''
   ];
+}
+
+function outcomes(rows,summary){
+  const matrix=Array.from({length:4},()=>[0,0,0,0]);
+  for(const {a,b} of rows)matrix[a.rank-1][b.rank-1]++;
+  const lines=['### 留出集的顺位变化','',
+    '每行是原版的终局顺位，每列是 v2 的终局顺位。对角线包含动作改变但顺位相同的场次。','',
+    '| 原版 ↓ ／ v2 → | 第一 | 第二 | 第三 | 第四 |','| --- | ---: | ---: | ---: | ---: |',
+    ...matrix.map((r,i)=>'| 第'+(i+1)+'位 | '+r.map(size).join(' | ')+' |'),''];
+  if(rows.every(r=>(r.a.rank===4)===(r.b.rank===4))){
+    // For independent seeds with potentially different risks p_i, the
+    // probability of no changes is product(1-p_i) <= (1-mean(p_i))^N.
+    const bound=100*(-Math.expm1(Math.log(.05)/summary.groups));
+    lines.push('**补充风险估计**　'+size(summary.groups)+' 个种子组中，观察到 0 组改变任一轮座的垫底状态。'+
+      '在种子组独立的假设下，这类变化的平均概率单侧 95% 上限为 '+num(bound,4)+'%。'+
+      '这也为同一对手分布下的四位率绝对差提供了保守上限。'+
+      '计算按种子组计，利用各组不发生变化的概率之积至多为 (1 − 平均变化概率) 的 '+summary.groups+' 次方。'+
+      '这是事后补充，未用于修改预先规定的判断标准。','');
+  }
+  lines.push('候选有 '+size(summary.b.blockedByRiichi)+' 次决策满足首轮场况但已有立直，运行中已逐次核对，全部选择与同一视图下的原版一致。'+
+    '两轮采用不同的起始种子，不能用本轮与首轮的差值推断 v2 相对 v1 的直接收益。','');
+  return lines;
 }
 
 // Estimate conditional means with the same stratified, four-seat design.
@@ -67,16 +91,29 @@ function diagnostic(rows,K,filter){
   return {n,freq,losses:selected.filter(x=>x.a.rank>1).length,
     drop:estimate(x=>x.a.rank-1),gap:estimate(x=>x.b.rank-x.a.rank)};
 }
-function development(plan,rows){
+function development(plan,rows,out){
+  const v2=plan.experiment==='S4-lead-v2';
   const groups=[
     ['有人立直',f=>f.riichi>0],['无人立直、有明副露',f=>!f.riichi&&f.maxCalls>0],
     ['无立直、无明副露',f=>!f.riichi&&!f.maxCalls],
     ['领先不足 1,000',f=>f.lead<1000],['领先 1,000–1,900',f=>f.lead>=1000&&f.lead<2000],
     ['领先 2,000–2,900',f=>f.lead>=2000],['本家未满 30,000',f=>f.score<30000],['本家至少 30,000',f=>f.score>=30000]
   ];
+  if(v2){
+    rows=require('./dev-profile').profiles(rows);
+    const details=rows.filter(x=>x.first).map(x=>x.first.profile);
+    write(join(out,'exploreAB','first-profiles.json'),details);
+    const same=f=>f.profile.a.shanten===f.profile.b.shanten;
+    groups.push(['同向听，未见进张增加',f=>same(f)&&f.profile.b.ukeire>f.profile.a.ukeire],
+      ['同向听，未见进张相同',f=>same(f)&&f.profile.b.ukeire===f.profile.a.ukeire],
+      ['同向听，未见进张减少',f=>same(f)&&f.profile.b.ukeire<f.profile.a.ukeire],
+      ['向听数改变',f=>!same(f)],['计入进张分的弃牌集合改变',f=>f.profile.changedScan]);
+  }
   const lines=['## 下轮选题只看开发集','',
     '按首次分歧时的公开信息分组。频率的分母是全部 '+size(rows.length)+' 对开发半庄。组内从第一到终局的平均跌位含守成的零值。'+
-    '最后一栏比较整套策略。同一对可以同时落入威胁、点差和绝对分数三组。','',
+    '最后一栏比较整套策略。威胁、点差及分数等维度可以重叠。'+
+    (v2?'[首处分歧明细](exploreAB/first-profiles.json)来自重演全部异选开发局的原版视图，已逐场检查动作指纹。':''),
+    '',
     '| 分歧情境 | 对数（占开发集） | A 失首 | A 平均跌位 [95%] | 顺位差 B − A [95%] |',
     '| --- | ---: | ---: | ---: | ---: |'];
   for(const [name,pred] of groups){
@@ -86,6 +123,10 @@ function development(plan,rows){
   }
   lines.push('','均值区间按种子轮座与对手排列分层，使用比值估计的一阶近似。分歧样本少，区间可能超出自然范围，未做多重比较校正。'+
     '这些类别只帮助选题。失首还会受到流局、庄家连庄、西入和后续决策影响。不能把全部跌位算作某一手的失误。','',
+    v2?
+    '**下一轮可检验的问题**　保留 v2 的场况限制，仅在两种弃牌向听数相同且候选有更多未见进张时才换牌，能否提高平均顺位？'+
+    '其余情况用原版，沿用全样本配对和避四门槛，重新分配种子。未见进张含对手手牌和王牌，不能直接当作可摸牌数。'+
+    '另一个需单独验证的问题是二向听以上只对前三项计算进张的做法。改变防守权重会改变入选项，可能同时改变进张评分。':
     '**下一轮可检验的问题**　把降低防守倍率的条件限定在无人立直时，能否改善终局顺位？'+
     '先在开发资料上逐次定位立直出现前后的现物、向听损失和真正放铳的那张牌，保留推进后反超的反例。'+
     '以原版为对照，维持点差范围和鸣牌逻辑，重新预登记并使用全新的留出种子。'+
@@ -150,7 +191,7 @@ function later(B,player,base,count){
 }
 function probe(B,base,player,next){
   const {handIndex,decisionIndex,view,actions,a,b}=next;
-  const e=explain(view,actions,B.mode);
+  const e=explain(view,actions,B.mode,B.experiment);
   assert.deepEqual([e.a,e.b],[b,a]);
   const {observed}=counterfactual(B,{handIndex,decisionIndex,alternative:b});
   assert.equal(observed.a.score,B.scores[player]);
@@ -174,7 +215,7 @@ function lesson(out,item,index,plan){
   assert.deepEqual([s.samples,s.seed0],[plan.diagnostics.samples,plan.diagnostics.seed0+index*plan.diagnostics.samples]);
   assert.deepEqual(firstDifference(A,B),{handIndex:f.handIndex,decisionIndex:f.decisionIndex,player:hero,a:f.a,b:f.b});
   assert.deepEqual(snapshot(A,f.handIndex,f.decisionIndex),{view:v,actions,action:f.a});
-  assert.deepEqual(e,explain(v,actions,row.mode));
+  assert.deepEqual(e,explain(v,actions,row.mode,row.experiment));
   const base=relative(process.cwd(),join(out,folder));
   const draw=v.phase==='draw';
   const hand=pack((draw?v.hand.slice(0,-1):v.hand.slice()).sort(cmp));
@@ -231,15 +272,19 @@ function report(plan,out,data){
   const lines=['# 小羊雀室 · '+plan.experiment+' 南四局小幅领先时的防守',''];
   if(holdout){
     const {pairs,groups,delta:d,verdict,changedMatches,changed}=holdout;
+    const fourth=d.lastPP.degenerate?'**'+signed(d.lastPP.difference,4)+' 个百分点**，常规区间退化':
+      '**'+effect(d.lastPP,4)+' 个百分点**';
     lines.push('**'+verdict+'。** 独立留出 '+size(groups)+' 组、'+size(pairs)+' 对半庄。平均终局顺位从 '+
-      num(holdout.a.rank)+' 到 '+num(holdout.b.rank)+'，候选减原版为 **'+effect(d.rank)+'**。四位率差 **'+
-      effect(d.lastPP,4)+' 个百分点**。方括号内均为近似 95% 区间。','',
+      num(holdout.a.rank)+' 到 '+num(holdout.b.rank)+'，候选减原版为 **'+effect(d.rank)+'**。四位率差为 '+
+      fourth+'。方括号内均为近似 95% 区间。','',
       '真实动作发生变化的有 '+changedMatches+' 对（'+percent(changedMatches/pairs,2)+'），改善 / 持平 / 退步为 '+
       triple(changed)+'。全样本只有 '+(changed.better+changed.worse)+' 对终局顺位不同。'+
       (d.rank.ci95[0]<=0&&d.rank.ci95[1]>=0?'平均顺位差的区间跨零，无法确认有益或有害。':'')+'原版 tuned 保持默认。','');
   }else lines.push('**留出验证未运行或尚未完成，保留原版。**','');
   const g=plan.gates;
-  lines.push('A 采用原版 tuned。B 只在半庄南四局（含连庄）、闲家严格领先不足 3,000 点时，将摸牌或鸣牌后弃牌的额外防守倍率从 1.5 调到 1.0。'+
+  const gate=plan.candidate.requireNoRiichi?'，且四家均未立直':'';
+  lines.push('A 采用原版 tuned。B 只在半庄南四局（含连庄）、闲家严格领先不足 3,000 点'+gate+'时，将摸牌或鸣牌后弃牌的额外防守倍率从 1.5 调到 1.0。'+
+    (gate?'每一步重新检查，任一家立直后即恢复原版。副露不触发回退。':'')+
     '领先状态、立直规则、鸣牌和三家对手不变。策略只接收裁判发给本家的可见局面及合法动作。','',
     '换版须同时满足顺位差区间上界小于 '+g.upper95RankDifferenceExclusive+'、四位率差上界不超过 '+
     signed(100*g.upper95LastRateDifferenceInclusive,2)+' 个百分点、确有异选且测试和完整性检查通过。'+
@@ -256,9 +301,10 @@ function report(plan,out,data){
     if(d)lines.push(...stageReport(d.summary,stage,d.rows));
     else lines.push(stages[stage.name]+'未运行或尚未完成。','');
   }
+  if(gate&&holdout)lines.push(...outcomes(find('confirmAB').rows,holdout));
   lines.push(...historic(out));
-  for(const file of ['preflight.log','tests.log'])if(fs.existsSync(join(out,file)))lines.push('[测试记录 '+file+']('+file+')','');
-  if(dev)lines.push(...development(plan,dev.rows),...practice(plan,out,dev));
+  for(const file of ['preflight.log','tests.log','audit.log'])if(fs.existsSync(join(out,file)))lines.push('[测试记录 '+file+']('+file+')','');
+  if(dev)lines.push(...development(plan,dev.rows,out),...practice(plan,out,dev));
   write(join(out,'review.md'),lines.join('\n'));
 }
 module.exports={report,diagnostic};

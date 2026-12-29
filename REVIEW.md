@@ -2,7 +2,32 @@
 
 [首轮报告和盲选题](results/S4-lead-v1/review.md) · [验证摘要](results/S4-lead-v1/confirmAB/summary.json) · [历史复现](results/S4-lead-v1/history/full/history.json) · [新增与原有测试](results/S4-lead-v1/tests.log)
 
-使用已有 Git 工作区、Node.js 18 以上及内置模块即可。以下命令均从仓库根目录运行。首轮基于 `fffa74a`，使用 Node.js v22.17.1。阅读报告和单独重演不依赖交接包。打开旧批次进行审计或续跑时，Node 版本、核心文件、评测代码和计划都必须与其清单匹配。
+使用已有 Git 工作区、Node.js 18 以上及内置模块即可。以下命令均从仓库根目录运行。首轮基于 `fffa74a`，第二轮基于 `cdc8646`，均使用 Node.js v22.17.1。阅读报告和单独重演不依赖交接包。续跑时 Node 版本、核心文件、评测代码和计划必须与清单匹配。审计已完成的首轮归档时，程序从本地提交 `cdc8646` 读取当时的配对和统计脚本校验指纹，再用当前代码重算统计。这个兼容路径不能用于续跑。
+
+## 第二轮 S4-lead-v2
+
+[第二轮报告与复盘题](results/S4-lead-v2/review.md) · [冻结计划](review/plan-v2.json) · [验证摘要](results/S4-lead-v2/confirmAB/summary.json) · [完整验收](results/S4-lead-v2/audit.log)
+
+在首轮的南四小幅领先条件下，v2 只在四家都未立直时降低防守倍率。每次摸牌或鸣牌后弃牌都重新判断。有人立直后使用原版，单有副露仍可触发。两轮均只与原版配对，使用不同种子，不能将两轮结果直接当成 v1 对 v2 的配对比较。
+
+~~~sh
+# 重算第二轮报告和验收已有结果
+node review.js --plan review/plan-v2.json --stage report --out results/S4-lead-v2
+node review/policy-v2-test.js
+node review/audit-v2.js
+
+# 单独重演第二轮第 4 题
+D=results/S4-lead-v2/exploreAB/cases/152000213-r2
+node review.js --game "$D/A.json" --against "$D/B.json" --samples 256 --seed 154000768
+
+# 在新目录重复第二轮配对，保持这次的冻结种子
+RUN=$(mktemp -d)
+node review.js --plan review/plan-v2.json --stage all --out "$RUN" --workers 8
+~~~
+
+第二轮生成的单场牌谱带 `experiment`，可自动识别版本。对其他普通半庄加 `--plan review/plan-v2.json` 可指定 v2 进行影子比较。无标记且未传计划时默认使用 v1。批次可用下文相同的阶段参数，每次传入同一计划和目录。开发结束后可用 `node review/audit-v2.js --dev --out "$RUN"` 先验收前两阶段。
+
+统计中的 `blockedByRiichi` 是本来满足首轮条件却因立直保留原版的决策次数。配对时对候选路径上每个这样的决策核对原版动作。开发集的 [first-profiles.json](results/S4-lead-v2/exploreAB/first-profiles.json) 记录每场首次分歧时两种弃牌的向听数、未见进张、危险度、宝牌损失及进张是否参与打分。每份原版轨迹都通过完整决策指纹校验。
 
 ## 先复盘一场
 
@@ -59,7 +84,7 @@ node review.js --stage confirmAB --out "$RUN" --workers 8
 | --- | --- |
 | [review.js](review.js) · [plan.json](review/plan.json) | CLI、冻结设计、阶段、对手、样本量及判据 |
 | [history.js](review/history.js) · [ledger.js](review/ledger.js) | 交接归档核验、历史种子及重洗续局种子查重 |
-| [policy.js](review/policy.js) · [explain.js](review/explain.js) | 候选开关、逐项评分、未见进张、现物和跨顺位门槛 |
+| [policy.js](review/policy.js) · [strategies.js](review/strategies.js) · [explain.js](review/explain.js) | 版本选择、候选开关、逐项评分、未见进张、现物和跨顺位门槛 |
 | [replay.js](review/replay.js) · [cases.js](review/cases.js) | 影子比较、可见局面、单次干预、活牌重洗、开发集出题 |
 | [paired.js](review/paired.js) · [runner.js](review/runner.js) · [statistics.js](review/statistics.js) | 配对运行、按组恢复、分层统计和换版判断 |
 | [report.js](review/report.js) | 生成中文报告，沿候选实谱逐次检查后续异选 |
@@ -67,11 +92,11 @@ node review.js --stage confirmAB --out "$RUN" --workers 8
 | `pairs.jsonl`、`timings.jsonl`、`summary.json` | 每种子每轮座一行，另存按组耗时分布，以及统计和指纹 |
 | `exploreAB/losses.jsonl`、`review-check.json` | 败局队列与入选名单。未分歧行的 loss 按 25,000 减末分计，分歧行按首次分歧分数减末分计，仅用于排队 |
 | `exploreAB/cases/种子-r轮座/` | `view.json` 只含可见信息和合法动作。`analysis.json` 保存评分，`outcome.json` 保存换打和终局，`A.json` 和 `B.json` 是含隐藏信息的裁判原谱 |
-| [seed-ledger.json](results/S4-lead-v1/seed-ledger.json) | 旧实验与这次预留的起始种子、重洗种子和后续局种子段 |
+| [seed-ledger.json](results/S4-lead-v2/seed-ledger.json) | 至第二轮为止预留的起始种子、重洗种子和后续局种子段 |
 
 **关闭候选**　默认游戏和竞技场仍使用原版 `createBot('tuned')`。候选仅在离线复盘里创建，A/A 阶段两边均关闭。无需回滚 `bots.js`、`tuned.json` 或重建网页。
 
-**进入下一轮**　保存当前结果。复制计划，把已完成批次的 `seed-ledger.json` 作为新计划的 `priorSeeds`，给三个阶段和诊断分配不相交的新段。单独标记实验版本。当前计划固定测试 `S4-lead-v1`，仅改 JSON 无法修改策略。测试其他决策因素时，应在新版本中同步变更策略工厂、适用条件、版本名、相应的评分解释与断言，再冻结代码。分层配对、重放与换打模块可继续使用。若只做单牌例练习，无需运行批次。
+**进入下一轮**　保存当前结果。复制计划，把已完成批次的 `seed-ledger.json` 作为新计划的 `priorSeeds`，给三个阶段和诊断分配不相交的新段。用独立的实验名注册新策略，更新相应评分解释、版本校验与测试后再冻结代码。仅修改 JSON 无法改变策略逻辑。分层配对、重放与换打模块可继续使用。若只做单牌例练习，无需运行批次。
 
 ## 历史核验与测试
 

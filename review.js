@@ -9,14 +9,14 @@ const {execFileSync}=require('node:child_process');
 const {runStage,loadStage,read,write}=require('./review/runner');
 const {ledger}=require('./review/ledger');
 const {snapshot,compareAt,scan,firstDifference,counterfactual}=require('./review/replay');
-const {makeCandidate,target}=require('./review/policy');
+const {policyFor,isCandidate}=require('./review/strategies');
 const {createBot}=require('./bots');
 const {explain}=require('./review/explain');
 const {lessons}=require('./review/cases');
 
 const usage=`小羊雀室 · 离线自动复盘
   node review.js --plan review/plan.json --stage smokeAA|exploreAB|confirmAB|all|report --out 研究目录 [--workers 6]
-  node review.js --game 原版.json [--against 候选.json] [--player 0]
+  node review.js --game 原版.json [--against 候选.json] [--player 0] [--plan review/plan-v2.json]
   node review.js --game 半庄.json --hand 10 --decision 39 [--against 另一份.json]
       [--tile 7p | --action '{"type":"discard","tile":"7p","riichi":false}']
       [--lineup tuned,defend,sheep,attack] [--samples 256 --seed 123]
@@ -27,13 +27,15 @@ function inspect(args){
   assert(Array.isArray(game.hands),'请提供含 hands 的竞技场完整对局 JSON');
   verify(game);
   const result={seed:game.seed};
+  const explicit=args.plan?read(args.plan).experiment:undefined;
+  const {name,makeCandidate,target}=policyFor(explicit??game.experiment??other?.experiment);
   if(other)result.firstDifference=firstDifference(game,other);
   assert((args.hand===undefined)===(args.decision===undefined),'--hand 与 --decision 需成对指定');
   const player=Number(args.player??0);
   if(args.hand===undefined&&!other){
     assert(!args.action&&!args.tile&&!args.samples,'换打需要决策坐标');
     const hero=game.lineup?.[player];
-    const choose=(hero?.name??hero)==='S4-lead-v1'?createBot('tuned'):makeCandidate(game.mode);
+    const choose=isCandidate(hero?.name??hero)?createBot('tuned'):makeCandidate(game.mode);
     result.shadow=scan(game,player,(v,a)=>target(v,game.mode)?choose(v,a):null);
     result.first=result.shadow[0]??null;
     return result;
@@ -44,7 +46,7 @@ function inspect(args){
   const point=snapshot(game,i,j);
   Object.assign(result,{handIndex:i,decisionIndex:j,...point});
   if(other)result.localComparison=compareAt(game,other,i,j);
-  if(point.view.phase!=='ron')result.tunedComparison=explain(point.view,point.actions,game.mode);
+  if(point.view.phase!=='ron')result.tunedComparison=explain(point.view,point.actions,game.mode,name);
   assert(!(args.action&&args.tile),'只指定一个替代动作');
   let alternative;
   if(args.tile){
@@ -73,7 +75,9 @@ function preflight(out,plan){
   assert(prior[1].summary.changedMatches>0,'开发集未发生动作分歧');
   require('./review/report').report(plan,out,prior);
   const log=[];
-  for(const file of ['review/policy-test.js','review/replay-test.js','review/runner-test.js','check.js']){
+  const tests=['review/policy-test.js','review/replay-test.js','review/runner-test.js','check.js'];
+  if(plan.experiment==='S4-lead-v2')tests.unshift('review/policy-v2-test.js');
+  for(const file of tests){
     try{
       log.push(execFileSync(process.execPath,[file],{cwd:__dirname,encoding:'utf8'}));
     }catch(e){

@@ -1,0 +1,188 @@
+{
+  "view": {
+    "player": 2,
+    "dealer": 3,
+    "round": 2,
+    "seat": 4,
+    "honba": 0,
+    "sticks": 0,
+    "lastHand": true,
+    "scores": [
+      30700,
+      29000,
+      23600,
+      16700
+    ],
+    "remain": 34,
+    "reds": true,
+    "hand": [
+      "0m",
+      "6m",
+      "6m",
+      "7m",
+      "0p",
+      "6p",
+      "7p",
+      "7p",
+      "5s",
+      "4s",
+      "4p",
+      "3m",
+      "3m",
+      "7m"
+    ],
+    "melds": [],
+    "river": [
+      "1z",
+      "7z",
+      "2z",
+      "1s",
+      "2p",
+      "8p",
+      "4z",
+      "9m"
+    ],
+    "safe": [
+      "6z"
+    ],
+    "indicators": [
+      "3p",
+      "1m"
+    ],
+    "visible": [
+      "3z",
+      "3z",
+      "3z",
+      "6z",
+      "6z",
+      "6z",
+      "6z",
+      "7m",
+      "8m",
+      "9m"
+    ],
+    "opponents": [
+      {
+        "river": [
+          "1s",
+          "1z",
+          "2z",
+          "1z",
+          "2m",
+          "2z",
+          "2m",
+          "2m",
+          "5s"
+        ],
+        "safe": [],
+        "riichi": false,
+        "calls": 0,
+        "melds": []
+      },
+      {
+        "river": [
+          "4z",
+          "7z",
+          "2s",
+          "3z",
+          "8p",
+          "1m",
+          "5z"
+        ],
+        "safe": [
+          "3z",
+          "9m"
+        ],
+        "riichi": false,
+        "calls": 0,
+        "melds": []
+      },
+      {
+        "river": [
+          "4z",
+          "7z",
+          "2s",
+          "2m",
+          "8s",
+          "7z",
+          "8p",
+          "2s",
+          "1s",
+          "4z"
+        ],
+        "safe": [],
+        "riichi": false,
+        "calls": 3,
+        "melds": [
+          "333z",
+          "6666z",
+          "789m"
+        ]
+      }
+    ],
+    "phase": "draw",
+    "from": null,
+    "declaringRiichi": false,
+    "blocked": [],
+    "locked": false,
+    "ippatsu": false,
+    "temporary": false,
+    "riichiPass": false,
+    "rinshan": false,
+    "haitei": false,
+    "chankan": false,
+    "doubleRiichi": false
+  },
+  "actions": [
+    {
+      "type": "discard",
+      "tile": "0m",
+      "riichi": false
+    },
+    {
+      "type": "discard",
+      "tile": "6m",
+      "riichi": false
+    },
+    {
+      "type": "discard",
+      "tile": "7m",
+      "riichi": false
+    },
+    {
+      "type": "discard",
+      "tile": "0p",
+      "riichi": false
+    },
+    {
+      "type": "discard",
+      "tile": "6p",
+      "riichi": false
+    },
+    {
+      "type": "discard",
+      "tile": "7p",
+      "riichi": false
+    },
+    {
+      "type": "discard",
+      "tile": "5s",
+      "riichi": false
+    },
+    {
+      "type": "discard",
+      "tile": "4s",
+      "riichi": false
+    },
+    {
+      "type": "discard",
+      "tile": "4p",
+      "riichi": false
+    },
+    {
+      "type": "discard",
+      "tile": "3m",
+      "riichi": false
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "id": "152000535-r3",
+  "kind": "败局",
+  "key": "无人立直或明副露 · 领先 100–900",
+  "why": [
+    "南四领先后失去首位",
+    "最后一局跌位"
+  ],
+  "experiment": "S4-lead-v2",
+  "stage": "exploreAB",
+  "mode": "hanchan",
+  "reds": true,
+  "seed": 152000535,
+  "orderIndex": 55,
+  "repeatIndex": 8,
+  "rotation": 3,
+  "hero": 1,
+  "lineup": [
+    "balance",
+    "tuned",
+    "sheep",
+    "defend"
+  ],
+  "first": {
+    "handIndex": 13,
+    "decisionIndex": 10,
+    "player": 1,
+    "a": {
+      "type": "discard",
+      "tile": "9p",
+      "riichi": false
+    },
+    "b": {
+      "type": "discard",
+      "tile": "3p",
+      "riichi": false
+    },
+    "phase": "draw",
+    "lead": 400,
+    "score": 33800,
+    "remain": 59,
+    "honba": 0,
+    "sticks": 0,
+    "riichi": 0,
+    "maxCalls": 0,
+    "deltaA": -1000,
+    "deltaB": -1000,
+    "dealtA": false,
+    "dealtB": false
+  },
+  "fork": {
+    "handIndex": 13,
+    "decisionIndex": 10,
+    "player": 1,
+    "original": {
+      "type": "discard",
+      "tile": "9p",
+      "riichi": false
+    },
+    "alternative": {
+      "type": "discard",
+      "tile": "3p",
+      "riichi": false
+    },
+    "lineup": [
+      "balance",
+      "tuned",
+      "sheep",
+      "defend"
+    ],
+    "observed": {
+      "a": {
+        "rank": 3,
+        "score": 31800,
+        "handPoints": -1000,
+        "dealIn": 0,
+        "win": 0,
+        "first": 0,
+        "last": 0,
+        "hands": 15
+      },
+      "b": {
+        "rank": 3,
+        "score": 31800,
+        "handPoints": -1000,
+        "dealIn": 0,
+        "win": 0,
+        "first": 0,
+        "last": 0,
+        "hands": 15
+      }
+    },
+    "sampling": {
+      "samples": 256,
+      "seed0": 154000512,
+      "seedXor": 824465016,
+      "start": 63,
+      "end": 122,
+      "liveCount": 59,
+      "fixed": "固定起手、已摸牌、对手暗牌和王牌，杠后移入王牌的尾牌不重洗。后续局共用每组新种子。",
+      "better": 37,
+      "tied": 202,
+      "worse": 17,
+      "rank": {
+        "a": 1.69140625,
+        "b": 1.62109375,
+        "difference": -0.0703125,
+        "ci95": [
+          -0.14092731305587847,
+          0.0003023130558784809
+        ]
+      },
+      "score": {
+        "a": 33007.421875,
+        "b": 33085.15625,
+        "difference": 77.734375,
+        "ci95": [
+          -342.1950060067873,
+          497.6637560067873
+        ]
+      },
+      "handPoints": {
+        "a": -658.984375,
+        "b": -420.703125,
+        "difference": 238.28125,
+        "ci95": [
+          -23.420169721799766,
+          499.98266972179977
+        ]
+      },
+      "dealIn": {
+        "a": 0.0703125,
+        "b": 0.07421875,
+        "difference": 0.00390625,
+        "ci95": [
+          -0.023748670622752387,
+          0.03156117062275239
+        ]
+      },
+      "win": {
+        "a": 0.1640625,
+        "b": 0.1875,
+        "difference": 0.0234375,
+        "ci95": [
+          -0.012428658941687529,
+          0.05930365894168753
+        ]
+      },
+      "first": {
+        "a": 0.38671875,
+        "b": 0.44921875,
+        "difference": 0.0625,
+        "ci95": [
+          0.0121962656826105,
+          0.11280373431738949
+        ]
+      },
+      "last": {
+        "a": 0.00390625,
+        "b": 0.0078125,
+        "difference": 0.00390625,
+        "ci95": [
+          -0.009372087339210529,
+          0.01718458733921053
+        ]
+      },
+      "hands": {
+        "a": 14.3359375,
+        "b": 14.30859375,
+        "difference": -0.02734375,
+        "ci95": [
+          -0.10203846094384174,
+          0.04735096094384174
+        ]
+      }
+    }
+  },
+  "A": {
+    "type": "draw",
+    "loser": null,
+    "winners": [],
+    "dealt": null,
+    "wins": []
+  },
+  "B": {
+    "type": "draw",
+    "loser": null,
+    "winners": [],
+    "dealt": null,
+    "wins": []
+  },
+  "final": [
+    {
+      "rank": 3,
+      "score": 31800,
+      "changes": 1,
+      "hands": 15
+    },
+    {
+      "rank": 3,
+      "score": 31800,
+      "changes": 1,
+      "hands": 15
+    }
+  ],
+  "classification": "同一合法动作集上的评分分歧"
+}

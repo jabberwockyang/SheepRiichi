@@ -1,0 +1,86 @@
+{
+  "stage": "exploreAB",
+  "groups": 720,
+  "pairs": 2880,
+  "a": {
+    "version": "tuned",
+    "hands": 30362,
+    "dealIns": 3725,
+    "dealInRate": 0.12268625255253277,
+    "blockedByRiichi": 312,
+    "rank": 2.396875,
+    "firstRate": 0.27152777777777776,
+    "lastRate": 0.2111111111111111,
+    "meanFinalNet": 1389.7916666666667,
+    "hits": 1088,
+    "hitMatches": 105,
+    "changes": 55,
+    "invocations": 437707,
+    "p95DecisionMs": 0.079
+  },
+  "b": {
+    "version": "S4-lead-v2",
+    "hands": 30352,
+    "dealIns": 3724,
+    "dealInRate": 0.12269372693726938,
+    "blockedByRiichi": 311,
+    "rank": 2.395138888888889,
+    "firstRate": 0.2725694444444444,
+    "lastRate": 0.2111111111111111,
+    "meanFinalNet": 1406.4583333333333,
+    "hits": 1055,
+    "hitMatches": 105,
+    "changes": 55,
+    "invocations": 437574,
+    "p95DecisionMs": 0.074
+  },
+  "delta": {
+    "rank": {
+      "difference": -0.001736111111111111,
+      "se": 0.0019613934826901496,
+      "ci95": [
+        -0.005580442337183805,
+        0.0021082201149615824
+      ],
+      "degenerate": false
+    },
+    "lastPP": {
+      "difference": 0,
+      "se": 0.04910463758239914,
+      "ci95": [
+        -0.09624508966150232,
+        0.09624508966150232
+      ],
+      "degenerate": false
+    },
+    "firstPP": {
+      "difference": 0.10416666666666667,
+      "se": 0.11516058299845139,
+      "ci95": [
+        -0.12154807601029806,
+        0.3298814093436314
+      ],
+      "degenerate": false
+    },
+    "net": 16.666666666666515,
+    "dealInPP": 0.0007474384736610995,
+    "p95Ms": -0.0050000000000000044
+  },
+  "changedMatches": 43,
+  "changedSeeds": 43,
+  "nonzeroRankSeeds": 12,
+  "all": {
+    "better": 8,
+    "same": 2868,
+    "worse": 4
+  },
+  "changed": {
+    "better": 8,
+    "same": 31,
+    "worse": 4
+  },
+  "verdict": "开发观察",
+  "study": "59a0d0ebeb709ac636a6ba357ced9cce246e5db00154f7ab7065d376f69c518c",
+  "pairsHash": "f07f83a175c7b431ef17deb3dee02c57a3b3e5ecd300b135eeab20e6b58b4ff9",
+  "timingsHash": "c640eda8a5ed4997140410e8cf77aa4da56c5daad50d79b8774639327b0fe3a6"
+}

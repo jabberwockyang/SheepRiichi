@@ -16,7 +16,7 @@ node arena.js run --mode hand --sets 100 --workers 4
 
 ## 离线复盘与策略验证
 
-用 [review.js](review.js) 对比两份牌谱、在相同局面换打一手，或按计划执行完整半庄配对。见[运行手册](REVIEW.md)和[首轮南四局报告与 13 道复盘题](results/S4-lead-v1/review.md)。本轮 14,400 对独立验证未证实降低防守倍率能改善平均顺位，默认策略仍为 `tuned`。
+用 [review.js](review.js) 对比两份牌谱、在相同局面换打一手，或按计划执行完整半庄配对。见[运行手册](REVIEW.md)、[首轮南四局报告](results/S4-lead-v1/review.md)和[第二轮无人立直时的防守实验](results/S4-lead-v2/review.md)。每轮各有 14,400 对独立验证和 13 道复盘题。两轮均未证实降低防守倍率能改善平均顺位，默认策略仍为 `tuned`。
 
 ## 先玩起来
 

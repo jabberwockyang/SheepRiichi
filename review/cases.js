@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const {compare}=require('./paired');
 const {loadStage,write}=require('./runner');
 const {firstDifference,snapshot,scan,counterfactual}=require('./replay');
-const {makeCandidate,target}=require('./policy');
+const {policyFor}=require('./strategies');
 const {explain}=require('./explain');
 
 function situation(f){
@@ -72,20 +72,23 @@ function lesson(item,index,plan,dir){
   const match=compare(config,undefined,true);
   assert.deepEqual(match.row,row,'重演与轻记录不符');
   const {A,B}=match;
+  const {makeCandidate,target}=policyFor(row.experiment);
+  const candidate=makeCandidate(row.mode);
   const point={handIndex,decisionIndex,player,a:first.a,b:first.b};
   // Verify both complete match records before admitting a lesson.
   assert.deepEqual(firstDifference(A,B),point);
-  const shadow=scan(A,player,(v,actions)=>target(v)?candidate(v,actions):null);
+  const shadow=scan(A,player,(v,actions)=>target(v,row.mode)?candidate(v,actions):null);
   assert.equal(shadow.length,a.changes);
   assert.deepEqual([shadow[0].handIndex,shadow[0].decisionIndex],[handIndex,decisionIndex]);
   const {view,actions}=snapshot(A,handIndex,decisionIndex);
-  const analysis=explain(view,actions);
+  const analysis=explain(view,actions,row.mode,row.experiment);
   assert(analysis.target);
   assert.deepEqual([analysis.a,analysis.b],[first.a,first.b]);
   write(join(base,'view.json'),{view,actions});
   write(join(base,'analysis.json'),analysis);
   A.lineup=config.lineup;
   B.lineup=config.lineup.map((name,i)=>i===player?b.version:name);
+  A.experiment=B.experiment=row.experiment;
   for(const [side,g] of Object.entries({A,B}))write(join(base,side+'.json'),JSON.stringify(g)+'\n');
   const {samples,seed0}=plan.diagnostics;
   const fork=counterfactual(A,{handIndex,decisionIndex,alternative:first.b,lineup:config.lineup,
@@ -103,7 +106,6 @@ function lesson(item,index,plan,dir){
   write(join(base,'outcome.json'),info);
   return info;
 }
-const candidate=makeCandidate();
 function lessons(plan,out){
   const {summary,rows}=loadStage(out,plan,'exploreAB');
   const dir=join(out,'exploreAB'),base=join(dir,'cases');

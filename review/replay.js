@@ -6,7 +6,7 @@ const {playHand}=require('../referee');
 const {playMatch}=require('../match');
 const {verify}=require('../arena');
 const {createBot}=require('../bots');
-const {makeCandidate}=require('./policy');
+const {policyFor,isCandidate}=require('./strategies');
 const {parse,shuffle}=require('../riichi');
 const seats=[0,1,2,3];
 const check=(ok,message)=>{if(!ok)throw Error(message)};
@@ -126,7 +126,7 @@ function counterfactual(game,{handIndex,decisionIndex,alternative,lineup=game.li
   function branch(wall,seed,forced){
     let h=-1,pos=0,reached=false;
     const bots=policy.map(({name,params},seat)=>{
-      const decide=name==='S4-lead-v1'?makeCandidate(game.mode):createBot(name,params);
+      const decide=isCandidate(name)?policyFor(name).makeCandidate(game.mode):createBot(name,params);
       return (v,allowed)=>{
         if(h!==handIndex||reached)return decide(v,allowed);
         const j=pos++;

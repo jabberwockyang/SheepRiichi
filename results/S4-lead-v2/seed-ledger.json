@@ -1,0 +1,172 @@
+[
+  {
+    "name": "hanchan",
+    "seed0": 730000,
+    "count": 2000
+  },
+  {
+    "name": "mixed",
+    "seed0": 960000,
+    "count": 5000
+  },
+  {
+    "name": "ranking",
+    "seed0": 5800000,
+    "count": 5040
+  },
+  {
+    "name": "search/screen",
+    "seed0": 20261227,
+    "count": 1024
+  },
+  {
+    "name": "search/finals",
+    "seed0": 20262251,
+    "count": 3072
+  },
+  {
+    "name": "search/validation",
+    "seed0": 20265323,
+    "count": 10000
+  },
+  {
+    "name": "WitchLab/south4",
+    "seed0": 58100000,
+    "count": 4800
+  },
+  {
+    "name": "WitchLab/p99",
+    "seed0": 81200000,
+    "count": 12000
+  },
+  {
+    "name": "WitchLab/trial",
+    "seed0": 91300000,
+    "count": 1800
+  },
+  {
+    "name": "WitchLab/holdout",
+    "seed0": 97600000,
+    "count": 3600
+  },
+  {
+    "name": "WitchLab/south4-next",
+    "seed0": 844283904,
+    "count": 2048
+  },
+  {
+    "name": "WitchLab/south4-next",
+    "seed0": 844286976,
+    "count": 384
+  },
+  {
+    "name": "WitchLab/south4-next",
+    "seed0": 844287392,
+    "count": 608
+  },
+  {
+    "name": "WitchLab/south4-next",
+    "seed0": 844290048,
+    "count": 1536
+  },
+  {
+    "name": "WitchLab/south4-next",
+    "seed0": 844291840,
+    "count": 96
+  },
+  {
+    "name": "WitchLab/south4-next",
+    "seed0": 844291968,
+    "count": 128
+  },
+  {
+    "name": "S4-lead-v1/smokeAA",
+    "seed0": 141000000,
+    "count": 120
+  },
+  {
+    "name": "S4-lead-v1/exploreAB",
+    "seed0": 142000000,
+    "count": 720
+  },
+  {
+    "name": "S4-lead-v1/confirmAB",
+    "seed0": 143000000,
+    "count": 3600
+  },
+  {
+    "name": "S4-lead-v1/diagnostics",
+    "seed0": 144000000,
+    "count": 3328
+  },
+  {
+    "name": "S4-lead-v1/diagnostics-next",
+    "seed0": 967905280,
+    "count": 1024
+  },
+  {
+    "name": "S4-lead-v1/diagnostics-next",
+    "seed0": 967907328,
+    "count": 2048
+  },
+  {
+    "name": "S4-lead-v1/diagnostics-next",
+    "seed0": 967902720,
+    "count": 256
+  },
+  {
+    "name": "S4-lead-v2/smokeAA",
+    "seed0": 151000000,
+    "count": 120
+  },
+  {
+    "name": "S4-lead-v2/exploreAB",
+    "seed0": 152000000,
+    "count": 720
+  },
+  {
+    "name": "S4-lead-v2/confirmAB",
+    "seed0": 153000000,
+    "count": 3600
+  },
+  {
+    "name": "S4-lead-v2/diagnostics",
+    "seed0": 154000000,
+    "count": 3328
+  },
+  {
+    "name": "S4-lead-v2/diagnostics-next",
+    "seed0": 940149888,
+    "count": 128
+  },
+  {
+    "name": "S4-lead-v2/diagnostics-next",
+    "seed0": 940150016,
+    "count": 256
+  },
+  {
+    "name": "S4-lead-v2/diagnostics-next",
+    "seed0": 940148736,
+    "count": 1024
+  },
+  {
+    "name": "S4-lead-v2/diagnostics-next",
+    "seed0": 940160000,
+    "count": 1024
+  },
+  {
+    "name": "S4-lead-v2/diagnostics-next",
+    "seed0": 940159488,
+    "count": 512
+  },
+  {
+    "name": "S4-lead-v2/diagnostics-next",
+    "seed0": 940158976,
+    "count": 256
+  },
+  {
+    "name": "S4-lead-v2/diagnostics-next",
+    "seed0": 940159232,
+    "count": 128
+  }
+]
