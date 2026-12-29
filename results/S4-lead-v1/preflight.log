@@ -1,0 +1,30 @@
+S4 policy passed: boundaries, legality, hidden data, 364 scoring checks, 91300033 (10,39) switch verified.
+Replay passed: decision coordinates, private shadow scan, full-match fork, two kans, invalid inputs.
+Handoff replay passed: both chi divergences, later score-only difference, one-action South 4 replay.
+Paired tests passed: seed ledger, all seats, stratified SE, single/multithread equivalence, partial group and duplicate checks.
+✓ notation, red fives, dora wrap
+✓ invalid data, fifth copy, duplicate red, mismatching counts
+✓ three forms, including four identical tiles not equal to two pairs
+✓ the first exercise compares a narrow wait with a wider furiten wait
+✓ even an exhausted wait can cause furiten
+✓ temporary, post-riichi and red-five furiten
+✓ pinfu, tsumo and ron points, no invented dora or fu
+✓ open hands and no-yaku despite dora, including indirect waits
+✓ scoring covers special hands and multiple valid decompositions
+✓ riichi lock, manual slot preservation, call restrictions, indicators and scores
+✓ genbutsu is per player, suited fives share safety
+✓ simulation is deterministic, counts bounded, wall is not exposed
+✓ both routes agree, stale, reordered, incorrectly colored packets are rejected
+✓ Node CLI matches reusable API
+✓ 300 complete hands with every possible final tile checked against an independent oracle
+✓ 200 randomized decision tables preserve tile stock and legal actions
+16 test groups passed
+Rule primitives passed: win flags, stacked yakuman, batched draws and waits (1,007 hands).
+Offline view logic passed: all 8 round trips, both executors, rejection, undo, next draw, simulation, blind pick, keypad.
+Referee passed: 19 scripted walls, privacy, rejection, 120 randomized tile and point audits.
+Kan and pao passed: 18 scripted walls, including replay and settlement.
+Match progression passed: repeats, draws, deposits, overtime, tie order, bust, seed replay and settlement.
+Bot checks passed: policy parameters, decisions, calls, determinism and referee integration.
+Arena passed: duplicate boards, held-out search, replay, CLI and parallel reproducibility.
+Arena UI passed: replay navigation, all formats, JSON export, four-seat rotation and cancellation.
+All nine suites passed.

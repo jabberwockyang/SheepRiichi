@@ -1,0 +1,84 @@
+{
+  "stage": "smokeAA",
+  "groups": 120,
+  "pairs": 480,
+  "a": {
+    "version": "tuned",
+    "hands": 5089,
+    "dealIns": 686,
+    "dealInRate": 0.13480055020632736,
+    "rank": 2.4833333333333334,
+    "firstRate": 0.29583333333333334,
+    "lastRate": 0.2604166666666667,
+    "meanFinalNet": 675.2083333333334,
+    "hits": 163,
+    "hitMatches": 14,
+    "changes": 0,
+    "invocations": 73243,
+    "p95DecisionMs": 0.126
+  },
+  "b": {
+    "version": "tuned",
+    "hands": 5089,
+    "dealIns": 686,
+    "dealInRate": 0.13480055020632736,
+    "rank": 2.4833333333333334,
+    "firstRate": 0.29583333333333334,
+    "lastRate": 0.2604166666666667,
+    "meanFinalNet": 675.2083333333334,
+    "hits": 163,
+    "hitMatches": 14,
+    "changes": 0,
+    "invocations": 73243,
+    "p95DecisionMs": 0.104
+  },
+  "delta": {
+    "rank": {
+      "difference": 0,
+      "se": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "degenerate": true
+    },
+    "lastPP": {
+      "difference": 0,
+      "se": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "degenerate": true
+    },
+    "firstPP": {
+      "difference": 0,
+      "se": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "degenerate": true
+    },
+    "net": 0,
+    "dealInPP": 0,
+    "p95Ms": -0.022000000000000006
+  },
+  "changedMatches": 0,
+  "changedSeeds": 0,
+  "nonzeroRankSeeds": 0,
+  "all": {
+    "better": 0,
+    "same": 480,
+    "worse": 0
+  },
+  "changed": {
+    "better": 0,
+    "same": 0,
+    "worse": 0
+  },
+  "verdict": "自检通过",
+  "study": "9abe006946c35aec3da2beee7fd9d795ca9d01489d394c79fec7c54fd84fd7c2",
+  "pairsHash": "cc730e04f9ea643fe564ff97a23ad5620239b10e8721e96890842c356852aacd",
+  "timingsHash": "a5c50b3fb710cd86a1dae3c55c62036d5d3bc354c7866bd96f23b92dfe804723"
+}

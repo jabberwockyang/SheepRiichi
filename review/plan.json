@@ -1,0 +1,161 @@
+{
+  "experiment": "S4-lead-v1",
+  "status": "prespecified",
+  "reference": "fffa74ae3bea32e190f1bc740968dca752e0067c",
+  "mode": "hanchan",
+  "reds": true,
+  "heroSlot": 0,
+  "baseline": "tuned",
+  "opponentPool": [
+    "attack",
+    "balance",
+    "defend",
+    "efficiency",
+    "sheep"
+  ],
+  "seatRotations": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "orderCount": 60,
+  "candidate": {
+    "only": "nondealer, South 4, lastHand, phase draw/call, 0 < lead < 3000",
+    "minLeadExclusive": 0,
+    "maxLeadExclusive": 3000,
+    "oldLeaderMultiplier": 1.5,
+    "newLeaderMultiplier": 1,
+    "changeOtherLogic": false
+  },
+  "difference": "candidate minus baseline",
+  "primary": "mean final rank, lower is better",
+  "secondary": [
+    "firstRate",
+    "lastRate",
+    "meanFinalNet",
+    "dealInRate",
+    "p95DecisionMs"
+  ],
+  "stages": [
+    {
+      "name": "smokeAA",
+      "seed0": 141000000,
+      "repeatsPerOrder": 2,
+      "groups": 120,
+      "pairedMatches": 480
+    },
+    {
+      "name": "exploreAB",
+      "seed0": 142000000,
+      "repeatsPerOrder": 12,
+      "groups": 720,
+      "pairedMatches": 2880
+    },
+    {
+      "name": "confirmAB",
+      "seed0": 143000000,
+      "repeatsPerOrder": 60,
+      "groups": 3600,
+      "pairedMatches": 14400
+    }
+  ],
+  "seedIndex": "seed0 + orderIndex + 60 * repeatIndex",
+  "interval": "two-sided 95% normal approximation, paired by seed group over four rotations, stratified by opponent order",
+  "recommendationOnly": true,
+  "gates": {
+    "upper95RankDifferenceExclusive": 0,
+    "upper95LastRateDifferenceInclusive": 0.002,
+    "requireNonzeroActionChanges": true,
+    "requireCleanChecks": true
+  },
+  "priorSeeds": [
+    {
+      "name": "hanchan",
+      "seed0": 730000,
+      "count": 2000
+    },
+    {
+      "name": "mixed",
+      "seed0": 960000,
+      "count": 5000
+    },
+    {
+      "name": "ranking",
+      "seed0": 5800000,
+      "count": 5040
+    },
+    {
+      "name": "search/screen",
+      "seed0": 20261227,
+      "count": 1024
+    },
+    {
+      "name": "search/finals",
+      "seed0": 20262251,
+      "count": 3072
+    },
+    {
+      "name": "search/validation",
+      "seed0": 20265323,
+      "count": 10000
+    },
+    {
+      "name": "WitchLab/south4",
+      "seed0": 58100000,
+      "count": 4800
+    },
+    {
+      "name": "WitchLab/p99",
+      "seed0": 81200000,
+      "count": 12000
+    },
+    {
+      "name": "WitchLab/trial",
+      "seed0": 91300000,
+      "count": 1800
+    },
+    {
+      "name": "WitchLab/holdout",
+      "seed0": 97600000,
+      "count": 3600
+    },
+    {
+      "name": "WitchLab/south4-next",
+      "seed0": 844283904,
+      "count": 2048
+    },
+    {
+      "name": "WitchLab/south4-next",
+      "seed0": 844286976,
+      "count": 384
+    },
+    {
+      "name": "WitchLab/south4-next",
+      "seed0": 844287392,
+      "count": 608
+    },
+    {
+      "name": "WitchLab/south4-next",
+      "seed0": 844290048,
+      "count": 1536
+    },
+    {
+      "name": "WitchLab/south4-next",
+      "seed0": 844291840,
+      "count": 96
+    },
+    {
+      "name": "WitchLab/south4-next",
+      "seed0": 844291968,
+      "count": 128
+    }
+  ],
+  "diagnostics": {
+    "seed0": 144000000,
+    "samples": 256,
+    "caseLimit": 10,
+    "counterLimit": 3,
+    "largeLoss": 8000
+  }
+}

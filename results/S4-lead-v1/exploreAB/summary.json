@@ -1,0 +1,84 @@
+{
+  "stage": "exploreAB",
+  "groups": 720,
+  "pairs": 2880,
+  "a": {
+    "version": "tuned",
+    "hands": 30248,
+    "dealIns": 3809,
+    "dealInRate": 0.12592568103676277,
+    "rank": 2.4135416666666667,
+    "firstRate": 0.28055555555555556,
+    "lastRate": 0.221875,
+    "meanFinalNet": 1173.4375,
+    "hits": 1310,
+    "hitMatches": 111,
+    "changes": 69,
+    "invocations": 435643,
+    "p95DecisionMs": 0.082
+  },
+  "b": {
+    "version": "S4-lead-v1",
+    "hands": 30266,
+    "dealIns": 3813,
+    "dealInRate": 0.12598295116632524,
+    "rank": 2.417361111111111,
+    "firstRate": 0.2791666666666667,
+    "lastRate": 0.22291666666666668,
+    "meanFinalNet": 1155.5902777777778,
+    "hits": 1306,
+    "hitMatches": 111,
+    "changes": 78,
+    "invocations": 435944,
+    "p95DecisionMs": 0.076
+  },
+  "delta": {
+    "rank": {
+      "difference": 0.0038194444444444443,
+      "se": 0.00231033868575003,
+      "ci95": [
+        -0.0007088193796256147,
+        0.008347708268514503
+      ],
+      "degenerate": false
+    },
+    "lastPP": {
+      "difference": 0.10416666666666667,
+      "se": 0.05828972636559151,
+      "ci95": [
+        -0.010081197009892684,
+        0.21841453034322603
+      ],
+      "degenerate": false
+    },
+    "firstPP": {
+      "difference": -0.1388888888888889,
+      "se": 0.10879853497231116,
+      "ci95": [
+        -0.3521340174346188,
+        0.07435623965684099
+      ],
+      "degenerate": false
+    },
+    "net": -17.84722222222217,
+    "dealInPP": 0.005727012956247002,
+    "p95Ms": -0.006000000000000005
+  },
+  "changedMatches": 48,
+  "changedSeeds": 46,
+  "nonzeroRankSeeds": 15,
+  "all": {
+    "better": 6,
+    "same": 2864,
+    "worse": 10
+  },
+  "changed": {
+    "better": 6,
+    "same": 32,
+    "worse": 10
+  },
+  "verdict": "开发观察",
+  "study": "9abe006946c35aec3da2beee7fd9d795ca9d01489d394c79fec7c54fd84fd7c2",
+  "pairsHash": "8cd2df6a290b624d00afcc98c96590ec637aa9c8649a215999019eb6f2b15cd6",
+  "timingsHash": "6e21858f89b596019be6d8b79f0ebb49d44769888312c11470dafbef595a8fed"
+}

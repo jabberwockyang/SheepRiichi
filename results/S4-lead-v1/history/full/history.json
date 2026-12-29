@@ -1,0 +1,163 @@
+{
+  "mode": "full",
+  "reference": "fffa74ae3bea32e190f1bc740968dca752e0067c",
+  "node": "v22.17.1",
+  "commands": [
+    {
+      "script": "verify-handoff.cjs",
+      "args": [],
+      "exitCode": 0,
+      "elapsedMs": 173
+    },
+    {
+      "script": "standings.cjs",
+      "args": [
+        "all.jsonl"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 169
+    },
+    {
+      "script": "p99.cjs",
+      "args": [
+        12000,
+        6,
+        81200000
+      ],
+      "exitCode": 0,
+      "elapsedMs": 14890
+    },
+    {
+      "script": "south4.cjs",
+      "args": [
+        4800,
+        58100000
+      ],
+      "exitCode": 0,
+      "elapsedMs": 41372
+    },
+    {
+      "script": "trial.cjs",
+      "args": [
+        30,
+        6,
+        91300000
+      ],
+      "exitCode": 0,
+      "elapsedMs": 40489
+    },
+    {
+      "script": "trial.cjs",
+      "args": [
+        60,
+        6,
+        97600000
+      ],
+      "exitCode": 0,
+      "elapsedMs": 72816
+    },
+    {
+      "script": "standings.cjs",
+      "args": [
+        "sheep-s4-prior.6I8ISn"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 89
+    }
+  ],
+  "fingerprints": [
+    "referee.js",
+    "bots.js",
+    "match.js",
+    "tournament.js",
+    "arena.js",
+    "riichi.js",
+    "tuned.json"
+  ],
+  "verifiedHands": 51,
+  "ranking": {
+    "games": 20160,
+    "hands": 196091,
+    "excludingWeak": [
+      {
+        "name": "tuned",
+        "games": 2880,
+        "totalRank": 6958
+      },
+      {
+        "name": "attack",
+        "games": 2880,
+        "totalRank": 6959
+      }
+    ],
+    "groupsMatched": 5040,
+    "source": "supplied rerun"
+  },
+  "p99": {
+    "sampleWalls": 12000,
+    "branches": [
+      "pass",
+      "8p",
+      "6p"
+    ],
+    "outs": [
+      8,
+      11,
+      11
+    ],
+    "sixVsPass": {
+      "mean": 623.2,
+      "ci95": [
+        512.7956000697953,
+        733.6043999302047
+      ]
+    }
+  },
+  "south4": {
+    "samples": 4800,
+    "observedRanks": [
+      4,
+      1
+    ],
+    "rank": {
+      "6m": 1.829375,
+      "7p": 1.8014583333333334,
+      "gap7pMinus6m": -0.027916666666666666,
+      "ci95": [
+        -0.04004659311290715,
+        -0.015786740220426185
+      ]
+    }
+  },
+  "trial": {
+    "pairedMatches": 7200,
+    "matchesWithExtraChi": 236,
+    "betterRank": 53,
+    "worseRank": 37,
+    "rank": {
+      "baseline": 2.4073611111111113,
+      "candidate": 2.4052777777777776,
+      "gap": -0.0020833333333333333,
+      "ci95": [
+        -0.005914840061224443,
+        0.0017481733945577766
+      ]
+    }
+  },
+  "holdout": {
+    "pairedMatches": 14400,
+    "matchesWithExtraChi": 448,
+    "betterRank": 78,
+    "worseRank": 76,
+    "rank": {
+      "baseline": 2.404513888888889,
+      "candidate": 2.404236111111111,
+      "gap": -0.0002777777777777778,
+      "ci95": [
+        -0.002846161612424723,
+        0.0022906060568691675
+      ]
+    }
+  },
+  "status": "all-reference-data-matched"
+}

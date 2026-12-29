@@ -1,0 +1,940 @@
+{
+  "a": {
+    "type": "discard",
+    "tile": "6p",
+    "riichi": false
+  },
+  "b": {
+    "type": "discard",
+    "tile": "6m",
+    "riichi": false
+  },
+  "target": true,
+  "rows": [
+    {
+      "tile": "2m",
+      "shanten": 2,
+      "outs": [
+        {
+          "tile": "2m",
+          "unseen": 1
+        },
+        {
+          "tile": "3m",
+          "unseen": 1
+        },
+        {
+          "tile": "4m",
+          "unseen": 2
+        },
+        {
+          "tile": "5m",
+          "unseen": 4
+        },
+        {
+          "tile": "6m",
+          "unseen": 3
+        },
+        {
+          "tile": "5p",
+          "unseen": 2
+        },
+        {
+          "tile": "6p",
+          "unseen": 2
+        },
+        {
+          "tile": "7p",
+          "unseen": 2
+        },
+        {
+          "tile": "3s",
+          "unseen": 2
+        },
+        {
+          "tile": "4s",
+          "unseen": 2
+        },
+        {
+          "tile": "5s",
+          "unseen": 1
+        },
+        {
+          "tile": "6s",
+          "unseen": 4
+        },
+        {
+          "tile": "5z",
+          "unseen": 2
+        }
+      ],
+      "ukeire": 28,
+      "risk": 76,
+      "danger": [
+        {
+          "who": "下家",
+          "riichi": false,
+          "active": false,
+          "index": 54,
+          "reasons": [
+            "无筋"
+          ]
+        },
+        {
+          "who": "对家",
+          "riichi": true,
+          "active": true,
+          "index": 54,
+          "reasons": [
+            "无筋"
+          ]
+        },
+        {
+          "who": "上家",
+          "riichi": false,
+          "active": false,
+          "index": 54,
+          "reasons": [
+            "无筋"
+          ]
+        }
+      ],
+      "safe": [],
+      "lostDora": 0,
+      "shape": 5.1499999999999995,
+      "planCost": 0,
+      "riichiLegal": false,
+      "tenpai": null,
+      "A": {
+        "defense": 1.7249999999999999,
+        "riskCost": 201.894,
+        "base": -330.344,
+        "scanned": false,
+        "ukeireBonus": 0,
+        "tenpaiCost": 0,
+        "riichi": false,
+        "score": -330.344
+      },
+      "B": {
+        "defense": 1.15,
+        "riskCost": 134.596,
+        "base": -263.046,
+        "scanned": false,
+        "ukeireBonus": 0,
+        "tenpaiCost": 0,
+        "riichi": false,
+        "score": -263.046
+      }
+    },
+    {
+      "tile": "4m",
+      "shanten": 1,
+      "outs": [
+        {
+          "tile": "5m",
+          "unseen": 4
+        },
+        {
+          "tile": "3s",
+          "unseen": 2
+        },
+        {
+          "tile": "4s",
+          "unseen": 2
+        },
+        {
+          "tile": "6s",
+          "unseen": 4
+        },
+        {
+          "tile": "5z",
+          "unseen": 2
+        }
+      ],
+      "ukeire": 14,
+      "risk": 92,
+      "danger": [
+        {
+          "who": "下家",
+          "riichi": false,
+          "active": false,
+          "index": 79,
+          "reasons": [
+            "无筋"
+          ]
+        },
+        {
+          "who": "对家",
+          "riichi": true,
+          "active": true,
+          "index": 65,
+          "reasons": [
+            "半筋"
+          ]
+        },
+        {
+          "who": "上家",
+          "riichi": false,
+          "active": false,
+          "index": 65,
+          "reasons": [
+            "半筋"
+          ]
+        }
+      ],
+      "safe": [],
+      "lostDora": 0,
+      "shape": 4.55,
+      "planCost": 0,
+      "riichiLegal": false,
+      "tenpai": null,
+      "A": {
+        "defense": 1.7249999999999999,
+        "riskCost": 158.7,
+        "base": -237.35,
+        "scanned": true,
+        "ukeireBonus": 26.25,
+        "tenpaiCost": 0,
+        "riichi": false,
+        "score": -211.1
+      },
+      "B": {
+        "defense": 1.15,
+        "riskCost": 105.8,
+        "base": -184.45,
+        "scanned": true,
+        "ukeireBonus": 26.25,
+        "tenpaiCost": 0,
+        "riichi": false,
+        "score": -158.2
+      }
+    },
+    {
+      "tile": "6p",
+      "shanten": 2,
+      "outs": [
+        {
+          "tile": "4m",
+          "unseen": 2
+        },
+        {
+          "tile": "5m",
+          "unseen": 4
+        },
+        {
+          "tile": "6m",
+          "unseen": 3
+        },
+        {
+          "tile": "5p",
+          "unseen": 2
+        },
+        {
+          "tile": "6p",
+          "unseen": 2
+        },
+        {
+          "tile": "7p",
+          "unseen": 2
+        },
+        {
+          "tile": "3s",
+          "unseen": 2
+        },
+        {
+          "tile": "4s",
+          "unseen": 2
+        },
+        {
+          "tile": "5s",
+          "unseen": 1
+        },
+        {
+          "tile": "6s",
+          "unseen": 4
+        },
+        {
+          "tile": "5z",
+          "unseen": 2
+        }
+      ],
+      "ukeire": 26,
+      "risk": 9,
+      "danger": [
+        {
+          "who": "下家",
+          "riichi": false,
+          "active": false,
+          "index": 79,
+          "reasons": [
+            "无筋"
+          ]
+        },
+        {
+          "who": "对家",
+          "riichi": true,
+          "active": true,
+          "index": 0,
+          "reasons": [
+            "现物"
+          ]
+        },
+        {
+          "who": "上家",
+          "riichi": false,
+          "active": false,
+          "index": 65,
+          "reasons": [
+            "半筋"
+          ]
+        }
+      ],
+      "safe": [
+        "对家"
+      ],
+      "lostDora": 0,
+      "shape": 2.75,
+      "planCost": 0,
+      "riichiLegal": false,
+      "tenpai": null,
+      "A": {
+        "defense": 1.7249999999999999,
+        "riskCost": 23.9085,
+        "base": -145.1585,
+        "scanned": false,
+        "ukeireBonus": 0,
+        "tenpaiCost": 0,
+        "riichi": false,
+        "score": -145.1585
+      },
+      "B": {
+        "defense": 1.15,
+        "riskCost": 15.939,
+        "base": -137.189,
+        "scanned": false,
+        "ukeireBonus": 0,
+        "tenpaiCost": 0,
+        "riichi": false,
+        "score": -137.189
+      }
+    },
+    {
+      "tile": "7p",
+      "shanten": 2,
+      "outs": [
+        {
+          "tile": "4m",
+          "unseen": 2
+        },
+        {
+          "tile": "5m",
+          "unseen": 4
+        },
+        {
+          "tile": "6m",
+          "unseen": 3
+        },
+        {
+          "tile": "4p",
+          "unseen": 4
+        },
+        {
+          "tile": "5p",
+          "unseen": 2
+        },
+        {
+          "tile": "6p",
+          "unseen": 2
+        },
+        {
+          "tile": "7p",
+          "unseen": 2
+        },
+        {
+          "tile": "3s",
+          "unseen": 2
+        },
+        {
+          "tile": "4s",
+          "unseen": 2
+        },
+        {
+          "tile": "5s",
+          "unseen": 1
+        },
+        {
+          "tile": "6s",
+          "unseen": 4
+        },
+        {
+          "tile": "5z",
+          "unseen": 2
+        }
+      ],
+      "ukeire": 30,
+      "risk": 103,
+      "danger": [
+        {
+          "who": "下家",
+          "riichi": false,
+          "active": false,
+          "index": 73,
+          "reasons": [
+            "无筋"
+          ]
+        },
+        {
+          "who": "对家",
+          "riichi": true,
+          "active": true,
+          "index": 73,
+          "reasons": [
+            "无筋"
+          ]
+        },
+        {
+          "who": "上家",
+          "riichi": false,
+          "active": false,
+          "index": 73,
+          "reasons": [
+            "无筋"
+          ]
+        }
+      ],
+      "safe": [],
+      "lostDora": 0,
+      "shape": 2.15,
+      "planCost": 0,
+      "riichiLegal": false,
+      "tenpai": null,
+      "A": {
+        "defense": 1.7249999999999999,
+        "riskCost": 273.61949999999996,
+        "base": -393.06949999999995,
+        "scanned": false,
+        "ukeireBonus": 0,
+        "tenpaiCost": 0,
+        "riichi": false,
+        "score": -393.06949999999995
+      },
+      "B": {
+        "defense": 1.15,
+        "riskCost": 182.41299999999998,
+        "base": -301.863,
+        "scanned": false,
+        "ukeireBonus": 0,
+        "tenpaiCost": 0,
+        "riichi": false,
+        "score": -301.863
+      }
+    },
+    {
+      "tile": "5z",
+      "shanten": 2,
+      "outs": [
+        {
+          "tile": "2m",
+          "unseen": 1
+        },
+        {
+          "tile": "3m",
+          "unseen": 1
+        },
+        {
+          "tile": "4m",
+          "unseen": 2
+        },
+        {
+          "tile": "5m",
+          "unseen": 4
+        },
+        {
+          "tile": "6m",
+          "unseen": 3
+        },
+        {
+          "tile": "7m",
+          "unseen": 4
+        },
+        {
+          "tile": "8m",
+          "unseen": 3
+        },
+        {
+          "tile": "2s",
+          "unseen": 4
+        },
+        {
+          "tile": "3s",
+          "unseen": 2
+        },
+        {
+          "tile": "4s",
+          "unseen": 2
+        },
+        {
+          "tile": "5s",
+          "unseen": 1
+        },
+        {
+          "tile": "6s",
+          "unseen": 4
+        },
+        {
+          "tile": "7s",
+          "unseen": 4
+        },
+        {
+          "tile": "5z",
+          "unseen": 2
+        }
+      ],
+      "ukeire": 37,
+      "risk": 41,
+      "danger": [
+        {
+          "who": "下家",
+          "riichi": false,
+          "active": false,
+          "index": 29,
+          "reasons": [
+            "字牌已见2枚"
+          ]
+        },
+        {
+          "who": "对家",
+          "riichi": true,
+          "active": true,
+          "index": 29,
+          "reasons": [
+            "字牌已见2枚"
+          ]
+        },
+        {
+          "who": "上家",
+          "riichi": false,
+          "active": false,
+          "index": 29,
+          "reasons": [
+            "字牌已见2枚"
+          ]
+        }
+      ],
+      "safe": [],
+      "lostDora": 0,
+      "shape": 3.4000000000000004,
+      "planCost": 0,
+      "riichiLegal": false,
+      "tenpai": null,
+      "A": {
+        "defense": 1.7249999999999999,
+        "riskCost": 108.9165,
+        "base": -232.1165,
+        "scanned": false,
+        "ukeireBonus": 0,
+        "tenpaiCost": 0,
+        "riichi": false,
+        "score": -232.1165
+      },
+      "B": {
+        "defense": 1.15,
+        "riskCost": 72.611,
+        "base": -195.811,
+        "scanned": false,
+        "ukeireBonus": 0,
+        "tenpaiCost": 0,
+        "riichi": false,
+        "score": -195.811
+      }
+    },
+    {
+      "tile": "5p",
+      "shanten": 2,
+      "outs": [
+        {
+          "tile": "4m",
+          "unseen": 2
+        },
+        {
+          "tile": "5m",
+          "unseen": 4
+        },
+        {
+          "tile": "6m",
+          "unseen": 3
+        },
+        {
+          "tile": "5p",
+          "unseen": 2
+        },
+        {
+          "tile": "6p",
+          "unseen": 2
+        },
+        {
+          "tile": "7p",
+          "unseen": 2
+        },
+        {
+          "tile": "8p",
+          "unseen": 3
+        },
+        {
+          "tile": "3s",
+          "unseen": 2
+        },
+        {
+          "tile": "4s",
+          "unseen": 2
+        },
+        {
+          "tile": "5s",
+          "unseen": 1
+        },
+        {
+          "tile": "6s",
+          "unseen": 4
+        },
+        {
+          "tile": "5z",
+          "unseen": 2
+        }
+      ],
+      "ukeire": 29,
+      "risk": 116,
+      "danger": [
+        {
+          "who": "下家",
+          "riichi": false,
+          "active": false,
+          "index": 84,
+          "reasons": [
+            "无筋"
+          ]
+        },
+        {
+          "who": "对家",
+          "riichi": true,
+          "active": true,
+          "index": 84,
+          "reasons": [
+            "无筋"
+          ]
+        },
+        {
+          "who": "上家",
+          "riichi": false,
+          "active": false,
+          "index": 0,
+          "reasons": [
+            "现物"
+          ]
+        }
+      ],
+      "safe": [
+        "上家"
+      ],
+      "lostDora": 0,
+      "shape": 2.15,
+      "planCost": 0,
+      "riichiLegal": false,
+      "tenpai": null,
+      "A": {
+        "defense": 1.7249999999999999,
+        "riskCost": 308.154,
+        "base": -427.604,
+        "scanned": false,
+        "ukeireBonus": 0,
+        "tenpaiCost": 0,
+        "riichi": false,
+        "score": -427.604
+      },
+      "B": {
+        "defense": 1.15,
+        "riskCost": 205.43599999999998,
+        "base": -324.88599999999997,
+        "scanned": false,
+        "ukeireBonus": 0,
+        "tenpaiCost": 0,
+        "riichi": false,
+        "score": -324.88599999999997
+      }
+    },
+    {
+      "tile": "4s",
+      "shanten": 1,
+      "outs": [
+        {
+          "tile": "4m",
+          "unseen": 2
+        },
+        {
+          "tile": "5m",
+          "unseen": 4
+        },
+        {
+          "tile": "3s",
+          "unseen": 2
+        },
+        {
+          "tile": "6s",
+          "unseen": 4
+        },
+        {
+          "tile": "5z",
+          "unseen": 2
+        }
+      ],
+      "ukeire": 14,
+      "risk": 111,
+      "danger": [
+        {
+          "who": "下家",
+          "riichi": false,
+          "active": false,
+          "index": 79,
+          "reasons": [
+            "无筋"
+          ]
+        },
+        {
+          "who": "对家",
+          "riichi": true,
+          "active": true,
+          "index": 79,
+          "reasons": [
+            "无筋"
+          ]
+        },
+        {
+          "who": "上家",
+          "riichi": false,
+          "active": false,
+          "index": 79,
+          "reasons": [
+            "无筋"
+          ]
+        }
+      ],
+      "safe": [],
+      "lostDora": 0,
+      "shape": 3.35,
+      "planCost": 0,
+      "riichiLegal": false,
+      "tenpai": null,
+      "A": {
+        "defense": 1.7249999999999999,
+        "riskCost": 191.475,
+        "base": -266.525,
+        "scanned": true,
+        "ukeireBonus": 26.25,
+        "tenpaiCost": 0,
+        "riichi": false,
+        "score": -240.27499999999998
+      },
+      "B": {
+        "defense": 1.15,
+        "riskCost": 127.64999999999999,
+        "base": -202.7,
+        "scanned": true,
+        "ukeireBonus": 26.25,
+        "tenpaiCost": 0,
+        "riichi": false,
+        "score": -176.45
+      }
+    },
+    {
+      "tile": "0s",
+      "shanten": 1,
+      "outs": [
+        {
+          "tile": "4m",
+          "unseen": 2
+        },
+        {
+          "tile": "5m",
+          "unseen": 4
+        },
+        {
+          "tile": "4s",
+          "unseen": 2
+        },
+        {
+          "tile": "5z",
+          "unseen": 2
+        }
+      ],
+      "ukeire": 10,
+      "risk": 121,
+      "danger": [
+        {
+          "who": "下家",
+          "riichi": false,
+          "active": false,
+          "index": 86,
+          "reasons": [
+            "宝牌"
+          ]
+        },
+        {
+          "who": "对家",
+          "riichi": true,
+          "active": true,
+          "index": 86,
+          "reasons": [
+            "宝牌"
+          ]
+        },
+        {
+          "who": "上家",
+          "riichi": false,
+          "active": false,
+          "index": 86,
+          "reasons": [
+            "宝牌"
+          ]
+        }
+      ],
+      "safe": [],
+      "lostDora": 1,
+      "shape": 2.75,
+      "planCost": 0,
+      "riichiLegal": false,
+      "tenpai": null,
+      "A": {
+        "defense": 1.7249999999999999,
+        "riskCost": 208.725,
+        "base": -293.975,
+        "scanned": true,
+        "ukeireBonus": 18.75,
+        "tenpaiCost": 0,
+        "riichi": false,
+        "score": -275.225
+      },
+      "B": {
+        "defense": 1.15,
+        "riskCost": 139.14999999999998,
+        "base": -224.39999999999998,
+        "scanned": true,
+        "ukeireBonus": 18.75,
+        "tenpaiCost": 0,
+        "riichi": false,
+        "score": -205.64999999999998
+      }
+    },
+    {
+      "tile": "6m",
+      "shanten": 1,
+      "outs": [
+        {
+          "tile": "4m",
+          "unseen": 2
+        },
+        {
+          "tile": "3s",
+          "unseen": 2
+        },
+        {
+          "tile": "4s",
+          "unseen": 2
+        },
+        {
+          "tile": "6s",
+          "unseen": 4
+        },
+        {
+          "tile": "5z",
+          "unseen": 2
+        }
+      ],
+      "ukeire": 12,
+      "risk": 65,
+      "danger": [
+        {
+          "who": "下家",
+          "riichi": false,
+          "active": false,
+          "index": 46,
+          "reasons": [
+            "筋"
+          ]
+        },
+        {
+          "who": "对家",
+          "riichi": true,
+          "active": true,
+          "index": 46,
+          "reasons": [
+            "筋"
+          ]
+        },
+        {
+          "who": "上家",
+          "riichi": false,
+          "active": false,
+          "index": 65,
+          "reasons": [
+            "半筋"
+          ]
+        }
+      ],
+      "safe": [],
+      "lostDora": 0,
+      "shape": 1.5499999999999998,
+      "planCost": 0,
+      "riichiLegal": false,
+      "tenpai": null,
+      "A": {
+        "defense": 1.7249999999999999,
+        "riskCost": 112.12499999999999,
+        "base": -181.77499999999998,
+        "scanned": true,
+        "ukeireBonus": 22.5,
+        "tenpaiCost": 0,
+        "riichi": false,
+        "score": -159.27499999999998
+      },
+      "B": {
+        "defense": 1.15,
+        "riskCost": 74.75,
+        "base": -144.4,
+        "scanned": true,
+        "ukeireBonus": 22.5,
+        "tenpaiCost": 0,
+        "riichi": false,
+        "score": -121.9
+      }
+    }
+  ],
+  "thresholds": [
+    {
+      "opponent": "对家",
+      "player": 3,
+      "lead": 2800,
+      "ahead": true,
+      "directRon": 1000,
+      "otherRon": 1900,
+      "tsumoPlusLeaderShare": 1900
+    },
+    {
+      "opponent": "下家",
+      "player": 2,
+      "lead": 19000,
+      "ahead": true,
+      "directRon": 9100,
+      "otherRon": 18100,
+      "tsumoPlusLeaderShare": 18100
+    },
+    {
+      "opponent": "上家",
+      "player": 0,
+      "lead": 19600,
+      "ahead": true,
+      "directRon": 9300,
+      "otherRon": 18600,
+      "tsumoPlusLeaderShare": 18600
+    }
+  ],
+  "markdown": "A 切六筒，B 切六万。两版使用的防守权重分别是 1.725 和 1.15。\n\n| 弃牌 | 向听 | 未见进张 | 现物对象 | 危险度 | A 风险扣分 / 总分 | B 风险扣分 / 总分 | 常规打点 |\n| --- | ---: | ---: | --- | ---: | ---: | ---: | --- |\n| 六筒 | 2 | 26 | 对家 | 9 | 23.909 / -145.159＊ | 15.939 / -137.189＊ | 未知（未听） |\n| 六万 | 1 | 12 | 无 | 65 | 112.125 / -159.275 | 74.75 / -121.9 | 未知（未听） |\n\n危险度是启发式指数，不能解读成放铳概率。总分越高越优。＊ 表示该版没有把进张计入总分。\n\n对家超过我的点差门槛为直击我 1000 点，荣和第三家 1900 点，或自摸总额加被追赶方支付额达到 1900 点。已计当前本场和供托，按同点起家优先，仅推算单家和牌的即时顺位，实际可和点数须满足计分规则。"
+}

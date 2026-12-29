@@ -14,6 +14,10 @@ node arena.js replay game.json
 node arena.js run --mode hand --sets 100 --workers 4
 ```
 
+## 离线复盘与策略验证
+
+用 [review.js](review.js) 对比两份牌谱、在相同局面换打一手，或按计划执行完整半庄配对。见[运行手册](REVIEW.md)和[首轮南四局报告与 13 道复盘题](results/S4-lead-v1/review.md)。本轮 14,400 对独立验证未证实降低防守倍率能改善平均顺位，默认策略仍为 `tuned`。
+
 ## 先玩起来
 
 在电脑上用新版 Safari、Chrome 或 Edge 打开 `小羊雀室.html`。不用安装任何包，也不需要网络。如果系统只显示文件预览，请改用浏览器打开。默认按三赤四麻计算。

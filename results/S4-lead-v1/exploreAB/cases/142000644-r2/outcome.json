@@ -1,0 +1,218 @@
+{
+  "id": "142000644-r2",
+  "kind": "败局",
+  "key": "仅见副露 · 领先 100–900",
+  "why": [
+    "南四领先后失去首位",
+    "大额放铳"
+  ],
+  "experiment": "S4-lead-v1",
+  "stage": "exploreAB",
+  "mode": "hanchan",
+  "reds": true,
+  "seed": 142000644,
+  "orderIndex": 44,
+  "repeatIndex": 10,
+  "rotation": 2,
+  "hero": 2,
+  "lineup": [
+    "defend",
+    "sheep",
+    "tuned",
+    "efficiency"
+  ],
+  "first": {
+    "handIndex": 12,
+    "decisionIndex": 25,
+    "player": 2,
+    "a": {
+      "type": "discard",
+      "tile": "1p",
+      "riichi": false
+    },
+    "b": {
+      "type": "discard",
+      "tile": "8s",
+      "riichi": false
+    },
+    "phase": "draw",
+    "lead": 800,
+    "score": 28300,
+    "remain": 49,
+    "honba": 7,
+    "sticks": 2,
+    "riichi": 0,
+    "maxCalls": 1,
+    "deltaA": -4100,
+    "deltaB": 0,
+    "dealtA": true,
+    "dealtB": false
+  },
+  "fork": {
+    "handIndex": 12,
+    "decisionIndex": 25,
+    "player": 2,
+    "original": {
+      "type": "discard",
+      "tile": "1p",
+      "riichi": false
+    },
+    "alternative": {
+      "type": "discard",
+      "tile": "8s",
+      "riichi": false
+    },
+    "lineup": [
+      "defend",
+      "sheep",
+      "tuned",
+      "efficiency"
+    ],
+    "observed": {
+      "a": {
+        "rank": 3,
+        "score": 22200,
+        "handPoints": -4100,
+        "dealIn": 1,
+        "win": 0,
+        "first": 0,
+        "last": 0,
+        "hands": 14
+      },
+      "b": {
+        "rank": 3,
+        "score": 22200,
+        "handPoints": -4100,
+        "dealIn": 1,
+        "win": 0,
+        "first": 0,
+        "last": 0,
+        "hands": 14
+      }
+    },
+    "sampling": {
+      "samples": 256,
+      "seed0": 144000512,
+      "seedXor": 824465016,
+      "start": 73,
+      "end": 122,
+      "liveCount": 49,
+      "fixed": "固定起手、已摸牌、对手暗牌和王牌，杠后移入王牌的尾牌不重洗。后续局共用每组新种子。",
+      "better": 17,
+      "tied": 223,
+      "worse": 16,
+      "rank": {
+        "a": 2.02734375,
+        "b": 2.0234375,
+        "difference": -0.00390625,
+        "ci95": [
+          -0.07867478516243989,
+          0.07086228516243989
+        ]
+      },
+      "score": {
+        "a": 27469.53125,
+        "b": 27473.046875,
+        "difference": 3.515625,
+        "ci95": [
+          -485.48575318798976,
+          492.51700318798976
+        ]
+      },
+      "handPoints": {
+        "a": -1015.234375,
+        "b": -935.546875,
+        "difference": 79.6875,
+        "ci95": [
+          -332.14307905226576,
+          491.51807905226576
+        ]
+      },
+      "dealIn": {
+        "a": 0.125,
+        "b": 0.13671875,
+        "difference": 0.01171875,
+        "ci95": [
+          -0.017957026516489297,
+          0.0413945265164893
+        ]
+      },
+      "win": {
+        "a": 0.09765625,
+        "b": 0.1015625,
+        "difference": 0.00390625,
+        "ci95": [
+          -0.023748670622752387,
+          0.03156117062275239
+        ]
+      },
+      "first": {
+        "a": 0.3203125,
+        "b": 0.30859375,
+        "difference": -0.01171875,
+        "ci95": [
+          -0.04512599275841038,
+          0.02168849275841038
+        ]
+      },
+      "last": {
+        "a": 0.12109375,
+        "b": 0.10546875,
+        "difference": -0.015625,
+        "ci95": [
+          -0.04212968766345408,
+          0.010879687663454079
+        ]
+      },
+      "hands": {
+        "a": 14.3203125,
+        "b": 14.25390625,
+        "difference": -0.06640625,
+        "ci95": [
+          -0.1517852344322943,
+          0.01897273443229429
+        ]
+      }
+    }
+  },
+  "A": {
+    "type": "ron",
+    "loser": 2,
+    "winners": [
+      0
+    ],
+    "dealt": "6p",
+    "wins": [
+      {
+        "tile": "6p",
+        "yaku": [
+          "役牌·发"
+        ],
+        "player": 0,
+        "points": 2000
+      }
+    ]
+  },
+  "B": {
+    "type": "draw",
+    "loser": null,
+    "winners": [],
+    "dealt": null,
+    "wins": []
+  },
+  "final": [
+    {
+      "rank": 3,
+      "score": 22200,
+      "changes": 2,
+      "hands": 14
+    },
+    {
+      "rank": 2,
+      "score": 23500,
+      "changes": 2,
+      "hands": 14
+    }
+  ],
+  "classification": "同一合法动作集上的评分分歧"
+}

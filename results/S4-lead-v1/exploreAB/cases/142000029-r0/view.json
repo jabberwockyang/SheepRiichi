@@ -1,0 +1,160 @@
+{
+  "view": {
+    "player": 0,
+    "dealer": 3,
+    "round": 2,
+    "seat": 2,
+    "honba": 0,
+    "sticks": 0,
+    "lastHand": true,
+    "scores": [
+      31900,
+      29500,
+      15400,
+      23200
+    ],
+    "remain": 52,
+    "reds": true,
+    "hand": [
+      "3m",
+      "4m",
+      "7m",
+      "1p",
+      "2p",
+      "1s",
+      "2s",
+      "3s",
+      "9s",
+      "9s",
+      "8m",
+      "1s",
+      "8s",
+      "7p"
+    ],
+    "melds": [],
+    "river": [
+      "4z",
+      "6z",
+      "7z",
+      "8p"
+    ],
+    "safe": [],
+    "indicators": [
+      "2m"
+    ],
+    "visible": [],
+    "opponents": [
+      {
+        "river": [
+          "1z",
+          "6z",
+          "5z",
+          "2p"
+        ],
+        "safe": [],
+        "riichi": false,
+        "calls": 0,
+        "melds": []
+      },
+      {
+        "river": [
+          "1z",
+          "9m",
+          "3s",
+          "2s"
+        ],
+        "safe": [],
+        "riichi": false,
+        "calls": 0,
+        "melds": []
+      },
+      {
+        "river": [
+          "3z",
+          "8s",
+          "1p",
+          "4z",
+          "4z"
+        ],
+        "safe": [],
+        "riichi": false,
+        "calls": 0,
+        "melds": []
+      }
+    ],
+    "phase": "draw",
+    "from": null,
+    "declaringRiichi": false,
+    "blocked": [],
+    "locked": false,
+    "ippatsu": false,
+    "temporary": false,
+    "riichiPass": false,
+    "rinshan": false,
+    "haitei": false,
+    "chankan": false,
+    "doubleRiichi": false
+  },
+  "actions": [
+    {
+      "type": "discard",
+      "tile": "3m",
+      "riichi": false
+    },
+    {
+      "type": "discard",
+      "tile": "4m",
+      "riichi": false
+    },
+    {
+      "type": "discard",
+      "tile": "7m",
+      "riichi": false
+    },
+    {
+      "type": "discard",
+      "tile": "1p",
+      "riichi": false
+    },
+    {
+      "type": "discard",
+      "tile": "2p",
+      "riichi": false
+    },
+    {
+      "type": "discard",
+      "tile": "1s",
+      "riichi": false
+    },
+    {
+      "type": "discard",
+      "tile": "2s",
+      "riichi": false
+    },
+    {
+      "type": "discard",
+      "tile": "3s",
+      "riichi": false
+    },
+    {
+      "type": "discard",
+      "tile": "9s",
+      "riichi": false
+    },
+    {
+      "type": "discard",
+      "tile": "8m",
+      "riichi": false
+    },
+    {
+      "type": "discard",
+      "tile": "8s",
+      "riichi": false
+    },
+    {
+      "type": "discard",
+      "tile": "7p",
+      "riichi": false
+    }
+  ]
+}

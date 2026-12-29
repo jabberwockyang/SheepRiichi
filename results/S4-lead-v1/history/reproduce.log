@@ -1,0 +1,39 @@
+5s 200 groups of 5040 by weak count [ 200, 0, 0 ]
+9s 400 groups of 5040 by weak count [ 400, 0, 0 ]
+14s 600 groups of 5040 by weak count [ 600, 0, 0 ]
+18s 800 groups of 5040 by weak count [ 800, 0, 0 ]
+22s 1000 groups of 5040 by weak count [ 1000, 0, 0 ]
+24s 1121 groups of 5040 by weak count [ 1080, 41, 0 ]
+25s 1200 groups of 5040 by weak count [ 1080, 120, 0 ]
+28s 1400 groups of 5040 by weak count [ 1080, 320, 0 ]
+31s 1600 groups of 5040 by weak count [ 1080, 520, 0 ]
+34s 1800 groups of 5040 by weak count [ 1080, 720, 0 ]
+37s 2000 groups of 5040 by weak count [ 1080, 920, 0 ]
+40s 2160 groups of 5040 by weak count [ 1080, 1080, 0 ]
+40s 2200 groups of 5040 by weak count [ 1080, 1120, 0 ]
+43s 2400 groups of 5040 by weak count [ 1080, 1320, 0 ]
+46s 2600 groups of 5040 by weak count [ 1080, 1520, 0 ]
+49s 2800 groups of 5040 by weak count [ 1080, 1720, 0 ]
+52s 3000 groups of 5040 by weak count [ 1080, 1920, 0 ]
+55s 3200 groups of 5040 by weak count [ 1080, 2120, 0 ]
+58s 3400 groups of 5040 by weak count [ 1080, 2320, 0 ]
+61s 3600 groups of 5040 by weak count [ 1080, 2520, 0 ]
+64s 3800 groups of 5040 by weak count [ 1080, 2720, 0 ]
+67s 4000 groups of 5040 by weak count [ 1080, 2868, 52 ]
+70s 4200 groups of 5040 by weak count [ 1080, 2880, 240 ]
+72s 4400 groups of 5040 by weak count [ 1080, 2880, 440 ]
+76s 4600 groups of 5040 by weak count [ 1080, 2880, 640 ]
+80s 4800 groups of 5040 by weak count [ 1080, 2880, 840 ]
+85s 5000 groups of 5040 by weak count [ 1080, 2880, 1040 ]
+87s 5040 groups of 5040 by weak count [ 1080, 2880, 1080 ]
+87s hands 196091 rankCounts {
+  tuned: [ 3694, 3305, 2261, 820 ],
+  balance: [ 3623, 3207, 2410, 840 ],
+  attack: [ 3979, 2999, 2123, 979 ],
+  defend: [ 2691, 3734, 2823, 832 ],
+  efficiency: [ 3502, 2994, 2295, 1289 ],
+  random: [ 0, 157, 2616, 7307 ],
+  tsumogiri: [ 0, 160, 2754, 7166 ],
+  sheep: [ 2671, 3604, 2878, 927 ]
+}
+87s ALL RESULTS CONFIRMED

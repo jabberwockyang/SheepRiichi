@@ -1,0 +1,103 @@
+{
+  "status": "reference-ok",
+  "reference": "fffa74ae3bea32e190f1bc740968dca752e0067c",
+  "changed": [],
+  "pairs": [
+    {
+      "seed": 91300002,
+      "verifiedHands": [
+        13,
+        13
+      ],
+      "handIndex": 11,
+      "decisionIndex": 43,
+      "player": 0,
+      "old": {
+        "type": "pass"
+      },
+      "trial": {
+        "type": "chi",
+        "tile": "9p",
+        "tiles": [
+          "7p",
+          "8p"
+        ],
+        "blocked": [
+          "9p",
+          "6p"
+        ]
+      },
+      "handPoints": [
+        2300,
+        3300
+      ],
+      "ranks": [
+        4,
+        3
+      ]
+    },
+    {
+      "seed": 91300033,
+      "verifiedHands": [
+        11,
+        14
+      ],
+      "handIndex": 8,
+      "decisionIndex": 6,
+      "player": 0,
+      "old": {
+        "type": "pass"
+      },
+      "trial": {
+        "type": "chi",
+        "tile": "8m",
+        "tiles": [
+          "6m",
+          "7m"
+        ],
+        "blocked": [
+          "8m",
+          "5m"
+        ]
+      },
+      "handPoints": [
+        -1300,
+        2600
+      ],
+      "ranks": [
+        1,
+        4
+      ]
+    }
+  ],
+  "south4": {
+    "handIndex": 10,
+    "decisionIndex": 39,
+    "sameExceptScores": true,
+    "historical": [
+      "7p",
+      "6m"
+    ],
+    "current": [
+      {
+        "scores": [
+          26100,
+          20100,
+          30200,
+          22600
+        ],
+        "liveChoice": "7p"
+      },
+      {
+        "scores": [
+          30000,
+          20100,
+          27600,
+          21300
+        ],
+        "liveChoice": "6m"
+      }
+    ]
+  },
+  "nextExperimentExecuted": false
+}

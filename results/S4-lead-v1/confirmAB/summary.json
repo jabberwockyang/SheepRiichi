@@ -1,0 +1,84 @@
+{
+  "stage": "confirmAB",
+  "groups": 3600,
+  "pairs": 14400,
+  "a": {
+    "version": "tuned",
+    "hands": 152424,
+    "dealIns": 19041,
+    "dealInRate": 0.12492127224059203,
+    "rank": 2.3814583333333332,
+    "firstRate": 0.2901388888888889,
+    "lastRate": 0.21729166666666666,
+    "meanFinalNet": 1604.3680555555557,
+    "hits": 6058,
+    "hitMatches": 505,
+    "changes": 383,
+    "invocations": 2191893,
+    "p95DecisionMs": 0.074
+  },
+  "b": {
+    "version": "S4-lead-v1",
+    "hands": 152425,
+    "dealIns": 19054,
+    "dealInRate": 0.1250057405281286,
+    "rank": 2.3827083333333334,
+    "firstRate": 0.28930555555555554,
+    "lastRate": 0.21729166666666666,
+    "meanFinalNet": 1598.9583333333333,
+    "hits": 6069,
+    "hitMatches": 505,
+    "changes": 400,
+    "invocations": 2191783,
+    "p95DecisionMs": 0.069
+  },
+  "delta": {
+    "rank": {
+      "difference": 0.00125,
+      "se": 0.000657938787745617,
+      "ci95": [
+        -0.000039560023981409205,
+        0.0025395600239814095
+      ],
+      "degenerate": false
+    },
+    "lastPP": {
+      "difference": 0,
+      "se": 0.009820927516479819,
+      "ci95": [
+        -0.019249017932300445,
+        0.019249017932300445
+      ],
+      "degenerate": false
+    },
+    "firstPP": {
+      "difference": -0.08333333333333333,
+      "se": 0.05096692694057646,
+      "ci95": [
+        -0.1832285101368632,
+        0.016561843470196527
+      ],
+      "degenerate": false
+    },
+    "net": -5.409722222222399,
+    "dealInPP": 0.008446828753656821,
+    "p95Ms": -0.0049999999999999906
+  },
+  "changedMatches": 257,
+  "changedSeeds": 249,
+  "nonzeroRankSeeds": 61,
+  "all": {
+    "better": 24,
+    "same": 14338,
+    "worse": 38
+  },
+  "changed": {
+    "better": 24,
+    "same": 195,
+    "worse": 38
+  },
+  "verdict": "证据不足，保留原版",
+  "study": "9abe006946c35aec3da2beee7fd9d795ca9d01489d394c79fec7c54fd84fd7c2",
+  "pairsHash": "70cbd8f5ef8aa5c48a258e23fdef9b6cd9b0f3209bc25c0ed224e43c05a8e20a",
+  "timingsHash": "e7996c5eddaa7e8bb8e167c832f8d66e4e8d6157166b9439cd8a59210308045f"
+}
