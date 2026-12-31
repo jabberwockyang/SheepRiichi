@@ -1,0 +1,45 @@
+{
+  "id": "cf9de3234bbd8d2326a31191ec1c52a2d0d5e5274bb389f28a684885dc002a6a",
+  "spec": {
+    "study": "5e10de27f1e991fc60567d7c56821fbacc7c354717de37bced9d85e9cb535820",
+    "code": {
+      "opponent/model.js": "662932b1688625b5f99995c48446e8bb2833a57db884a69ce67668102c8f131e",
+      "opponent/features.js": "bd7860d69c591789304544897f631ba91fbf1c4e1143f62fb1121ac9a87883ad",
+      "opponent/train.js": "e84c2400c1eeca3717ebe698dee86dfb4f01f210f338dbbaf559377f21a572de",
+      "opponent/fit.js": "4f0607318a716b4c6df492445a3bb17b364f2a2d4dbd8a050cb4a647c935e820",
+      "opponent/evaluate.js": "3f6d9d41f879656d2c27c134bbce852a4e1bf9c5e1291f0972d1e7c6eadac4f4",
+      "opponent/metrics.js": "b3e211337695238cac9bd96dabd0ecb9e4d78097924a0f52484cfdce2eeced09",
+      "opponent/run.js": "b9f77467f4b97ca7cfb2b1b85cc90df606ff5f43fbc636941a8d189a81f1477c"
+    },
+    "inputs": {
+      "fit.json": "c36b6ee921f45845dc1ad56d3b3bb9528ac7806c51433dc08af286a044cf48d3",
+      "calibrate.json": "1126da1943cde3e417ffd298809bba2eab5084eef783c3537fd53eb1a68eb19c",
+      "models.json": "29d8b1f8c51d482c95a329316606531956113dc42757f1a15e3fd30763ee97ad",
+      "development/metrics.json": "6059a4d6976f0cc03402b0a13010e5268d8f743a06c49bd31af04146a8c9c177",
+      "tests.log": "c360834a724036b403a2ccc3f18bb2e5c7052c514ff29cad502c79bbf85a71d5"
+    },
+    "scoring": {
+      "phase": [
+        "draw",
+        "call"
+      ],
+      "minDistinctNonRiichiDiscards": 2,
+      "primaryPopulation": "opponent not in accepted riichi at t",
+      "primaryTarget": "shapeTenpai",
+      "primaryMetric": "Brier score",
+      "comparison": "ordered minus matched unordered, lower is better",
+      "interval": "paired bootstrap resampling seed groups within opponent order",
+      "confidence": 0.95,
+      "bootstrapSamples": 2000,
+      "bootstrapRngSeed": 90231,
+      "policyEffect": "none",
+      "shuffleSeed": 447031,
+      "calibrationGuard": "B2 10-bin ECE <= B1 ECE + 0.003 and calibrated log loss no worse than B1",
+      "threshold": 0.5,
+      "high": 0.8,
+      "low": 0.2
+    },
+    "selection": "Independent natural tables. Closest B2 errors to 90% and 5% with >=6 retained discards."
+  },
+  "created": "2026-12-30T16:33:44.888Z"
+}

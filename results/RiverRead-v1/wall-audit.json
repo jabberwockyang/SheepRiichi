@@ -1,0 +1,26 @@
+{
+  "stats": [
+    {
+      "name": "fixturePilot",
+      "uniqueWalls": 774
+    },
+    {
+      "name": "train",
+      "uniqueWalls": 15609
+    },
+    {
+      "name": "development",
+      "uniqueWalls": 3142
+    },
+    {
+      "name": "calibration",
+      "uniqueWalls": 3103
+    },
+    {
+      "name": "predictionHoldout",
+      "uniqueWalls": 7766
+    }
+  ],
+  "uniqueWalls": 30394,
+  "overlap": 0
+}

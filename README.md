@@ -18,6 +18,10 @@ node arena.js run --mode hand --sets 100 --workers 4
 
 用 [review.js](review.js) 对比两份牌谱、在相同局面换打一手，或按计划执行完整半庄配对。见[运行手册](REVIEW.md)、[首轮南四局报告](results/S4-lead-v1/review.md)和[第二轮无人立直时的防守实验](results/S4-lead-v2/review.md)。每轮各有 14,400 对独立验证和 13 道复盘题。两轮均未证实降低防守倍率能改善平均顺位，默认策略仍为 `tuned`。
 
+## 对手听牌预测
+
+[RiverRead-v1 中文研究报告](results/RiverRead-v1/report.md)收录了牌河顺序对照、六筒单骑复现和两道误判复盘题。在 2,400 场独立留出半庄中，加入牌河顺序使未立直对手的形听预测 Brier 分数相对降低 1.52%。模型只做离线预测，默认策略保持不变。见[运行与核验说明](opponent/README.md)。
+
 ## 先玩起来
 
 在电脑上用新版 Safari、Chrome 或 Edge 打开 `小羊雀室.html`。不用安装任何包，也不需要网络。如果系统只显示文件预览，请改用浏览器打开。默认按三赤四麻计算。

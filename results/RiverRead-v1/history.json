@@ -1,0 +1,61 @@
+{
+  "reference": "36a95be0ad0e765e445e8cde5373972a5ab40cb8",
+  "v1": {
+    "matches": 13,
+    "positions": 1513,
+    "choices": 16365,
+    "baselineReplayDisagreements": 0,
+    "riskChangesAfterReverse": 0,
+    "tunedChangesAfterReverse": 0,
+    "v2ChangesAfterReverse": 0,
+    "positionsWithRiskChangeAfterRotation": 1168,
+    "tunedChangesAfterRotation": 153
+  },
+  "v2": {
+    "matches": 13,
+    "positions": 1527,
+    "choices": 16250,
+    "baselineReplayDisagreements": 0,
+    "riskChangesAfterReverse": 0,
+    "tunedChangesAfterReverse": 0,
+    "v2ChangesAfterReverse": 0,
+    "positionsWithRiskChangeAfterRotation": 1171,
+    "tunedChangesAfterRotation": 162
+  },
+  "total": {
+    "matches": 26,
+    "positions": 3040,
+    "choices": 32615,
+    "baselineReplayDisagreements": 0,
+    "riskChangesAfterReverse": 0,
+    "tunedChangesAfterReverse": 0,
+    "v2ChangesAfterReverse": 0,
+    "positionsWithRiskChangeAfterRotation": 2339,
+    "tunedChangesAfterRotation": 315
+  },
+  "case6p": {
+    "id": "152000213-r2",
+    "handIndex": 8,
+    "decisionIndex": 55,
+    "hero": 2,
+    "upstreamMelds": [
+      "333z",
+      "6666z",
+      "789m"
+    ],
+    "recordedDiscard": "6p",
+    "oldRiskIndex": 57,
+    "upstreamReasons": [
+      "半筋",
+      "壁"
+    ],
+    "heroShantenAfterDiscard": 0,
+    "labelsOnly": {
+      "upstreamWaits": [
+        "6p"
+      ],
+      "legalRonOn6p": true,
+      "heroDelta": -3200
+    }
+  }
+}

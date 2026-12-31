@@ -1,0 +1,414 @@
+{
+  "id": "5e10de27f1e991fc60567d7c56821fbacc7c354717de37bced9d85e9cb535820",
+  "config": {
+    "node": "v22.17.1",
+    "plan": {
+      "experiment": "RiverRead-v1",
+      "status": "prespecified",
+      "referenceCommit": "36a95be0ad0e765e445e8cde5373972a5ab40cb8",
+      "priorLedger": "results/S4-lead-v2/seed-ledger.json",
+      "mode": "hanchan",
+      "reds": true,
+      "observerSlot": 0,
+      "observerPolicy": "tuned",
+      "opponentPool": [
+        "attack",
+        "balance",
+        "defend",
+        "efficiency",
+        "sheep"
+      ],
+      "orderedOpponentsPerTable": 3,
+      "orders": 60,
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "seedIndex": "seed0 + orderIndex + 60 * repeatIndex",
+      "prediction": {
+        "phase": [
+          "draw",
+          "call"
+        ],
+        "minDistinctNonRiichiDiscards": 2,
+        "primaryPopulation": "opponent not in accepted riichi at t",
+        "primaryTarget": "shapeTenpai",
+        "primaryMetric": "Brier score",
+        "comparison": "ordered minus matched unordered, lower is better",
+        "interval": "paired bootstrap resampling seed groups within opponent order",
+        "confidence": 0.95,
+        "bootstrapSamples": 2000,
+        "bootstrapRngSeed": 90231,
+        "policyEffect": "none",
+        "shuffleSeed": 447031,
+        "calibrationGuard": "B2 10-bin ECE <= B1 ECE + 0.003 and calibrated log loss no worse than B1",
+        "threshold": 0.5,
+        "high": 0.8,
+        "low": 0.2
+      },
+      "splits": [
+        {
+          "name": "fixturePilot",
+          "seed0": 161000000,
+          "repeatsPerOrder": 1,
+          "groups": 60,
+          "matches": 240
+        },
+        {
+          "name": "train",
+          "seed0": 162000000,
+          "repeatsPerOrder": 20,
+          "groups": 1200,
+          "matches": 4800
+        },
+        {
+          "name": "development",
+          "seed0": 163000000,
+          "repeatsPerOrder": 4,
+          "groups": 240,
+          "matches": 960
+        },
+        {
+          "name": "calibration",
+          "seed0": 164000000,
+          "repeatsPerOrder": 4,
+          "groups": 240,
+          "matches": 960
+        },
+        {
+          "name": "predictionHoldout",
+          "seed0": 165000000,
+          "repeatsPerOrder": 10,
+          "groups": 600,
+          "matches": 2400
+        }
+      ],
+      "laterPolicyStudy": {
+        "status": "separate-follow-up-only",
+        "baseline": "tuned",
+        "primaryMetric": "paired difference in mean final rank",
+        "newSeedsRequired": true,
+        "noAutomaticPromotion": true
+      },
+      "training": "B0 30 pseudo-observations. B1 and B2 standardized ridge logistic, Adam batch 1024, 4 epochs for each lambda 0.001 and 0.0001. Dev min Brier, independent Platt calibration."
+    },
+    "files": {
+      "referee.js": "6508715cd0ab1cb808c4d85eae0d99332d9de8f37f2118f761c3ccf6d2055bb9",
+      "riichi.js": "8e4c90f8a904352f7054f9295d49cca8719fe879935511861e96f4f6c29c8ef1",
+      "match.js": "03ebd9190e569a4439a7da5a192dc5c205f227bc7762208ed82b06fb02609607",
+      "bots.js": "0029c1c20d9a23fbbd215d9320ae0813df105f8a96af26b9f6101d6762f6729a",
+      "tuned.json": "572b9078ab6e1447be1ecec089d5da4b0f9d7421d38ba2e00d1d911e57d3277c",
+      "opponent/plan.json": "e16afcfeb03789bcf3f04925ced4317b570f1468e0c9f1490ea2bf95ae1474c3",
+      "opponent/data.js": "de645c5fa53eedf447b3e758224168d8443729e0416ebb1fb776e7986340ebf4",
+      "results/S4-lead-v2/seed-ledger.json": "5ca0b04f0e2d5147f97c717ca8d91e35951e43f316c866f044547c35063b7166"
+    }
+  },
+  "orders": [
+    [
+      "attack",
+      "balance",
+      "defend"
+    ],
+    [
+      "attack",
+      "balance",
+      "efficiency"
+    ],
+    [
+      "attack",
+      "balance",
+      "sheep"
+    ],
+    [
+      "attack",
+      "defend",
+      "balance"
+    ],
+    [
+      "attack",
+      "defend",
+      "efficiency"
+    ],
+    [
+      "attack",
+      "defend",
+      "sheep"
+    ],
+    [
+      "attack",
+      "efficiency",
+      "balance"
+    ],
+    [
+      "attack",
+      "efficiency",
+      "defend"
+    ],
+    [
+      "attack",
+      "efficiency",
+      "sheep"
+    ],
+    [
+      "attack",
+      "sheep",
+      "balance"
+    ],
+    [
+      "attack",
+      "sheep",
+      "defend"
+    ],
+    [
+      "attack",
+      "sheep",
+      "efficiency"
+    ],
+    [
+      "balance",
+      "attack",
+      "defend"
+    ],
+    [
+      "balance",
+      "attack",
+      "efficiency"
+    ],
+    [
+      "balance",
+      "attack",
+      "sheep"
+    ],
+    [
+      "balance",
+      "defend",
+      "attack"
+    ],
+    [
+      "balance",
+      "defend",
+      "efficiency"
+    ],
+    [
+      "balance",
+      "defend",
+      "sheep"
+    ],
+    [
+      "balance",
+      "efficiency",
+      "attack"
+    ],
+    [
+      "balance",
+      "efficiency",
+      "defend"
+    ],
+    [
+      "balance",
+      "efficiency",
+      "sheep"
+    ],
+    [
+      "balance",
+      "sheep",
+      "attack"
+    ],
+    [
+      "balance",
+      "sheep",
+      "defend"
+    ],
+    [
+      "balance",
+      "sheep",
+      "efficiency"
+    ],
+    [
+      "defend",
+      "attack",
+      "balance"
+    ],
+    [
+      "defend",
+      "attack",
+      "efficiency"
+    ],
+    [
+      "defend",
+      "attack",
+      "sheep"
+    ],
+    [
+      "defend",
+      "balance",
+      "attack"
+    ],
+    [
+      "defend",
+      "balance",
+      "efficiency"
+    ],
+    [
+      "defend",
+      "balance",
+      "sheep"
+    ],
+    [
+      "defend",
+      "efficiency",
+      "attack"
+    ],
+    [
+      "defend",
+      "efficiency",
+      "balance"
+    ],
+    [
+      "defend",
+      "efficiency",
+      "sheep"
+    ],
+    [
+      "defend",
+      "sheep",
+      "attack"
+    ],
+    [
+      "defend",
+      "sheep",
+      "balance"
+    ],
+    [
+      "defend",
+      "sheep",
+      "efficiency"
+    ],
+    [
+      "efficiency",
+      "attack",
+      "balance"
+    ],
+    [
+      "efficiency",
+      "attack",
+      "defend"
+    ],
+    [
+      "efficiency",
+      "attack",
+      "sheep"
+    ],
+    [
+      "efficiency",
+      "balance",
+      "attack"
+    ],
+    [
+      "efficiency",
+      "balance",
+      "defend"
+    ],
+    [
+      "efficiency",
+      "balance",
+      "sheep"
+    ],
+    [
+      "efficiency",
+      "defend",
+      "attack"
+    ],
+    [
+      "efficiency",
+      "defend",
+      "balance"
+    ],
+    [
+      "efficiency",
+      "defend",
+      "sheep"
+    ],
+    [
+      "efficiency",
+      "sheep",
+      "attack"
+    ],
+    [
+      "efficiency",
+      "sheep",
+      "balance"
+    ],
+    [
+      "efficiency",
+      "sheep",
+      "defend"
+    ],
+    [
+      "sheep",
+      "attack",
+      "balance"
+    ],
+    [
+      "sheep",
+      "attack",
+      "defend"
+    ],
+    [
+      "sheep",
+      "attack",
+      "efficiency"
+    ],
+    [
+      "sheep",
+      "balance",
+      "attack"
+    ],
+    [
+      "sheep",
+      "balance",
+      "defend"
+    ],
+    [
+      "sheep",
+      "balance",
+      "efficiency"
+    ],
+    [
+      "sheep",
+      "defend",
+      "attack"
+    ],
+    [
+      "sheep",
+      "defend",
+      "balance"
+    ],
+    [
+      "sheep",
+      "defend",
+      "efficiency"
+    ],
+    [
+      "sheep",
+      "efficiency",
+      "attack"
+    ],
+    [
+      "sheep",
+      "efficiency",
+      "balance"
+    ],
+    [
+      "sheep",
+      "efficiency",
+      "defend"
+    ]
+  ],
+  "head": "36a95be0ad0e765e445e8cde5373972a5ab40cb8",
+  "dirty": "M referee.js\n M review/runner.js\n M \"\\345\\260\\217\\347\\276\\212\\347\\253\\236\\346\\212\\200\\345\\234\\272.html\"\n?? .DS_Store\n?? .gitignore\n?? SheepRiichi-Opponent-HANDOFF.md\n?? SheepRiichi-Opponent.zip\n?? opponent/\n?? results/RiverRead-v1/",
+  "created": "2026-12-30T16:31:03.363Z",
+  "rules": "三赤半庄，原版 tuned 观察席，四轮座，25000 起始，30000 返还"
+}

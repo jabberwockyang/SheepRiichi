@@ -1,0 +1,18 @@
+{
+  "summary": {
+    "id": "5e10de27f1e991fc60567d7c56821fbacc7c354717de37bced9d85e9cb535820",
+    "name": "train",
+    "groups": 1200,
+    "matches": 4800,
+    "hands": 51013,
+    "decisions": 573654,
+    "rows": 1720962,
+    "riichi": 151415,
+    "primary": 1569547,
+    "checkedLabels": 17427,
+    "content": "5adbe4c7a626cea305e633b2239c6e4fc7c6cbb9f82cadfc2cc712b68d100b30"
+  },
+  "workers": 8,
+  "elapsedMs": 21886,
+  "peakRSSKiB": 1702176
+}

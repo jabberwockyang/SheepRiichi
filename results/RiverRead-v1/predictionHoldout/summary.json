@@ -1,0 +1,18 @@
+{
+  "summary": {
+    "id": "5e10de27f1e991fc60567d7c56821fbacc7c354717de37bced9d85e9cb535820",
+    "name": "predictionHoldout",
+    "groups": 600,
+    "matches": 2400,
+    "hands": 25642,
+    "decisions": 287196,
+    "rows": 861588,
+    "riichi": 75554,
+    "primary": 786034,
+    "checkedLabels": 8547,
+    "content": "f77aaa44fb6917e7007dc99d873b4b0baeabafdca77fbc292b8ea6e39ed6e406"
+  },
+  "workers": 8,
+  "elapsedMs": 12667,
+  "peakRSSKiB": 1630304
+}

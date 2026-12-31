@@ -1,0 +1,54 @@
+✓ notation, red fives, dora wrap
+✓ invalid data, fifth copy, duplicate red, mismatching counts
+✓ three forms, including four identical tiles not equal to two pairs
+✓ the first exercise compares a narrow wait with a wider furiten wait
+✓ even an exhausted wait can cause furiten
+✓ temporary, post-riichi and red-five furiten
+✓ pinfu, tsumo and ron points, no invented dora or fu
+✓ open hands and no-yaku despite dora, including indirect waits
+✓ scoring covers special hands and multiple valid decompositions
+✓ riichi lock, manual slot preservation, call restrictions, indicators and scores
+✓ genbutsu is per player, suited fives share safety
+✓ simulation is deterministic, counts bounded, wall is not exposed
+✓ both routes agree, stale, reordered, incorrectly colored packets are rejected
+✓ Node CLI matches reusable API
+✓ 300 complete hands with every possible final tile checked against an independent oracle
+✓ 200 randomized decision tables preserve tile stock and legal actions
+16 test groups passed
+Rule primitives passed: win flags, stacked yakuman, batched draws and waits (1,007 hands).
+Offline view logic passed: all 8 round trips, both executors, rejection, undo, next draw, simulation, blind pick, keypad.
+Referee passed: 19 scripted walls, privacy, rejection, 120 randomized tile and point audits.
+Kan and pao passed: 18 scripted walls, including replay and settlement.
+Match progression passed: repeats, draws, deposits, overtime, tie order, bust, seed replay and settlement.
+Bot checks passed: policy parameters, decisions, calls, determinism and referee integration.
+Arena passed: duplicate boards, held-out search, replay, CLI and parallel reproducibility.
+Arena UI passed: replay navigation, all formats, JSON export, four-seat rotation and cancellation.
+All nine suites passed.
+S4-lead-v2 passed: 16 riichi masks, boundaries, 13 v1 scoring fixtures, live fallback and reactivation.
+Study verified: 480 + 2880 + 14400 pairs, stratified intervals, 1398 indexed losses, 13 paired replays × 256 wall samples, single and paired CLI.
+smokeAA verified · 120 seeds, 480 pairs, 0 changed.
+exploreAB verified · 720 seeds, 2880 pairs, 43 changed.
+confirmAB verified · 3600 seeds, 14400 pairs, 167 changed.
+S4-lead-v2 verified · 1394 indexed losses, 13 replay pairs, 3328 resampled pairs rerun, both single-trace and paired CLI.
+Historical reversal, cyclic rotation and 6p fixture reproduced. {
+  matches: 26,
+  positions: 3040,
+  choices: 32615,
+  baselineReplayDisagreements: 0,
+  riskChangesAfterReverse: 0,
+  tunedChangesAfterReverse: 0,
+  v2ChangesAfterReverse: 0,
+  positionsWithRiskChangeAfterRotation: 2339,
+  tunedChangesAfterRotation: 315
+}
+River features passed: 183 / 301 dimensions, 78 historical rows, order invariance, sequence masks, visibility, seat mapping and metadata isolation.
+Fit passed: deterministic Adam, matched search, prior smoothing, Platt, serialized three-seat prediction, degenerate inputs.
+RiverRead metrics passed: exact tied AP, bins, ECE, log loss, slices, riichi exclusion and weighted stratified paired bootstrap.
+Fitted isolation passed: 16 constructed starts; 6p fixture at (8,55), ron at (8,56). Blind upstream probabilities B0/B1/B2 [0.9494981119101944,0.8890136549062638,0.9216398645651882]
+Pilot equality passed: 240 matches, 2581 hands, 29115 prediction points (759 after calls), 87345 labels, 8034 accepted riichi; all decisions, replays, results and ranks identical.
+OK model, data schema, training inputs, scoring code, freeze and validation IDs.
+OK 9360 matches, 99552 hands, 30394 unique walls, no reuse outside paired seats.
+OK development grouping, scoring, slices, reliability bins and paired estimates.
+OK predictionHoldout grouping, scoring, slices, reliability bins and paired estimates.
+OK falseAlarm pre-action view, actions, probabilities, label and final result.
+OK miss pre-action view, actions, probabilities, label and final result.

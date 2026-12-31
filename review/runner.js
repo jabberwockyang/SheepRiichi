@@ -20,15 +20,17 @@ function write(file,data){
 function identity(plan,archived=false){
   const files=['riichi.js','referee.js','match.js','bots.js','tuned.json','arena.js','tournament.js',
     'review/policy.js','review/paired.js','review/statistics.js'];
-  if(!archived)files.push('review/strategies.js','review/ledger.js','review/runner.js');
+  if(archived!=='S4-lead-v1')files.push('review/strategies.js','review/ledger.js','review/runner.js');
   const hashes=Object.fromEntries(files.map(f=>[f,sha(join(root,f))]));
-  // The original completed v1 study predates the version selector. Verify
-  // its two changed driver files against their committed contents. Never
-  // use this path to execute a stage or resume a checkpoint.
+  // Only completed archives may verify files changed since their run
+  // against the original commit. Never use this path to start or resume.
   if(archived){
-    assert.equal(plan.experiment,'S4-lead-v1');
-    for(const file of ['review/paired.js','review/statistics.js']){
-      const ref='cdc86467ef4a63960d85af59c5cec758d4aca2dd:'+file;
+    assert.equal(plan.experiment,archived);
+    const first=archived==='S4-lead-v1';
+    const commit=first?'cdc86467ef4a63960d85af59c5cec758d4aca2dd':'36a95be0ad0e765e445e8cde5373972a5ab40cb8';
+    const changed=first?['review/paired.js','review/statistics.js']:['review/runner.js'];
+    for(const file of ['referee.js',...changed]){
+      const ref=commit+':'+file;
       const source=execFileSync('git',['show',ref],{cwd:root});
       hashes[file]=createHash('sha256').update(source).digest('hex');
     }
@@ -87,7 +89,10 @@ async function execute(plan,stage,tasks,workers,save){
 }
 const lines=file=>fs.readFileSync(file,'utf8').trimEnd().split('\n').map(s=>JSON.parse(s));
 function checkManifest(man,plan,stage,completed=false){
-  const archived=completed&&man.study==='9abe006946c35aec3da2beee7fd9d795ca9d01489d394c79fec7c54fd84fd7c2';
+  const archived=completed&&({
+    '9abe006946c35aec3da2beee7fd9d795ca9d01489d394c79fec7c54fd84fd7c2':'S4-lead-v1',
+    '59a0d0ebeb709ac636a6ba357ced9cce246e5db00154f7ab7065d376f69c518c':'S4-lead-v2'
+  })[man.study];
   const spec=identity(plan,archived);
   assert.equal(man.study,digest(spec),'代码、环境或计划已更改，请另用新实验和种子');
   assert.deepEqual({node:man.node,plan:man.plan,hashes:man.hashes},spec,'清单与记录指纹不匹配');

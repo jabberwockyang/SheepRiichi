@@ -1,0 +1,18 @@
+{
+  "summary": {
+    "id": "5e10de27f1e991fc60567d7c56821fbacc7c354717de37bced9d85e9cb535820",
+    "name": "fixturePilot",
+    "groups": 60,
+    "matches": 240,
+    "hands": 2581,
+    "decisions": 29115,
+    "rows": 87345,
+    "riichi": 8034,
+    "primary": 79311,
+    "checkedLabels": 87345,
+    "content": "3f38d46fb1310da9a0a9484f129b73f0eed9f12501a7201460486937d45aa58a"
+  },
+  "workers": 8,
+  "elapsedMs": 2161,
+  "peakRSSKiB": 1095664
+}

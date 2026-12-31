@@ -1,0 +1,18 @@
+{
+  "summary": {
+    "id": "5e10de27f1e991fc60567d7c56821fbacc7c354717de37bced9d85e9cb535820",
+    "name": "calibration",
+    "groups": 240,
+    "matches": 960,
+    "hands": 10122,
+    "decisions": 114554,
+    "rows": 343662,
+    "riichi": 30898,
+    "primary": 312764,
+    "checkedLabels": 3540,
+    "content": "3ef26c97a97332a5ee46f064aeb9486b92e3a65ce2890d7845cade762531f675"
+  },
+  "workers": 8,
+  "elapsedMs": 5331,
+  "peakRSSKiB": 1702176
+}

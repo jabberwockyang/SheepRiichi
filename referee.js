@@ -119,7 +119,7 @@ function calls(p,tile,next,canKan,a){
   }
 }
 function playHand({bots,seed=1,reds=true,wall:input,dealer=0,round=1,scores:initial=[25000,25000,25000,25000],
-                   honba=0,sticks=0,lastHand=false,trace=false}={}){
+                   honba=0,sticks=0,lastHand=false,trace=false}={},offline){
   check(Array.isArray(bots)&&bots.length===4&&seats.every(i=>typeof bots[i]==='function'),'需要四位 Bot');
   check(seats.includes(dealer)&&seats.includes(round-1)&&Number.isInteger(round),'庄家或场风无效');
   check(uint(honba)&&uint(sticks)&&uint(seed)&&[reds,trace,lastHand].every(x=>typeof x==='boolean'),'局参数无效');
@@ -163,6 +163,25 @@ function playHand({bots,seed=1,reds=true,wall:input,dealer=0,round=1,scores:init
       Object.freeze(a);
     }
     const decide=bots[p.id],v=view(p,phase,from,tile,blocked,rinshan,kan);
+    // Optional offline scoring channel. Never serialize it into a replay or
+    // pass it to a bot. Only a three-bit value leaves the referee.
+    if(offline && p.id===offline.seat && (phase==='draw'||phase==='call') &&
+       actions.filter(a=>a.type==='discard'&&!a.riichi).length>=2){
+      let mask=0;
+      for(let j=0;j<3;j++){
+        const q=P[(p.id+j+1)%4];
+        if(offline.audit){
+          // Reconstruct independently from the current physical tiles.
+          const c=R.count(q.hand),groups=q.melds.map(R.group);
+          const fixed=R.count(groups.flatMap(g=>g.tiles));
+          const waits=R.distance(c,groups.length,fixed)===0?R.waitsOf(c,{groups,fixed}):[];
+          check(same(waits,q.waits),'离线重算与当前形听状态不符');
+        }
+        check(!q.locked||q.waits.length,'立直家形听标签错误');
+        if(q.waits.length)mask|=1<<j;
+      }
+      offline.label(mask);
+    }
     let choice;
     try{choice=decide(v,actions.slice())}
     catch(e){throw Error('Bot '+p.id+' 决策失败（种子 '+seed+'，'+phase+'） '+e.message,{cause:e})}

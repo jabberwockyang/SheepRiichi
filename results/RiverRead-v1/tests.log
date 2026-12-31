@@ -1,0 +1,5 @@
+River features passed: 183 / 301 dimensions, 78 historical rows, order invariance, sequence masks, visibility, seat mapping and metadata isolation.
+Fit passed: deterministic Adam, matched search, prior smoothing, Platt, serialized three-seat prediction, degenerate inputs.
+RiverRead metrics passed: exact tied AP, bins, ECE, log loss, slices, riichi exclusion and weighted stratified paired bootstrap.
+Fitted isolation passed: 16 constructed starts; 6p fixture at (8,55), ron at (8,56). Blind upstream probabilities B0/B1/B2 [0.9494981119101944,0.8890136549062638,0.9216398645651882]
+Pilot equality passed: 240 matches, 2581 hands, 29115 prediction points (759 after calls), 87345 labels, 8034 accepted riichi; all decisions, replays, results and ranks identical.

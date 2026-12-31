@@ -1,0 +1,197 @@
+{
+  "schema": {
+    "study": "5e10de27f1e991fc60567d7c56821fbacc7c354717de37bced9d85e9cb535820",
+    "config": {
+      "priorCount": 30,
+      "sdFloor": 0.05,
+      "l2": [
+        0.001,
+        0.0001
+      ],
+      "optimizer": "Adam",
+      "epochs": 4,
+      "batch": 1024,
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "epsilon": 1e-8,
+      "schedule": "cosine",
+      "lrStart": 0.003,
+      "lrEnd": 0.00003,
+      "blockRows": 8,
+      "shuffleSeed": 812773,
+      "selection": "minimum development Brier before calibration",
+      "calibration": "Platt scaling on calibration only",
+      "plattRidge": 1e-8
+    },
+    "baseDim": 183,
+    "dimensions": 301,
+    "code": {
+      "opponent/features.js": "bd7860d69c591789304544897f631ba91fbf1c4e1143f62fb1121ac9a87883ad",
+      "opponent/model.js": "662932b1688625b5f99995c48446e8bb2833a57db884a69ce67668102c8f131e",
+      "opponent/fit.js": "4f0607318a716b4c6df492445a3bb17b364f2a2d4dbd8a050cb4a647c935e820",
+      "opponent/train.js": "e84c2400c1eeca3717ebe698dee86dfb4f01f210f338dbbaf559377f21a572de"
+    },
+    "inputs": [
+      "5adbe4c7a626cea305e633b2239c6e4fc7c6cbb9f82cadfc2cc712b68d100b30",
+      "518bb5972df3a992ac35db4726b21b9e1e4887bd610552e623006839fbbcc0d3"
+    ]
+  },
+  "selection": {
+    "nTrain": 1569547,
+    "nDev": 311459,
+    "positiveRate": 0.05100070275053885,
+    "B0": {
+      "trials": [
+        {
+          "lambda": null,
+          "epoch": null,
+          "brier": 0.028155897068031767,
+          "logLoss": 0.09910928371868798,
+          "mean": 0.0519684157525761
+        }
+      ],
+      "chosen": {
+        "lambda": null,
+        "epoch": null,
+        "brier": 0.028155897068031767,
+        "logLoss": 0.09910928371868798,
+        "mean": 0.0519684157525761
+      }
+    },
+    "B1": {
+      "trials": [
+        {
+          "lambda": 0.001,
+          "epoch": 1,
+          "brier": 0.026655170300433094,
+          "logLoss": 0.09359188664830008,
+          "mean": 0.047205836850109914
+        },
+        {
+          "lambda": 0.001,
+          "epoch": 2,
+          "brier": 0.026192389801386377,
+          "logLoss": 0.0916272931317773,
+          "mean": 0.0519392520038972
+        },
+        {
+          "lambda": 0.001,
+          "epoch": 3,
+          "brier": 0.026097309294440495,
+          "logLoss": 0.09119630731446085,
+          "mean": 0.05248363995807994
+        },
+        {
+          "lambda": 0.001,
+          "epoch": 4,
+          "brier": 0.02605394359989111,
+          "logLoss": 0.09104449539062669,
+          "mean": 0.05197555212598572
+        },
+        {
+          "lambda": 0.0001,
+          "epoch": 1,
+          "brier": 0.026656484868461047,
+          "logLoss": 0.09357979755817077,
+          "mean": 0.04726024531751064
+        },
+        {
+          "lambda": 0.0001,
+          "epoch": 2,
+          "brier": 0.026196691896088035,
+          "logLoss": 0.0916186182898004,
+          "mean": 0.05200656069387956
+        },
+        {
+          "lambda": 0.0001,
+          "epoch": 3,
+          "brier": 0.026098753329582575,
+          "logLoss": 0.09118130075907753,
+          "mean": 0.052536008219769594
+        },
+        {
+          "lambda": 0.0001,
+          "epoch": 4,
+          "brier": 0.0260548616564608,
+          "logLoss": 0.09102731865962092,
+          "mean": 0.052019727185858705
+        }
+      ],
+      "chosen": {
+        "lambda": 0.001,
+        "epoch": 4,
+        "brier": 0.02605394359989111,
+        "logLoss": 0.09104449539062669,
+        "mean": 0.05197555212598572
+      }
+    },
+    "B2": {
+      "trials": [
+        {
+          "lambda": 0.001,
+          "epoch": 1,
+          "brier": 0.02641214673421248,
+          "logLoss": 0.09255617796443087,
+          "mean": 0.04678193836041937
+        },
+        {
+          "lambda": 0.001,
+          "epoch": 2,
+          "brier": 0.02580869166008721,
+          "logLoss": 0.09015980090741196,
+          "mean": 0.05288007664205765
+        },
+        {
+          "lambda": 0.001,
+          "epoch": 3,
+          "brier": 0.025653877485989164,
+          "logLoss": 0.08947503002987345,
+          "mean": 0.05302776443117675
+        },
+        {
+          "lambda": 0.001,
+          "epoch": 4,
+          "brier": 0.025584226073671407,
+          "logLoss": 0.08924662989437919,
+          "mean": 0.05198046599803917
+        },
+        {
+          "lambda": 0.0001,
+          "epoch": 1,
+          "brier": 0.02642297624825697,
+          "logLoss": 0.0925677928762901,
+          "mean": 0.0467766868473271
+        },
+        {
+          "lambda": 0.0001,
+          "epoch": 2,
+          "brier": 0.02581625979579817,
+          "logLoss": 0.09014364077863608,
+          "mean": 0.05290697769606891
+        },
+        {
+          "lambda": 0.0001,
+          "epoch": 3,
+          "brier": 0.025656492942849256,
+          "logLoss": 0.0894473079010464,
+          "mean": 0.053024388191703145
+        },
+        {
+          "lambda": 0.0001,
+          "epoch": 4,
+          "brier": 0.025587271147807025,
+          "logLoss": 0.08921870825217686,
+          "mean": 0.05200708701752003
+        }
+      ],
+      "chosen": {
+        "lambda": 0.001,
+        "epoch": 4,
+        "brier": 0.025584226073671407,
+        "logLoss": 0.08924662989437919,
+        "mean": 0.05198046599803917
+      }
+    }
+  },
+  "rawHash": "c8b9a7335c4c64a61d88dd80d44521b9622c8f4381e3774b556e0ef2550ca61a"
+}

@@ -1,0 +1,18 @@
+{
+  "summary": {
+    "id": "5e10de27f1e991fc60567d7c56821fbacc7c354717de37bced9d85e9cb535820",
+    "name": "development",
+    "groups": 240,
+    "matches": 960,
+    "hands": 10194,
+    "decisions": 113887,
+    "rows": 341661,
+    "riichi": 30202,
+    "primary": 311459,
+    "checkedLabels": 3990,
+    "content": "518bb5972df3a992ac35db4726b21b9e1e4887bd610552e623006839fbbcc0d3"
+  },
+  "workers": 8,
+  "elapsedMs": 5279,
+  "peakRSSKiB": 1702176
+}

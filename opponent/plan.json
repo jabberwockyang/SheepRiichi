@@ -1,0 +1,92 @@
+{
+  "experiment": "RiverRead-v1",
+  "status": "prespecified",
+  "referenceCommit": "36a95be0ad0e765e445e8cde5373972a5ab40cb8",
+  "priorLedger": "results/S4-lead-v2/seed-ledger.json",
+  "mode": "hanchan",
+  "reds": true,
+  "observerSlot": 0,
+  "observerPolicy": "tuned",
+  "opponentPool": [
+    "attack",
+    "balance",
+    "defend",
+    "efficiency",
+    "sheep"
+  ],
+  "orderedOpponentsPerTable": 3,
+  "orders": 60,
+  "rotations": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "seedIndex": "seed0 + orderIndex + 60 * repeatIndex",
+  "prediction": {
+    "phase": [
+      "draw",
+      "call"
+    ],
+    "minDistinctNonRiichiDiscards": 2,
+    "primaryPopulation": "opponent not in accepted riichi at t",
+    "primaryTarget": "shapeTenpai",
+    "primaryMetric": "Brier score",
+    "comparison": "ordered minus matched unordered, lower is better",
+    "interval": "paired bootstrap resampling seed groups within opponent order",
+    "confidence": 0.95,
+    "bootstrapSamples": 2000,
+    "bootstrapRngSeed": 90231,
+    "policyEffect": "none",
+    "shuffleSeed": 447031,
+    "calibrationGuard": "B2 10-bin ECE <= B1 ECE + 0.003 and calibrated log loss no worse than B1",
+    "threshold": 0.5,
+    "high": 0.8,
+    "low": 0.2
+  },
+  "splits": [
+    {
+      "name": "fixturePilot",
+      "seed0": 161000000,
+      "repeatsPerOrder": 1,
+      "groups": 60,
+      "matches": 240
+    },
+    {
+      "name": "train",
+      "seed0": 162000000,
+      "repeatsPerOrder": 20,
+      "groups": 1200,
+      "matches": 4800
+    },
+    {
+      "name": "development",
+      "seed0": 163000000,
+      "repeatsPerOrder": 4,
+      "groups": 240,
+      "matches": 960
+    },
+    {
+      "name": "calibration",
+      "seed0": 164000000,
+      "repeatsPerOrder": 4,
+      "groups": 240,
+      "matches": 960
+    },
+    {
+      "name": "predictionHoldout",
+      "seed0": 165000000,
+      "repeatsPerOrder": 10,
+      "groups": 600,
+      "matches": 2400
+    }
+  ],
+  "laterPolicyStudy": {
+    "status": "separate-follow-up-only",
+    "baseline": "tuned",
+    "primaryMetric": "paired difference in mean final rank",
+    "newSeedsRequired": true,
+    "noAutomaticPromotion": true
+  },
+  "training": "B0 30 pseudo-observations. B1 and B2 standardized ridge logistic, Adam batch 1024, 4 epochs for each lambda 0.001 and 0.0001. Dev min Brier, independent Platt calibration."
+}
